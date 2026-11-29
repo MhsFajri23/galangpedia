@@ -1,0 +1,4 @@
+# Python service
+galangpedia-backend/python/.venv/
+galangpedia-backend/python/__pycache__/
+galangpedia-backend/python/.env
