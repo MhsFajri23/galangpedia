@@ -1,0 +1,29 @@
+/* ---------- navbar kanan (Masuk / Daftar / Keluar) ---------- */
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav .who{color:var(--muted);font-size:.9rem;font-weight:600;margin-right:6px}
+.nav .btn-out{background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-weight:600;
+  font-size:.9rem;padding:7px 12px;border-radius:6px;cursor:pointer}
+.nav .btn-out:hover{color:var(--text);background:var(--panel)}
+
+/* ---------- kartu login / register / otp ---------- */
+.auth-card{max-width:420px;margin:40px auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:28px 26px}
+.auth-card h1{margin:0 0 4px;font-size:1.5rem}
+.auth-card .sub{margin:0 0 20px;color:var(--muted);font-size:.93rem}
+.field{display:block;margin-bottom:14px;font-weight:600;font-size:.9rem}
+.field input{display:block;width:100%;margin-top:6px;background:var(--bg);border:1px solid var(--line);
+  color:var(--text);border-radius:8px;padding:10px 12px;font:inherit;font-weight:400}
+.field input:focus{outline:2px solid var(--blue);border-color:transparent}
+.err{color:#ff7b7b;font-size:.85rem;margin:-8px 0 12px}
+.btn{display:block;width:100%;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:11px;
+  font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--blue2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--muted);margin-top:10px}
+.btn.ghost:hover:not(:disabled){color:var(--text)}
+.auth-card .alt{text-align:center;margin:16px 0 0;color:var(--muted);font-size:.9rem}
+.auth-card .alt a{color:var(--blue);font-weight:700}
+.check{display:flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--muted);font-size:.9rem}
+.otp-input{text-align:center;letter-spacing:.6em;font-size:1.6rem;font-weight:700}
+.flash{background:#1d3b2a;border:1px solid #2c6a47;color:#9be3b5;border-radius:8px;padding:9px 12px;
+  margin-bottom:14px;font-size:.9rem}
