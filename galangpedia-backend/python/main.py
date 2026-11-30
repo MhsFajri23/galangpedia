@@ -15,7 +15,7 @@ class DraftIn(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"source": engine.SOURCE, "heroes": len(engine.HEROES), "items": len(engine.ITEMS)}
+    return {"source": engine.SOURCE, "database": loader.db_name(), "heroes": len(engine.HEROES), "items": len(engine.ITEMS)}
 
 
 @app.post("/reload")
