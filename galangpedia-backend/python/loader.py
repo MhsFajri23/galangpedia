@@ -87,6 +87,18 @@ def get_engine():
     return _engine
 
 
+def db_name():
+    """Nama database yang sedang dipakai (tanpa user/password), untuk ditampilkan di /health."""
+    url = os.getenv("DATABASE_URL")
+    if not url:
+        return None
+    try:
+        from sqlalchemy.engine import make_url
+        return make_url(url).database
+    except Exception:
+        return None
+
+
 def default_item_img(name):
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower().replace("'", "")).strip("-")
     return f"img/items/{slug}.png"

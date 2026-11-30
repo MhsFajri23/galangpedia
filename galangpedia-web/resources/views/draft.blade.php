@@ -64,7 +64,6 @@
 
   <ul class="nav nav-tabs mb-3" role="tablist">
     <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabDraft" type="button">Saran Draft Pick</button></li>
-    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabBuild" type="button">Build Item</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabEnc" type="button">Hero Encyclopedia</button></li>
   </ul>
 
@@ -97,6 +96,33 @@
         <ul class="list-group list-group-flush" id="en"></ul></div></div>
     </div>
 
+    <!-- Build Item: muncul setelah 10 hero terpilih, hanya untuk tim kamu -->
+    <div class="card mb-3" id="teamBuild" style="display:none"><div class="card-body">
+      <div class="fw-semibold">Build Item Tim Kamu</div>
+      <div class="small text-secondary mb-2">Pilih hero tim kamu untuk mengatur equipment-nya.</div>
+      <div class="row row-cols-3 row-cols-sm-5 g-1 mb-3" id="bTeam"></div>
+      <div id="builder">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <span id="bhPic"></span>
+          <div><div class="h5 mb-0" id="bhName"></div><div class="small text-secondary" id="bhInfo"></div></div>
+          <div class="ms-auto d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary" id="bRec">Build rekomendasi</button>
+            <button class="btn btn-sm btn-outline-danger" id="bClear">Kosongkan</button>
+          </div>
+        </div>
+        <div class="eq-bar">
+          <div class="d-flex flex-wrap gap-4 align-items-end">
+            <div><div class="eq-label">Equipment</div><div class="d-flex gap-3" id="mainSlots"></div></div>
+            <div><div class="eq-label">Equipment Cadangan</div><div class="d-flex gap-3" id="backSlots"></div></div>
+          </div>
+          <div class="mt-3 d-flex align-items-center"><span class="coin">S</span><b id="bTotal">0</b>
+            <span class="ms-2 small" style="opacity:.75">total harga 6 equipment utama</span></div>
+          <div class="small mt-1" id="bMsg" style="opacity:.85"></div>
+        </div>
+        <div class="mt-3"><div class="fw-semibold mb-1">Total atribut</div><div class="small" id="bStats"></div></div>
+      </div>
+    </div></div>
+
     <div class="card mb-3" id="sugCard"><div class="card-body">
       <div class="fw-semibold">Saran untuk pick kamu</div>
       <div class="small text-secondary mb-2" id="open"></div>
@@ -106,36 +132,6 @@
     <div class="card"><div class="card-body">
       <input id="q" class="form-control mb-2" placeholder="Cari hero…">
       <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2" id="grid" style="max-height:420px;overflow-y:auto"></div>
-    </div></div>
-  </div>
-
-  <!-- ===================== TAB 2: BUILD ITEM ===================== -->
-  <div class="tab-pane fade" id="tabBuild">
-    <div class="card mb-3"><div class="card-body">
-      <div class="fw-semibold mb-2">1. Pilih hero</div>
-      <input id="bq" class="form-control mb-2" placeholder="Cari hero…">
-      <div class="row row-cols-3 row-cols-sm-4 row-cols-md-6 row-cols-lg-8 g-1" id="bgrid" style="max-height:340px;overflow-y:auto"></div>
-    </div></div>
-
-    <div class="card mb-3" id="builder" style="display:none"><div class="card-body">
-      <div class="d-flex align-items-center gap-3 mb-3">
-        <span id="bhPic"></span>
-        <div><div class="h5 mb-0" id="bhName"></div><div class="small text-secondary" id="bhInfo"></div></div>
-        <div class="ms-auto d-flex gap-2">
-          <button class="btn btn-sm btn-outline-primary" id="bRec">Build rekomendasi</button>
-          <button class="btn btn-sm btn-outline-danger" id="bClear">Kosongkan</button>
-        </div>
-      </div>
-      <div class="eq-bar">
-        <div class="d-flex flex-wrap gap-4 align-items-end">
-          <div><div class="eq-label">Equipment</div><div class="d-flex gap-3" id="mainSlots"></div></div>
-          <div><div class="eq-label">Equipment Cadangan</div><div class="d-flex gap-3" id="backSlots"></div></div>
-        </div>
-        <div class="mt-3 d-flex align-items-center"><span class="coin">S</span><b id="bTotal">0</b>
-          <span class="ms-2 small" style="opacity:.75">total harga 6 equipment utama</span></div>
-        <div class="small mt-1" id="bMsg" style="opacity:.85"></div>
-      </div>
-      <div class="mt-3"><div class="fw-semibold mb-1">Total atribut</div><div class="small" id="bStats"></div></div>
     </div></div>
   </div>
 
@@ -176,7 +172,6 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 async function load() {
   heroes = await (await fetch('/draft/heroes')).json();
   heroMap = Object.fromEntries(heroes.map(h => [h.name, h]));
-  renderBuildHeroes();
   loadItems();
   await refresh();
 }
@@ -239,6 +234,7 @@ function render() {
   $('grid').innerHTML = heroes.filter(h => h.name.toLowerCase().includes(q)).map(h => `
     <div class="col"><button class="btn btn-outline-secondary w-100 hero-btn" data-p="${esc(h.name)}" title="${esc(h.name)} (${h.role})"
       ${picks.includes(h.name) || s.done ? 'disabled' : ''}>${pic(h.name, 's2')}<span><span class="nm">${esc(h.name)}</span><span class="rl">${h.role}</span></span></button></div>`).join('');
+  renderTeamBuild();
 }
 
 /* ===================== TAB BUILD ITEM ===================== */
@@ -261,11 +257,16 @@ function ipic(item) {
   return `<span class="it"><img src="${BASE}${item.image}" alt="${esc(item.name)}" loading="lazy" onerror="this.style.visibility='hidden'"></span>`;
 }
 
-function renderBuildHeroes() {
-  const q = $('bq').value.toLowerCase();
-  $('bgrid').innerHTML = heroes.filter(h => h.name.toLowerCase().includes(q)).map(h => `
-    <div class="col"><button class="hero-tile ${bHero === h.name ? 'on' : ''}" data-bh="${esc(h.name)}" title="${esc(h.role)}">
-      ${pic(h.name, 's4')}<span class="nm">${esc(h.name)}</span></button></div>`).join('');
+// Build Item hanya muncul setelah 10 hero terpilih, dan hanya untuk hero tim sendiri
+function renderTeamBuild() {
+  const box = $('teamBuild');
+  if (!state || !state.done) { box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  if (!state.me.includes(bHero)) bHero = state.me[0];
+  $('bTeam').innerHTML = state.me.map(n => `
+    <div class="col"><button class="hero-tile ${bHero === n ? 'on' : ''}" data-bh="${esc(n)}" title="${esc(heroMap[n] ? heroMap[n].role : '')}">
+      ${pic(n, 's4')}<span class="nm">${esc(n)}</span></button></div>`).join('');
+  renderBuilder();
 }
 
 function slotHTML(grp, idx, id) {
@@ -367,7 +368,7 @@ document.addEventListener('click', e => {
   const t = e.target;
   // --- tab Build Item
   const bh = t.closest('[data-bh]');
-  if (bh) { bHero = bh.dataset.bh; $('bMsg').textContent = ''; renderBuildHeroes(); renderBuilder(); return; }
+  if (bh) { bHero = bh.dataset.bh; $('bMsg').textContent = ''; renderTeamBuild(); return; }
   const cl = t.closest('[data-clear]');
   if (cl) { const [g, n] = cl.dataset.clear.split(':'); stateOf(bHero)[g][+n] = null; renderBuilder(); return; }
   const sl = t.closest('[data-slot]');
@@ -383,9 +384,9 @@ document.addEventListener('click', e => {
   const b = t.closest('button'); if (!b) return;
   if (b.dataset.p && picks.length < 10 && !picks.includes(b.dataset.p)) picks.push(b.dataset.p);
   else if (b.id === 'undo') picks.pop();
-  else if (b.id === 'reset') picks = [];
+  else if (b.id === 'reset') { picks = []; bState = {}; bHero = null; }
   else if (b.id === 'first' || b.id === 'second') {
-    first = b.id === 'first'; picks = [];
+    first = b.id === 'first'; picks = []; bState = {}; bHero = null;
     $('first').className = 'btn ' + (first ? 'btn-primary' : 'btn-outline-primary');
     $('second').className = 'btn ' + (first ? 'btn-outline-primary' : 'btn-primary');
   } else return;
@@ -394,7 +395,6 @@ document.addEventListener('click', e => {
 document.addEventListener('dblclick', e => { if (e.target.closest('[data-item]')) equip(); });
 $('eqBasic').addEventListener('change', renderPicker);
 $('q').addEventListener('input', () => state && render());
-$('bq').addEventListener('input', renderBuildHeroes);
 load();
 
 /* ===================== TAB HERO ENCYCLOPEDIA ===================== */
