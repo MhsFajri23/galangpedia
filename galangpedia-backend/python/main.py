@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 import engine
 import loader
+import encyclopedia
 from loader import default_img
 
 app = FastAPI(title="MLBB Draft Advisor")
@@ -44,3 +45,16 @@ def items():
 @app.get("/builds")
 def builds(hero: str):
     return loader.load_builds(hero)
+
+
+@app.get("/encyclopedia/heroes")
+def encyclopedia_heroes():
+    return encyclopedia.list_heroes()
+
+
+@app.get("/encyclopedia/heroes/{hero_id}")
+def encyclopedia_hero(hero_id: int):
+    d = encyclopedia.hero_detail(hero_id)
+    if d is None:
+        raise HTTPException(status_code=404, detail="Hero tidak ditemukan")
+    return d

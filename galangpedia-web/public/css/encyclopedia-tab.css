@@ -1,0 +1,85 @@
+/* Hero Encyclopedia (tab) - gaya ensiklopedia asli, dibatasi di dalam .enc supaya tidak bentrok dengan Bootstrap */
+.enc{--bg:#141517;--panel:#212225;--panel2:#2a2b2f;--line:#34363b;--blue:#1170c4;--blue2:#0c5aa0;--text:#e9eaec;--muted:#9a9ca4;--gold:#e8b84a;
+  background:var(--bg);color:var(--text);border-radius:12px;padding:16px;min-height:300px;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+.enc,.enc *{box-sizing:border-box}
+.enc a{color:inherit;text-decoration:none}
+.enc h1,.enc h2{color:var(--text)}
+.enc button{font-family:inherit}
+.enc a{color:inherit;text-decoration:none}
+.enc .tabs{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.enc .tab{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;padding:11px 16px;cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-1px}
+.enc .tab:hover{color:var(--text)}
+.enc .tab.on{color:#fff;border-bottom-color:var(--blue)}
+.enc .search{margin-left:auto;margin-bottom:6px;background:var(--panel);border:1px solid var(--line);color:var(--text);
+  border-radius:8px;padding:8px 12px;font:inherit;width:220px;max-width:100%}
+.enc .search:focus{outline:2px solid var(--blue);border-color:transparent}
+.enc .group{margin-bottom:22px}
+.enc .group-h{background:var(--blue);border-radius:6px 6px 0 0;text-align:center;font-weight:800;font-size:1.15rem;padding:9px 12px}
+.enc .grid{background:var(--panel);border-radius:0 0 6px 6px;padding:8px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.enc .tile{display:block;background:var(--panel2);border-radius:5px;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.enc .tile:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.enc .thumb{position:relative;aspect-ratio:1/1;background:linear-gradient(145deg,#33363c,#1f2024);
+  display:flex;align-items:center;justify-content:center}
+.enc .thumb .ph{font-size:2.2rem;font-weight:800;color:#5b5f69}
+.enc .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.enc .label{background:var(--blue);text-align:center;font-weight:700;font-size:.92rem;padding:4px 4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enc .tile:hover .label{background:var(--blue2)}
+.enc .empty{background:var(--panel);border-radius:8px;padding:34px;text-align:center;color:var(--muted)}
+.enc .crumb{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.enc .crumb a:hover{color:var(--text);text-decoration:underline}
+.enc .hero-card{display:grid;grid-template-columns:230px 1fr;gap:22px;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:18px}
+.enc .portrait{position:relative;aspect-ratio:240/390;border-radius:8px;overflow:hidden;
+  background:linear-gradient(145deg,#33363c,#1f2024);display:flex;align-items:center;justify-content:center}
+.enc .portrait .ph{font-size:5rem;font-weight:800;color:#5b5f69}
+.enc .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.enc .hero-name{margin:0 0 8px;font-size:2rem;line-height:1.15}
+.enc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.enc .chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:.85rem;color:#cfd1d6}
+.enc .chip.role{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.enc .chip.lane{border-color:#3b6ea8}
+.enc .label-sm{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.8px;margin:12px 0 5px}
+.enc .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.enc .stat{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.enc .stat b{display:block;font-size:1.5rem;line-height:1.2}
+.enc .stat small{color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-size:.72rem}
+.enc .stat.hp b{color:#6fd48b}
+.enc .stat.mana b{color:#5eb0ff}
+.enc .stat.ms b{color:var(--gold)}
+.enc .sec-h{background:var(--blue);border-radius:6px;padding:9px 14px;font-weight:800;font-size:1.1rem;margin:26px 0 10px}
+.enc .skill{display:grid;grid-template-columns:72px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:14px;margin-bottom:10px}
+.enc .s-icon{position:relative;width:72px;height:72px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(145deg,#33363c,#1f2024);border:2px solid #3b4252;
+  display:flex;align-items:center;justify-content:center}
+.enc .s-icon .ph{font-weight:800;font-size:1.5rem;color:#6a6f7b}
+.enc .s-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.enc .s-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.enc .s-name{font-size:1.15rem;font-weight:800}
+.enc .slot{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 8px;font-size:.78rem;
+  color:var(--muted);font-weight:700}
+.enc .slot.ult{background:#5a3b12;border-color:#8a5a1d;color:var(--gold)}
+.enc .slot.pas{background:#1d3a52;border-color:#2c5a82;color:#8cc4f5}
+.enc .meta{display:flex;gap:6px;margin-left:auto}
+.enc .meta span{font-size:.82rem;border-radius:5px;padding:1px 9px;background:var(--panel2);border:1px solid var(--line)}
+.enc .meta .cd{color:#8cc4f5}
+.enc .meta .mp{color:#5eb0ff}
+.enc .s-desc{color:#d3d5da;font-size:.96rem}
+.enc .notice{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:24px;text-align:center;color:var(--muted)}
+.enc .pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.enc .pager a{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 16px;font-weight:700}
+.enc .pager a:hover{background:var(--blue);border-color:var(--blue)}
+.enc .pager .mid{background:none;border:0;color:var(--muted)}
+@media(max-width:720px){
+.enc .hero-card{grid-template-columns:1fr}
+.enc .portrait{max-width:230px}
+.enc .stats{grid-template-columns:1fr 1fr 1fr}
+.enc .skill{grid-template-columns:56px 1fr}
+.enc .s-icon{width:56px;height:56px}
+.enc .meta{margin-left:0;width:100%}
+.enc .search{width:100%;margin-left:0}
+}

@@ -38,6 +38,20 @@ class DraftController extends Controller
         return response()->json($res->json(), $res->status());
     }
 
+    public function encyclopedia()
+    {
+        $res = $this->api()->get('/encyclopedia/heroes');
+
+        return response()->json($res->json(), $res->status());
+    }
+
+    public function encyclopediaHero(int $id)
+    {
+        $res = $this->api()->get('/encyclopedia/heroes/' . $id);
+
+        return response()->json($res->json(), $res->status());
+    }
+
     public function analyze(Request $request)
     {
         $data = $request->validate([
