@@ -5,10 +5,10 @@ Folder utama proyek. Strukturnya mengikuti pbp-uas: satu folder aplikasi Laravel
 ```
 galangpedia/
 ├── galangpedia-web/        Aplikasi Laravel (setara mlbb-draft)
-│   ├── /heroes             Hero Encyclopedia (daftar hero + detail skill)
-│   └── /draft              Saran Draft Pick + Build Item
+│   └── /draft              3 tab: Saran Draft Pick | Build Item | Hero Encyclopedia
+│                           (/heroes dan /heroes/{id} otomatis diarahkan ke tab Hero Encyclopedia)
 └── galangpedia-backend/    Setara mlbb-backend
-    ├── python/             Service FastAPI (saran draft, item, build)
+    ├── python/             Service FastAPI (saran draft, item, build, ensiklopedia)
     └── sql/                Seed data hero (galangpedia_seed*.sql)
 ```
 
@@ -34,9 +34,13 @@ galangpedia/
    php artisan config:clear
    php artisan serve
    ```
-4. Buka `http://localhost:8000/heroes` dan `http://localhost:8000/draft`.
+4. Buka `http://localhost:8000/draft`, lalu pilih tab **Hero Encyclopedia**.
 
 ## Catatan
 - `.venv` dibuat ulang setiap folder dipindah, karena menyimpan path lengkap.
 - `.env` di `galangpedia-web` memakai MySQL (`DB_DATABASE=galangpedia`) dan `DRAFT_API_URL=http://127.0.0.1:8001`.
 - Gambar hero ada di `galangpedia-web/public/img/heroes`, gambar skill di `.../img/skills`, gambar item di `.../img/items`.
+- Data Hero Encyclopedia dibaca oleh service Python (bukan oleh PHP), jadi tab ini tidak butuh ekstensi `pdo_mysql` di PHP.
+  Kalau `.env` Laravel memakai `SESSION_DRIVER=database` atau `CACHE_STORE=database` dengan MySQL, aktifkan `extension=pdo_mysql`
+  di `php.ini`, atau ganti keduanya menjadi `file`.
+- `HeroController` dan view `resources/views/heroes/*` versi lama tetap ada di folder, tetapi tidak dipakai lagi oleh route.
