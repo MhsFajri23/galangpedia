@@ -1,0 +1,33 @@
+/* Simpan sebagai public/css/kalkulator.css (khusus halaman kalkulator) */
+body.calc-page{background:radial-gradient(900px 500px at 15% -10%,rgba(79,143,247,.18),transparent 60%),var(--bg)}
+.calc{max-width:720px;margin:0 auto;padding:56px 0 80px}
+.calc h1{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin:0 0 12px}
+.calc .lead{text-align:center;color:var(--muted);font-size:.95rem;line-height:1.6;margin:0 auto 36px;max-width:560px}
+.calc .row{margin-bottom:20px}
+.calc label{display:block;font-size:.82rem;font-weight:600;margin:0 0 8px}
+.calc input{width:100%;background:#141b2e;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--text);font:inherit;font-size:.95rem}
+.calc input::placeholder{color:#5d6985}
+.calc input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,143,247,.18)}
+.calc input[type=number]{-moz-appearance:textfield}
+.calc input[type=number]::-webkit-outer-spin-button,
+.calc input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.calc .actions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.calc .btn-main,.calc .btn-alt{display:block;text-align:center;padding:14px;border-radius:10px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid var(--blue)}
+.calc .btn-main{background:var(--blue);color:#fff}
+.calc .btn-main:hover{background:var(--blue2);border-color:var(--blue2)}
+.calc .btn-alt{background:none;color:var(--blue2)}
+.calc .btn-alt:hover{background:rgba(79,143,247,.12)}
+
+.calc .result{display:none;margin-top:28px;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:22px 24px}
+.calc .result.show{display:block}
+.calc .result.error{border-color:#7a2f2f;background:#1d1013;color:#ffb4b4;font-size:.9rem}
+.calc .result .big{font-size:2.4rem;font-weight:800;color:var(--blue2);line-height:1.1}
+.calc .result .big small{font-size:1rem;font-weight:600;color:var(--text);margin-left:10px}
+.calc .result dl{margin:18px 0 0;display:grid;gap:10px}
+.calc .result dl div{display:flex;justify-content:space-between;gap:16px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.calc .result dt{color:var(--muted)}
+.calc .result dd{margin:0;font-weight:700}
+.calc .result .note{margin:16px 0 0;color:var(--muted);font-size:.8rem;line-height:1.5}
+
+@media(max-width:560px){ .calc .actions{grid-template-columns:1fr} }

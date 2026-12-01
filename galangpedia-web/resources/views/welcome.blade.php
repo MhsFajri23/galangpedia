@@ -84,7 +84,7 @@
       <div class="bar"><b>Simulasi Draft</b><small>Pick &amp; Ban</small></div>
     </a>
 
-    <a href="#" class="card">
+    <a href="{{ route('winrate.index') }}" class="card">
       <div class="thumb"><img src="{{ asset('img/heroes/aldous.png') }}" alt=""></div>
       <div class="bar"><b>Kalkulator Winrate</b><small></small></div>
     </a>
