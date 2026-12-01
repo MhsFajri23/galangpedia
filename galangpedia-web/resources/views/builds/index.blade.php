@@ -157,11 +157,18 @@
 
 @push('scripts')
 @auth
+@php
+  $itemsJs = $items->map(function ($i) {
+      return ['id' => $i->id, 'name' => $i->name, 'cat' => $i->category, 'price' => (int) $i->price, 'img' => asset($i->image_url)];
+  })->values()->all();
+  $mineJs   = (object) $myBuilds->all();
+  $oldItems = array_map('intval', (array) old('items', []));
+@endphp
 <script>
 (function () {
-  const ITEMS = @json($items->map(fn ($i) => ['id' => $i->id, 'name' => $i->name, 'cat' => $i->category, 'price' => (int) $i->price, 'img' => asset($i->image_url)])->values());
-  const MINE  = @json((object) $myBuilds->all());
-  const OLD   = @json(array_map('intval', (array) old('items', [])));
+  const ITEMS = @json($itemsJs);
+  const MINE  = @json($mineJs);
+  const OLD   = @json($oldItems);
   const byId  = Object.fromEntries(ITEMS.map(i => [i.id, i]));
   const MAX = 6;
 
