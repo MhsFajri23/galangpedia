@@ -36,5 +36,13 @@ return [
     ],
     'draft' => ['url' => env('DRAFT_API_URL', 'http://127.0.0.1:8001')],
 
+    // Midtrans (default: SANDBOX / simulasi pembayaran)
+    'midtrans' => [
+        'server_key'    => env('MIDTRANS_SERVER_KEY'),
+        'client_key'    => env('MIDTRANS_CLIENT_KEY'),
+        'is_production' => (bool) env('MIDTRANS_IS_PRODUCTION', false),
+        'expiry_minutes' => (int) env('MIDTRANS_EXPIRY_MINUTES', 60),
+    ],
+
 ];
 

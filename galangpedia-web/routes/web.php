@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BuildController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\JokiAdminController;
+use App\Http\Controllers\JokiController;
 use App\Http\Controllers\WinrateController;
 use App\Http\Middleware\AdminOnly;
 
@@ -38,6 +40,20 @@ Route::middleware('guest')->group(function () {
     Route::post('/otp/resend', [AuthController::class, 'resendOtp'])->middleware('throttle:3,1')->name('otp.resend');
 });
 
+// ===== Joki Rank =====
+Route::get('/joki', [JokiController::class, 'index'])->name('joki.index');
+// Webhook Midtrans (tanpa login & tanpa CSRF)
+Route::post('/midtrans/notification', [JokiController::class, 'notification'])->name('midtrans.notification');
+
+Route::middleware('auth')->prefix('joki')->name('joki.')->group(function () {
+    Route::post('/', [JokiController::class, 'store'])->middleware('throttle:10,1')->name('store');
+    Route::get('/pesanan', [JokiController::class, 'myOrders'])->name('orders');
+    Route::get('/pesanan/{order}', [JokiController::class, 'show'])->name('show');
+    Route::post('/pesanan/{order}/bayar', [JokiController::class, 'pay'])->middleware('throttle:20,1')->name('pay');
+    Route::post('/pesanan/{order}/sinkron', [JokiController::class, 'sync'])->middleware('throttle:30,1')->name('sync');
+    Route::post('/pesanan/{order}/batal', [JokiController::class, 'cancel'])->name('cancel');
+});
+
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::get('/builds', [BuildController::class, 'index'])->name('builds.index');
 
@@ -63,4 +79,7 @@ Route::middleware(['auth', AdminOnly::class])->prefix('admin')->name('admin.')->
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::patch('/users/{user}/role', [AdminController::class, 'updateRole'])->whereNumber('user')->name('users.role');
     Route::delete('/users/{user}', [AdminController::class, 'destroyUser'])->whereNumber('user')->name('users.destroy');
+
+    Route::get('/joki', [JokiAdminController::class, 'index'])->name('joki.index');
+    Route::patch('/joki/{order}', [JokiAdminController::class, 'update'])->name('joki.update');
 });
