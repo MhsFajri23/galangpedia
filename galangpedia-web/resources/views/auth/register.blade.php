@@ -12,14 +12,14 @@
 <body class="auth-page">
 <div class="auth-shell">
 
-  {{-- ===== Kiri: gambar (diatur di auth.css) ===== --}}
+
   <aside class="auth-visual">
     <div class="eyebrow">MLBBpedia</div>
-    <h2>Gabung dan<br>kuasai arena.</h2>
-    <p>Buat akun untuk menyimpan hero favorit, build andalan, dan komposisi timmu.</p>
+    <h2>Login dan<br>kuasai len op don.</h2>
+    <p>Gas login biar ga pick popol jungle.</p>
   </aside>
 
-  {{-- ===== Kanan: form ===== --}}
+
   <main class="auth-panel">
     <div class="auth-main">
       <a href="/" class="back">&larr; Kembali ke beranda</a>
