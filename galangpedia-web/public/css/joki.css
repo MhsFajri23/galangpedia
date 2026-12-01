@@ -1,0 +1,117 @@
+/* Joki Rank: gelap keunguan + kuning, mengikuti referensi desain top-up */
+:root{
+  --jk-bg:#1c1a23; --jk-bg2:#2a2733; --jk-card:#4b475b; --jk-card2:#625d75; --jk-line:#ffffff1f;
+  --jk-ink:#f4f2fa; --jk-mute:#b6b1c7; --jk-yellow:#f6f23a; --jk-yellow-ink:#26240a;
+  --jk-price:#fffb4a; --jk-strike:#e0407f; --jk-ok:#3ecf8e; --jk-bad:#ff6b6b; --jk-warn:#ffc857;
+}
+body.jk{font-family:'Barlow Semi Condensed',system-ui,sans-serif;color:var(--jk-ink);min-height:100vh;
+  background:radial-gradient(1200px 600px at 20% -10%,#6a6451 0%,#2c2a30 45%,#18161d 100%) fixed;font-size:16px}
+.jk-wrap{max-width:1040px;margin:0 auto;padding:20px 16px 64px}
+.jk a{color:inherit}
+.jk-brand{font-size:24px;font-weight:700;text-decoration:none;letter-spacing:.2px}
+.jk-pill{background:#ffffff14;border:1px solid var(--jk-line);color:var(--jk-ink);border-radius:999px;padding:6px 14px;
+  font-size:14px;text-decoration:none;font-weight:500;cursor:pointer}
+.jk-pill:hover{background:#ffffff26}
+.jk-pill-main{background:var(--jk-yellow);color:var(--jk-yellow-ink);border-color:transparent;font-weight:700}
+.jk-pill-out{background:transparent}
+
+.jk-tabs{border-bottom:1px solid var(--jk-line)}
+.jk-tabs .nav-link{color:var(--jk-mute);border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600;padding:10px 16px}
+.jk-tabs .nav-link:hover{color:var(--jk-ink)}
+.jk-tabs .nav-link.active{background:transparent;color:var(--jk-yellow);border-bottom-color:var(--jk-yellow)}
+
+.jk-alert{border-radius:10px;padding:10px 14px;margin-bottom:16px;font-weight:500}
+.jk-alert.ok{background:#3ecf8e26;border:1px solid #3ecf8e66}
+.jk-alert.bad{background:#ff6b6b26;border:1px solid #ff6b6b66}
+.jk-alert.warn{background:#ffc85726;border:1px solid #ffc85766}
+
+/* panel bernomor (urutan memang berurutan: data akun -> paket -> kontak) */
+.jk-panel{background:#26232d99;border:1px solid var(--jk-line);border-radius:14px;margin-bottom:22px;overflow:hidden;backdrop-filter:blur(4px)}
+.jk-head{display:flex;align-items:stretch;background:#25222c;font-weight:700;font-size:18px}
+.jk-num{background:var(--jk-yellow);color:var(--jk-yellow-ink);min-width:46px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.jk-head .t{padding:13px 18px}
+.jk-body{padding:18px}
+.jk label.jk-l{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+.jk-in,.jk-sel{width:100%;background:#4a4659;border:1px solid transparent;color:var(--jk-ink);border-radius:9px;padding:11px 14px;font:inherit}
+.jk-in::placeholder{color:#a39eb8}
+.jk-in:focus,.jk-sel:focus{outline:0;border-color:var(--jk-yellow);box-shadow:0 0 0 3px #f6f23a33}
+.jk-sel option{color:#111}
+.jk-err{color:var(--jk-bad);font-size:13.5px;margin-top:4px}
+.jk-info{background:#78733f;border-radius:8px;padding:9px 14px;font-style:italic;font-size:14.5px;margin-top:14px}
+.jk-hint{color:var(--jk-mute);font-size:13.5px;margin-top:4px}
+
+/* chips hero */
+.jk-chips{display:flex;flex-wrap:wrap;gap:6px;background:#4a4659;border-radius:9px;padding:7px;min-height:46px;align-items:center}
+.jk-chips:focus-within{box-shadow:0 0 0 3px #f6f23a33;outline:1px solid var(--jk-yellow)}
+.jk-chip{background:var(--jk-yellow);color:var(--jk-yellow-ink);border-radius:999px;padding:3px 6px 3px 12px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.jk-chip button{border:0;background:#0002;color:inherit;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;cursor:pointer}
+.jk-chips input{flex:1;min-width:140px;background:transparent;border:0;color:var(--jk-ink);font:inherit;padding:4px 6px}
+.jk-chips input:focus{outline:0}
+
+/* filter rank */
+.jk-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.jk-filter button{background:#ffffff12;border:1px solid var(--jk-line);color:var(--jk-ink);border-radius:999px;padding:5px 14px;font-weight:600;cursor:pointer}
+.jk-filter button.on{background:var(--jk-yellow);color:var(--jk-yellow-ink);border-color:transparent}
+
+/* kartu paket */
+.jk-pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.jk-pkgs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.jk-pkgs{grid-template-columns:1fr}}
+.jk-pkg{position:relative;display:flex;flex-direction:column;background:var(--jk-card);border:2px solid transparent;border-radius:14px;cursor:pointer;overflow:hidden;transition:border-color .15s,transform .15s}
+.jk-pkg:hover{transform:translateY(-2px)}
+.jk-pkg input{position:absolute;opacity:0;pointer-events:none}
+.jk-pkg:has(input:checked){border-color:var(--jk-yellow);box-shadow:0 0 0 3px #f6f23a40}
+.jk-pkg:has(input:focus-visible){outline:3px solid #fff}
+.jk-pkg .top{padding:14px 16px 12px;flex:1}
+.jk-pkg .nm{font-weight:700;font-size:16.5px;line-height:1.25;margin-bottom:10px}
+.jk-pkg .pr{font-size:25px;font-weight:700;color:var(--jk-price);line-height:1}
+.jk-pkg .old{color:var(--jk-strike);text-decoration:line-through;font-size:14px;font-style:italic}
+.jk-pkg .bot{background:var(--jk-card2);padding:9px 12px;display:flex;justify-content:flex-end;gap:8px}
+.jk-disc{background:var(--jk-yellow);color:var(--jk-yellow-ink);border-radius:6px;padding:3px 9px;font-size:13.5px;font-weight:700}
+.jk-tag{background:#fff;color:#14532d;border-radius:6px;padding:3px 9px;font-size:12.5px;font-weight:700}
+.jk-pkg .tick{position:absolute;top:10px;right:10px;background:var(--jk-yellow);color:var(--jk-yellow-ink);border-radius:50%;width:24px;height:24px;
+  display:none;align-items:center;justify-content:center;font-weight:700}
+.jk-pkg:has(input:checked) .tick{display:flex}
+.jk-rank{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:8px;background:#0003}
+.r-Epic{color:#5eead4}.r-Legend{color:#fdba74}.r-Mythic{color:#d8b4fe}.r-Honor{color:#7dd3fc}.r-Glory{color:#fcd34d}.r-Immortal{color:#fda4af}
+
+/* ringkasan + tombol */
+.jk-sum{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#25222c;border:1px solid var(--jk-line);border-radius:14px;padding:16px 18px;position:sticky;bottom:12px;z-index:5}
+.jk-sum .tot{font-size:26px;font-weight:700;color:var(--jk-price)}
+.jk-btn{background:var(--jk-yellow);color:var(--jk-yellow-ink);border:0;border-radius:10px;padding:12px 26px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;display:inline-block}
+.jk-btn:hover{filter:brightness(1.06);color:var(--jk-yellow-ink)}
+.jk-btn:disabled{opacity:.5;cursor:not-allowed}
+.jk-btn-ghost{background:#ffffff14;color:var(--jk-ink);border:1px solid var(--jk-line)}
+.jk-btn-ghost:hover{background:#ffffff26;color:var(--jk-ink)}
+.jk-btn-danger{background:transparent;color:var(--jk-bad);border:1px solid #ff6b6b88}
+
+/* status */
+.jk-st{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13.5px;background:#ffffff1c}
+.st-pending{background:#ffc85730;color:var(--jk-warn)}
+.st-paid,.st-processing{background:#7dd3fc30;color:#7dd3fc}
+.st-completed{background:#3ecf8e30;color:var(--jk-ok)}
+.st-cancelled,.st-expired{background:#ff6b6b30;color:var(--jk-bad)}
+
+.jk-bar{height:14px;background:#0004;border-radius:999px;overflow:hidden}
+.jk-bar>i{display:block;height:100%;background:var(--jk-yellow);border-radius:999px;transition:width .4s}
+
+.jk-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--jk-line)}
+.jk-row:last-child{border-bottom:0}
+.jk-row .k{color:var(--jk-mute)}
+.jk-row .v{text-align:right;font-weight:600;word-break:break-word}
+
+.jk-order{display:block;text-decoration:none;background:var(--jk-card);border-radius:14px;padding:14px 16px;margin-bottom:12px;border:1px solid transparent}
+.jk-order:hover{border-color:var(--jk-yellow)}
+
+.jk-tl{list-style:none;margin:0;padding:0}
+.jk-tl li{position:relative;padding:0 0 16px 22px;border-left:2px solid var(--jk-line);margin-left:6px}
+.jk-tl li:last-child{padding-bottom:0}
+.jk-tl li::before{content:'';position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--jk-yellow)}
+.jk-tl small{color:var(--jk-mute)}
+
+.jk-table{width:100%;border-collapse:collapse}
+.jk-table th,.jk-table td{padding:9px 10px;border-bottom:1px solid var(--jk-line);text-align:left;vertical-align:top}
+.jk-table th{color:var(--jk-mute);font-weight:600;font-size:14px}
+.jk-mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.jk-cred{background:#0005;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
