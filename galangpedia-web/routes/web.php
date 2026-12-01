@@ -22,6 +22,7 @@ Route::get('/draft/encyclopedia', [DraftController::class, 'encyclopedia']);
 Route::get('/draft/encyclopedia/{id}', [DraftController::class, 'encyclopediaHero'])->whereNumber('id');
 Route::post('/draft/analyze', [DraftController::class, 'analyze']);
 
+
 // Alamat lama Hero Encyclopedia diarahkan ke tab barunya
 Route::get('/heroes', fn () => redirect('/draft#ensiklopedia'))->name('heroes.index');
 Route::get('/heroes/{id}', fn (int $id) => redirect('/draft#hero-' . $id))->whereNumber('id')->name('heroes.show');

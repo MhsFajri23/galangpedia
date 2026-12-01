@@ -1,0 +1,71 @@
+/* Simpan sebagai public/css/home.css (khusus halaman beranda) */
+:root{
+  --bg:#070b14; --panel:#0d1424; --line:#1b2640;
+  --text:#f2f5fb; --muted:#9aa5bd;
+  --blue:#4f8ff7; --blue2:#6ea8ff; --blue-dark:#2f6fe0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ---------- NAVBAR ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:1.15rem}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:6px}
+.nav-links a{padding:8px 14px;border-radius:8px;color:var(--muted);font-weight:500;font-size:.92rem}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:#121b30}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-right .who{color:var(--muted);font-size:.88rem;margin-right:6px}
+.btn-link{padding:8px 16px;border-radius:8px;font-weight:600;font-size:.9rem;color:var(--muted);background:none;border:0;cursor:pointer;font-family:inherit}
+.btn-link:hover{color:var(--text)}
+.btn-fill{padding:8px 18px;border-radius:8px;font-weight:600;font-size:.9rem;background:var(--blue);color:#fff}
+.btn-fill:hover{background:var(--blue2)}
+
+/* ---------- CAROUSEL ---------- */
+.carousel{position:relative;margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:21/8;min-height:240px;background:var(--panel)}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 7%;
+  background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .6s}
+.slide.active{opacity:1;visibility:visible}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,20,.85) 0%,rgba(7,11,20,.35) 55%,rgba(7,11,20,.05) 100%)}
+.slide > *{position:relative;max-width:520px}
+.slide .tag{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue2);margin-bottom:12px}
+.slide h2{margin:0 0 12px;font-size:clamp(1.5rem,3.6vw,2.8rem);line-height:1.1;font-weight:800}
+.slide p{margin:0 0 20px;color:#cdd6ea;font-size:.95rem;line-height:1.55}
+.slide .btn-fill{display:inline-block;width:max-content}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:42px;height:42px;border-radius:50%;border:0;
+  background:rgba(7,11,20,.55);color:#fff;font-size:1.2rem;cursor:pointer;backdrop-filter:blur(4px)}
+.arrow:hover{background:var(--blue)}
+.arrow.prev{left:14px} .arrow.next{right:14px}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+.dots button.active{background:var(--blue);width:26px;border-radius:6px}
+
+/* ---------- CARD FITUR ---------- */
+.section-head{margin:44px 0 20px}
+.section-head h3{margin:0 0 6px;font-size:1.3rem;font-weight:800;letter-spacing:.02em}
+.section-head p{margin:0;color:var(--muted);font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:60px}
+.card{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 12px 30px rgba(79,143,247,.18)}
+.card .thumb{height:130px;background:linear-gradient(160deg,#10224a,#0a1224);overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(1) brightness(.85);transition:filter .3s,transform .3s}
+.card:hover .thumb img{filter:none;transform:scale(1.06)}
+.card .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%)}
+.card .bar b{font-size:1.02rem;font-weight:700;color:#fff}
+.card .bar small{font-size:.76rem;color:#dbe8ff;text-align:right}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.8rem;text-align:center}
+
+/* ---------- RESPONSIF ---------- */
+@media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:640px){
+  .nav-links{display:none}
+  .grid{grid-template-columns:1fr}
+  .carousel{aspect-ratio:auto;height:260px}
+  .arrow{display:none}
+}
