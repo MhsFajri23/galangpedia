@@ -60,7 +60,18 @@
 </head>
 <body class="bg-body-tertiary">
 <div class="container py-4" style="max-width:980px">
-  <h1 class="h4">MLBB Draft Advisor</h1>
+ <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+  <h1 class="h4 mb-0 me-auto">MLBB Draft Advisor</h1>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ route('favorites.index') }}">Hero favorit</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ route('builds.index') }}">Leaderboard build</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ route('winrate.index') }}">Win rate</a>
+  @auth
+    @if (auth()->user()->isAdmin())<a class="btn btn-sm btn-outline-primary" href="{{ route('admin.dashboard') }}">Admin</a>@endif
+    <form method="POST" action="{{ route('logout') }}" class="m-0">@csrf<button class="btn btn-sm btn-outline-danger">Keluar ({{ auth()->user()->username }})</button></form>
+  @else
+    <a class="btn btn-sm btn-primary" href="{{ route('login') }}">Masuk</a>
+  @endauth
+</div>
 
   <ul class="nav nav-tabs mb-3" role="tablist">
     <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabDraft" type="button">Saran Draft Pick</button></li>
