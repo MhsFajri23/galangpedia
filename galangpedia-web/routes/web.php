@@ -3,6 +3,11 @@
 use App\Http\Controllers\DraftController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BuildController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\WinrateController;
+use App\Http\Middleware\AdminOnly;
 
 Route::get('/', function () {
     return view('welcome');
@@ -33,3 +38,28 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::get('/builds', [BuildController::class, 'index'])->name('builds.index');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', fn () => auth()->user()->isAdmin()
+        ? redirect()->route('admin.dashboard')
+        : redirect()->route('favorites.index'))->name('dashboard');
+
+    Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
+    Route::post('/favorites/{hero}', [FavoriteController::class, 'toggle'])->whereNumber('hero')->name('favorites.toggle');
+
+    Route::post('/builds', [BuildController::class, 'store'])->name('builds.store');
+    Route::post('/builds/{build}/vote', [BuildController::class, 'vote'])->middleware('throttle:60,1')->name('builds.vote');
+    Route::delete('/builds/{build}', [BuildController::class, 'destroy'])->name('builds.destroy');
+
+    Route::get('/winrate', [WinrateController::class, 'index'])->name('winrate.index');
+    Route::get('/winrate/{hero}/history', [WinrateController::class, 'history'])->whereNumber('hero')->name('winrate.history');
+    Route::post('/winrate', [WinrateController::class, 'store'])->name('winrate.store');
+    Route::delete('/winrate/{log}', [WinrateController::class, 'destroy'])->whereNumber('log')->name('winrate.destroy');
+});
+
+Route::middleware(['auth', AdminOnly::class])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::patch('/users/{user}/role', [AdminController::class, 'updateRole'])->whereNumber('user')->name('users.role');
+    Route::delete('/users/{user}', [AdminController::class, 'destroyUser'])->whereNumber('user')->name('users.destroy');
+});

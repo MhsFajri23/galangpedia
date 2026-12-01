@@ -10,23 +10,30 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    protected $table = 'users';
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    // PENYEBAB ERROR "Unknown column 'updated_at'": Laravel otomatis mengisi created_at & updated_at.
+    public $timestamps = false;
+
+    protected $fillable = ['username', 'email', 'password_hash', 'role', 'created_at'];
+
+    protected $hidden = ['password_hash'];
+
     protected function casts(): array
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return ['created_at' => 'datetime'];
+    }
+
+    /** Laravel membaca hash password dari kolom `password_hash`. */
+    public function getAuthPassword(): string
+    {
+        return (string) $this->password_hash;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }
