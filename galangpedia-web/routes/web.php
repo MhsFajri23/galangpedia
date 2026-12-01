@@ -13,7 +13,7 @@ use App\Http\Middleware\AdminOnly;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 // Halaman utama: tab Saran Draft Pick, Build Item, dan Hero Encyclopedia
 Route::get('/draft', [DraftController::class, 'index']);

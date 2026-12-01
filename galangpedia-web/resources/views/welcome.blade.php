@@ -19,8 +19,8 @@
     <nav class="nav-links">
       <a href="/" class="active">Beranda</a>
       {{-- GANTI href "#" dengan route fiturmu --}}
-      <a href="#">Analisis Draft</a>
-      <a href="#">Hero</a>
+      <!-- <a href="#">Analisis Draft</a>
+      <a href="#">Hero</a> -->
     </nav>
 
     <div class="nav-right">
@@ -89,7 +89,7 @@
       <div class="bar"><b>Kalkulator Winrate</b><small></small></div>
     </a>
 
-    <a href="#" class="card">
+    <a href="{{ route('heroes.index') }}" class="card">
       <div class="thumb"><img src="{{ asset('img/heroes/aamon.png') }}" alt=""></div>
       <div class="bar"><b>Daftar Hero</b><small>Semua hero</small></div>
     </a>
@@ -99,7 +99,7 @@
       <div class="bar"><b>Daftar Item</b><small>Semua item</small></div>
     </a>
 
-    <a href="#" class="card">
+    <a href="{{ route('joki.index') }}" class="card">
       <div class="thumb"><img src="{{ asset('img/heroes/angela.png') }}" alt=""></div>
       <div class="bar"><b>Order Joki</b><small></small></div>
     </a>

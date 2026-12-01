@@ -154,7 +154,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('heroes.index'));
+        return redirect()->route('home');
     }
 
     public function resendOtp(Request $request)
