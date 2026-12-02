@@ -6,6 +6,7 @@ use App\Models\FavoriteHero;
 use App\Models\Hero;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\UserProfile;
 
 class FavoriteController extends Controller
 {
@@ -43,6 +44,7 @@ class FavoriteController extends Controller
 
         if ($row) {
             FavoriteHero::where('user_id', $uid)->where('hero_id', $hero)->delete();
+            UserProfile::where('user_id', $uid)->where('featured_hero_id', $hero)->update(['featured_hero_id' => null]);
             $on = false;
         } else {
             FavoriteHero::create(['user_id' => $uid, 'hero_id' => $hero, 'created_at' => now()]);

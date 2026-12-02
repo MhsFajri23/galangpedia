@@ -10,6 +10,8 @@ use App\Http\Controllers\JokiAdminController;
 use App\Http\Controllers\JokiController;
 use App\Http\Controllers\WinrateController;
 use App\Http\Middleware\AdminOnly;
+use App\Http\Controllers\LeaderboardController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -26,8 +28,8 @@ Route::post('/draft/analyze', [DraftController::class, 'analyze']);
 
 
 // Alamat lama Hero Encyclopedia diarahkan ke tab barunya
-Route::get('/heroes', fn () => redirect('/draft#ensiklopedia'))->name('heroes.index');
-Route::get('/heroes/{id}', fn (int $id) => redirect('/draft#hero-' . $id))->whereNumber('id')->name('heroes.show');
+Route::get('/heroes', fn() => redirect('/draft#ensiklopedia'))->name('heroes.index');
+Route::get('/heroes/{id}', fn(int $id) => redirect('/draft#hero-' . $id))->whereNumber('id')->name('heroes.show');
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.submit');
@@ -58,7 +60,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::get('/builds', [BuildController::class, 'index'])->name('builds.index');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', fn () => auth()->user()->isAdmin()
+    Route::get('/dashboard', fn() => auth()->user()->isAdmin()
         ? redirect()->route('admin.dashboard')
         : redirect()->route('favorites.index'))->name('dashboard');
 
@@ -82,4 +84,12 @@ Route::middleware(['auth', AdminOnly::class])->prefix('admin')->name('admin.')->
 
     Route::get('/joki', [JokiAdminController::class, 'index'])->name('joki.index');
     Route::patch('/joki/{order}', [JokiAdminController::class, 'update'])->name('joki.update');
+});
+
+Route::get('/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard.index');
+Route::get('/players/{user}', [ProfileController::class, 'show'])->whereNumber('user')->name('players.show');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 });
