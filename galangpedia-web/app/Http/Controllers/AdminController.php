@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
+use App\Models\UserProfile;
 
 class AdminController extends Controller
 {
@@ -95,6 +96,7 @@ class AdminController extends Controller
             BuildVote::where('user_id', $target->id)->delete();    // vote yang dia berikan
             UserBuild::where('user_id', $target->id)->delete();
             FavoriteHero::where('user_id', $target->id)->delete();
+            UserProfile::where('user_id', $target->id)->delete();
             WinrateLog::where('user_id', $target->id)->delete();
             EmailOtp::where('email', $target->email)->delete();
 

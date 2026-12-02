@@ -22,6 +22,7 @@
         <li class="nav-item"><a class="nav-link" href="{{ url('/draft') }}">Analisis draft</a></li>
         <li class="nav-item"><a class="nav-link {{ request()->routeIs('favorites.*') ? 'active fw-semibold' : '' }}" href="{{ route('favorites.index') }}">Hero favorit</a></li>
         <li class="nav-item"><a class="nav-link {{ request()->routeIs('builds.*') ? 'active fw-semibold' : '' }}" href="{{ route('builds.index') }}">Leaderboard build</a></li>
+        <li class="nav-item"><a class="nav-link {{ request()->routeIs('leaderboard.*') || request()->routeIs('players.*') ? 'active fw-semibold' : '' }}" href="{{ route('leaderboard.index') }}">Leaderboard pemain</a></li>
         <li class="nav-item"><a class="nav-link {{ request()->routeIs('winrate.*') ? 'active fw-semibold' : '' }}" href="{{ route('winrate.index') }}">Win rate</a></li>
         @auth
           @if (auth()->user()->isAdmin())
@@ -34,6 +35,7 @@
           <span class="small text-secondary">{{ auth()->user()->username }}
             @if (auth()->user()->role !== 'user')<span class="badge text-bg-secondary">{{ auth()->user()->role }}</span>@endif
           </span>
+          <a class="btn btn-sm btn-outline-primary" href="{{ route('profile.edit') }}">Profil</a>
           <form method="POST" action="{{ route('logout') }}" class="m-0">
             @csrf
             <button class="btn btn-sm btn-outline-secondary">Keluar</button>
