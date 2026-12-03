@@ -28,8 +28,9 @@ Route::post('/draft/analyze', [DraftController::class, 'analyze']);
 
 
 // Alamat lama Hero Encyclopedia diarahkan ke tab barunya
-Route::get('/heroes', fn() => redirect('/draft#ensiklopedia'))->name('heroes.index');
-Route::get('/heroes/{id}', fn(int $id) => redirect('/draft#hero-' . $id))->whereNumber('id')->name('heroes.show');
+// Hero Encyclopedia: halaman sendiri (dibuka dari card di beranda)
+Route::view('/heroes', 'encyclopedia')->name('heroes.index');
+Route::get('/heroes/{id}', fn(int $id) => redirect('/heroes#hero-' . $id))->whereNumber('id')->name('heroes.show');
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.submit');
