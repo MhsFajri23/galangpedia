@@ -26,6 +26,10 @@
     <div class="nav-right">
       @auth
         <span class="who">{{ auth()->user()->username ?? auth()->user()->name }}</span>
+        <a href="{{ route('profile.edit') }}" class="btn-link">Profil</a>
+        @if (auth()->user()->isAdmin())
+          <a href="{{ route('admin.dashboard') }}" class="btn-link">Admin</a>
+        @endif
         @if (Route::has('logout'))
           <form method="POST" action="{{ route('logout') }}" style="margin:0">
             @csrf
@@ -56,14 +60,14 @@
       <div class="tag">Simulasi Draft</div>
       <h2>Latihan draft<br>sebelum ranked.</h2>
       <p>Coba pick dan ban dalam simulasi, lalu lihat kekuatan dan kelemahan komposisimu.</p>
-      <a href="#" class="btn-fill">Coba simulasi</a>
+      <a href="{{ url('/draft') }}" class="btn-fill">Coba simulasi</a>
     </div>
 
     <div class="slide" style="background-image:linear-gradient(135deg,#1a2a5e,#0a1224)">
       <div class="tag">Build Item</div>
       <h2>Racik build<br>untuk tiap situasi.</h2>
       <p>Simpan kombinasi item andalanmu dan bandingkan efeknya untuk setiap hero.</p>
-      <a href="#" class="btn-fill">Lihat build</a>
+      <a href="{{ route('builds.index') }}" class="btn-fill">Lihat build</a>
     </div>
 
     <button class="arrow prev" aria-label="Sebelumnya">&#8249;</button>
@@ -104,9 +108,19 @@
       <div class="bar"><b>Order Joki</b><small></small></div>
     </a>
 
-    <a href="#" class="card">
-      <div class="thumb"><img src="{{ asset('img/heroes/arlott.png') }}" alt=""></div>
-      <div class="bar"><b>-</b><small>-</small></div>
+    <a href="{{ route('favorites.index') }}" class="card">
+      <div class="thumb"><img src="{{ asset('img/heroes/alice.png') }}" alt=""></div>
+      <div class="bar"><b>Hero Favorit</b><small>Tandai hero</small></div>
+    </a>
+
+    <a href="{{ route('builds.index') }}" class="card">
+      <div class="thumb"><img src="{{ asset('img/heroes/alpha.png') }}" alt=""></div>
+      <div class="bar"><b>Leaderboard Build</b><small>Build terbaik</small></div>
+    </a>
+
+    <a href="{{ route('leaderboard.index') }}" class="card">
+      <div class="thumb"><img src="{{ asset('img/heroes/argus.png') }}" alt=""></div>
+      <div class="bar"><b>Leaderboard Pemain</b><small>Peringkat</small></div>
     </a>
   </section>
 

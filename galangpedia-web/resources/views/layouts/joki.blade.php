@@ -15,7 +15,8 @@
 <body class="jk">
 <div class="jk-wrap">
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-    <a class="jk-brand me-auto" href="{{ url('/draft') }}">Galangpedia</a>
+    <a class="jk-brand me-auto" href="{{ route('home') }}">Galangpedia</a>
+    <a class="jk-pill" href="{{ route('home') }}">&larr; Beranda</a>
     @auth
       <a class="jk-pill" href="{{ route('joki.orders') }}">Pesanan saya</a>
       @if (auth()->user()->isAdmin())<a class="jk-pill" href="{{ route('admin.joki.index') }}">Kelola joki</a>@endif
@@ -25,12 +26,6 @@
       <a class="jk-pill jk-pill-main" href="{{ route('login') }}">Masuk</a>
     @endauth
   </div>
-
-  <ul class="nav nav-tabs jk-tabs mb-4">
-    <li class="nav-item"><a class="nav-link" href="{{ url('/draft') }}">Saran Draft Pick</a></li>
-    <li class="nav-item"><a class="nav-link" href="{{ url('/draft#ensiklopedia') }}">Hero Encyclopedia</a></li>
-    <li class="nav-item"><a class="nav-link active" href="{{ route('joki.index') }}">Joki Rank</a></li>
-  </ul>
 
   @if (session('status'))<div class="jk-alert ok">{{ session('status') }}</div>@endif
   @if (session('error'))<div class="jk-alert bad">{{ session('error') }}</div>@endif

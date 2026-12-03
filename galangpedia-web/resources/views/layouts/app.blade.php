@@ -11,40 +11,23 @@
   @stack('head')
 </head>
 <body class="bg-body-tertiary">
-<nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top">
-  <div class="container" style="max-width:1100px">
-    <a class="navbar-brand fw-bold" href="{{ url('/') }}">MLBB<span class="text-primary">pedia</span></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Buka menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="{{ url('/draft') }}">Analisis draft</a></li>
-        <li class="nav-item"><a class="nav-link {{ request()->routeIs('favorites.*') ? 'active fw-semibold' : '' }}" href="{{ route('favorites.index') }}">Hero favorit</a></li>
-        <li class="nav-item"><a class="nav-link {{ request()->routeIs('builds.*') ? 'active fw-semibold' : '' }}" href="{{ route('builds.index') }}">Leaderboard build</a></li>
-        <li class="nav-item"><a class="nav-link {{ request()->routeIs('leaderboard.*') || request()->routeIs('players.*') ? 'active fw-semibold' : '' }}" href="{{ route('leaderboard.index') }}">Leaderboard pemain</a></li>
-        <li class="nav-item"><a class="nav-link {{ request()->routeIs('winrate.*') ? 'active fw-semibold' : '' }}" href="{{ route('winrate.index') }}">Win rate</a></li>
-        @auth
-          @if (auth()->user()->isAdmin())
-            <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard admin</a></li>
-          @endif
-        @endauth
-      </ul>
-      <div class="d-flex align-items-center gap-2">
-        @auth
-          <span class="small text-secondary">{{ auth()->user()->username }}
-            @if (auth()->user()->role !== 'user')<span class="badge text-bg-secondary">{{ auth()->user()->role }}</span>@endif
-          </span>
-          <a class="btn btn-sm btn-outline-primary" href="{{ route('profile.edit') }}">Profil</a>
-          <form method="POST" action="{{ route('logout') }}" class="m-0">
-            @csrf
-            <button class="btn btn-sm btn-outline-secondary">Keluar</button>
-          </form>
-        @else
-          <a class="btn btn-sm btn-outline-primary" href="{{ route('login') }}">Masuk</a>
-          <a class="btn btn-sm btn-primary" href="{{ route('register') }}">Daftar</a>
-        @endauth
-      </div>
+<nav class="navbar bg-body border-bottom sticky-top">
+  <div class="container d-flex flex-wrap align-items-center gap-2" style="max-width:1100px">
+    <a class="navbar-brand fw-bold me-1" href="{{ route('home') }}">MLBB<span class="text-primary">pedia</span></a>
+    <a class="btn btn-sm btn-outline-secondary" href="{{ route('home') }}">&larr; Beranda</a>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      @auth
+        <span class="small text-secondary">{{ auth()->user()->username }}
+          @if (auth()->user()->role !== 'user')<span class="badge text-bg-secondary">{{ auth()->user()->role }}</span>@endif
+        </span>
+        <form method="POST" action="{{ route('logout') }}" class="m-0">
+          @csrf
+          <button class="btn btn-sm btn-outline-secondary">Keluar</button>
+        </form>
+      @else
+        <a class="btn btn-sm btn-outline-primary" href="{{ route('login') }}">Masuk</a>
+        <a class="btn btn-sm btn-primary" href="{{ route('register') }}">Daftar</a>
+      @endauth
     </div>
   </div>
 </nav>
