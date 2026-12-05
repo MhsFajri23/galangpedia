@@ -34,7 +34,7 @@ galangpedia/
    php artisan config:clear
    php artisan serve
    ```
-4. Buka `http://localhost:8000/draft`, lalu pilih tab **Hero Encyclopedia**.
+4. Buka `http://localhost:8000/`, lalu pilih tab **Hero Encyclopedia**.
 
 ## Catatan
 - `.venv` dibuat ulang setiap folder dipindah, karena menyimpan path lengkap.

@@ -45,6 +45,7 @@ Route::middleware('guest')->group(function () {
 
 // ===== Joki Rank =====
 Route::get('/joki', [JokiController::class, 'index'])->name('joki.index');
+Route::get('/joki/ulasan', [JokiController::class, 'reviews'])->middleware('throttle:60,1')->name('joki.reviews');
 // Webhook Midtrans (tanpa login & tanpa CSRF)
 Route::post('/midtrans/notification', [JokiController::class, 'notification'])->name('midtrans.notification');
 
@@ -55,6 +56,7 @@ Route::middleware('auth')->prefix('joki')->name('joki.')->group(function () {
     Route::post('/pesanan/{order}/bayar', [JokiController::class, 'pay'])->middleware('throttle:20,1')->name('pay');
     Route::post('/pesanan/{order}/sinkron', [JokiController::class, 'sync'])->middleware('throttle:30,1')->name('sync');
     Route::post('/pesanan/{order}/batal', [JokiController::class, 'cancel'])->name('cancel');
+    Route::post('/pesanan/{order}/ulasan', [JokiController::class, 'review'])->middleware('throttle:10,1')->name('review');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
@@ -85,6 +87,7 @@ Route::middleware(['auth', AdminOnly::class])->prefix('admin')->name('admin.')->
 
     Route::get('/joki', [JokiAdminController::class, 'index'])->name('joki.index');
     Route::patch('/joki/{order}', [JokiAdminController::class, 'update'])->name('joki.update');
+    Route::delete('/joki/ulasan/{review}', [JokiAdminController::class, 'destroyReview'])->whereNumber('review')->name('joki.reviews.destroy');
 });
 
 Route::get('/leaderboard', [LeaderboardController::class, 'index'])->name('leaderboard.index');

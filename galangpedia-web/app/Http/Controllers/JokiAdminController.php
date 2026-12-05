@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\JokiOrder;
+use App\Models\JokiReview;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -14,7 +15,7 @@ class JokiAdminController extends Controller
     {
         $filter = $request->query('status');
 
-        $orders = JokiOrder::with(['user', 'account', 'latestPayment'])
+        $orders = JokiOrder::with(['user', 'account', 'latestPayment', 'review'])
             ->when($filter && isset(JokiOrder::STATUS_LABELS[$filter]), fn ($q) => $q->where('status', $filter))
             ->latest('id')
             ->get();
@@ -24,6 +25,14 @@ class JokiAdminController extends Controller
             'filter' => $filter,
             'counts' => JokiOrder::selectRaw('status, count(*) c')->groupBy('status')->pluck('c', 'status'),
         ]);
+    }
+
+    /** Moderasi: hapus ulasan yang tidak pantas. */
+    public function destroyReview(JokiReview $review): RedirectResponse
+    {
+        $review->delete();
+
+        return back()->with('status', 'Ulasan dihapus.');
     }
 
     public function update(Request $request, JokiOrder $order): RedirectResponse

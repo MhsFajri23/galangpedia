@@ -115,3 +115,58 @@ body.jk{font-family:'Barlow Semi Condensed',system-ui,sans-serif;color:var(--jk-
 .jk-mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
 .jk-cred{background:#0005;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Ulasan & bintang ===== */
+.jk-stars{--v:100%;display:inline-block;width:fit-content;align-self:flex-start;letter-spacing:2px;font-size:18px;line-height:1;white-space:nowrap;
+  background:linear-gradient(90deg,var(--jk-yellow) var(--v),#ffffff33 var(--v));-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent}
+.jk-ratelink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#ffffff12;border:1px solid var(--jk-line);
+  border-radius:999px;padding:5px 14px}
+.jk-ratelink:hover{background:#ffffff22}
+.jk-rsum{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--jk-line)}
+.jk-rsum-score{text-align:center;min-width:130px}
+.jk-rsum-score .big{font-size:54px;font-weight:700;line-height:1;color:var(--jk-price)}
+.jk-rsum-bars{flex:1;min-width:220px}
+.jk-rbar{display:grid;grid-template-columns:38px 1fr 34px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.jk-rbar .n{text-align:right;color:var(--jk-mute)}
+.jk-rbar .jk-bar{height:10px}
+.jk-av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--jk-yellow);color:var(--jk-yellow-ink);font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.jk-rev-pkg{color:var(--jk-mute);font-size:13.5px;margin-top:2px}
+
+/* input bintang (radio, bisa dipakai keyboard) */
+.jk-rate{position:relative;display:inline-flex;flex-direction:row-reverse;gap:4px}
+.jk-rate input{position:absolute;opacity:0;width:1px;height:1px}
+.jk-rate label{font-size:38px;line-height:1;color:#ffffff40;cursor:pointer;padding:0 2px;border-radius:6px;transition:color .1s}
+.jk-rate input:checked ~ label,.jk-rate label:hover,.jk-rate label:hover ~ label{color:var(--jk-yellow)}
+.jk-rate input:focus-visible + label{outline:2px solid #fff;outline-offset:2px}
+textarea.jk-in{resize:vertical;min-height:90px}
+
+legend.jk-l{float:none;width:auto;font-size:15px;font-weight:600;margin-bottom:6px}
+
+/* ===== Carousel ulasan: berputar tanpa batas, tanpa scrollbar ===== */
+.jk-marq-view{overflow:hidden;padding:6px 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.jk-marq-view:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.jk-marq-track{display:flex;width:max-content;will-change:transform;animation:jkMarquee var(--dur,40s) linear infinite}
+.jk-marq-set{display:flex;gap:16px;padding-right:16px}
+@keyframes jkMarquee{to{transform:translateX(calc(-100% / var(--copies,2)))}}
+.jk-marq-view:hover .jk-marq-track,.jk-marq-view:focus-within .jk-marq-track,.jk-marq.is-paused .jk-marq-track{animation-play-state:paused}
+.jk-marq.is-static .jk-marq-view{-webkit-mask-image:none;mask-image:none}
+.jk-marq.is-static .jk-marq-track{animation:none;width:100%;justify-content:center}
+.jk-marq.is-static .jk-marq-set{flex-wrap:wrap;justify-content:center;padding-right:0}
+.jk-marq.is-static .jk-marq-btn{display:none}
+.jk-marq-btn{margin-top:12px}
+.jk-rc{flex:none;width:min(300px,78vw);background:var(--jk-card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.jk-rc-head{display:flex;align-items:center;gap:10px}
+.jk-rc-text{margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line}
+@keyframes jkNew{from{box-shadow:0 0 0 3px var(--jk-yellow)}to{box-shadow:0 0 0 0 transparent}}
+.jk-new{animation:jkNew 3s ease-out}
+/* gerakan dimatikan bila pengguna memintanya: kartu bisa digeser/diswipe, tanpa scrollbar */
+@media (prefers-reduced-motion:reduce){
+  .jk-marq-view{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .jk-marq-view::-webkit-scrollbar{display:none}
+  .jk-marq-track{animation:none}
+  .jk-marq-clone,.jk-marq-btn{display:none}
+  .jk-new{animation:none}
+}
