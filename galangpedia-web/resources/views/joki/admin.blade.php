@@ -66,6 +66,18 @@
           <button class="jk-btn" style="padding:10px 20px;font-size:15px">Simpan</button>
         </form>
       @endif
+      @if ($o->review)
+        <div class="jk-cred">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <strong>Ulasan:</strong> @include('joki.partials.stars', ['value' => $o->review->rating]) <span>{{ $o->review->rating }}/5</span>
+            <form method="POST" action="{{ route('admin.joki.reviews.destroy', $o->review) }}" class="ms-auto m-0"
+                  onsubmit="return confirm('Hapus ulasan ini?')">@csrf @method('DELETE')
+              <button class="jk-btn jk-btn-danger" style="padding:3px 12px;font-size:14px">Hapus</button>
+            </form>
+          </div>
+          @if ($o->review->comment)<div class="mt-1">{{ $o->review->comment }}</div>@endif
+        </div>
+      @endif
     </div>
   </section>
 @empty

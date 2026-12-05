@@ -79,6 +79,36 @@
       </section>
     @endif
 
+    {{-- ULASAN: hanya setelah pesanan selesai --}}
+    @if ($order->status === 'completed')
+      @php $rv = $order->review; $rate = (int) old('rating', $rv?->rating ?? 0); @endphp
+      <section class="jk-panel" id="ulasan">
+        <div class="jk-head"><div class="jk-num">★</div><div class="t">{{ $rv ? 'Ulasanmu' : 'Beri ulasan' }}</div></div>
+        <div class="jk-body">
+          <form method="POST" action="{{ route('joki.review', $order) }}">
+            @csrf
+            <fieldset class="border-0 p-0 m-0">
+              <legend class="jk-l">Seberapa puas kamu dengan jokinya?</legend>
+              <div class="jk-rate">
+                @for ($i = 5; $i >= 1; $i--)
+                  <input type="radio" id="rate{{ $i }}" name="rating" value="{{ $i }}" @checked($rate === $i) required>
+                  <label for="rate{{ $i }}" title="{{ $i }} bintang"><span class="visually-hidden">{{ $i }} bintang</span>★</label>
+                @endfor
+              </div>
+              @error('rating')<div class="jk-err">{{ $message }}</div>@enderror
+            </fieldset>
+
+            <label class="jk-l mt-3" for="comment">Komentar (opsional)</label>
+            <textarea class="jk-in" id="comment" name="comment" rows="3" maxlength="500" placeholder="Ceritakan pengalamanmu: kecepatan, komunikasi, hasil rank…">{{ old('comment', $rv?->comment) }}</textarea>
+            @error('comment')<div class="jk-err">{{ $message }}</div>@enderror
+            <div class="jk-hint">Tampil publik di halaman Joki Rank bersama username-mu. Kamu bisa memperbaruinya kapan saja.</div>
+
+            <button class="jk-btn mt-3">{{ $rv ? 'Perbarui ulasan' : 'Kirim ulasan' }}</button>
+          </form>
+        </div>
+      </section>
+    @endif
+
     {{-- TIMELINE --}}
     <section class="jk-panel">
       <div class="jk-head"><div class="jk-num">↺</div><div class="t">Riwayat status</div></div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Hero;
 use App\Models\JokiOrder;
 use App\Models\JokiPackage;
+use App\Models\JokiReview;
 use App\Services\MidtransService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -19,6 +20,9 @@ class JokiController extends Controller
 {
     private const MAX_PENDING = 3;
 
+    /** Batas ulasan yang ditampilkan di carousel: hanya yang terbaru. */
+    private const REVIEWS_MAX = 50;
+
     public function __construct(private MidtransService $midtrans)
     {
     }
@@ -31,7 +35,12 @@ class JokiController extends Controller
             session()->put('url.intended', route('joki.index'));
         }
 
+        $reviews = $this->latestReviews();
+
         return view('joki.index', [
+            'summary'    => $this->reviewSummary(),
+            'maxReviews' => self::REVIEWS_MAX,
+            'reviews'    => $reviews,
             'packages' => JokiPackage::where('is_active', true)->orderBy('sort_order')->get(),
             'ranks'    => JokiPackage::where('is_active', true)->orderBy('sort_order')->pluck('rank_group')->unique()->values(),
             'heroes'   => Hero::orderBy('name')->pluck('name'),
@@ -108,6 +117,57 @@ class JokiController extends Controller
         return redirect()->route('joki.show', $order)->with('autopay', true);
     }
 
+    /**
+     * JSON untuk carousel: ulasan yang lebih baru dari ?after=<id terbaru yang sudah tampil>.
+     * Dipanggil berkala oleh halaman agar ulasan baru muncul sendiri di depan carousel.
+     */
+    public function reviews(Request $request): JsonResponse
+    {
+        $rows = JokiReview::with(['user:id,username', 'order:id,package_name'])
+            ->where('id', '>', $request->integer('after'))
+            ->orderByDesc('id')
+            ->limit(self::REVIEWS_MAX)
+            ->get();
+
+        return response()->json([
+            'html'    => $rows->isEmpty() ? '' : view('joki.partials.review-items', ['reviews' => $rows])->render(),
+            'summary' => $rows->isEmpty() ? null : view('joki.partials.review-summary', ['summary' => $this->reviewSummary()])->render(),
+            'latest'  => (int) (JokiReview::max('id') ?? 0),
+        ]);
+    }
+
+    /** Simpan / perbarui ulasan. Hanya pemilik pesanan, dan hanya setelah pesanan SELESAI. */
+    public function review(Request $request, JokiOrder $order): RedirectResponse
+    {
+        $this->own($request, $order);
+
+        if ($order->status !== JokiOrder::COMPLETED) {
+            return back()->with('error', 'Ulasan baru bisa dikirim setelah pesanan selesai.');
+        }
+
+        $data = $request->validate([
+            'rating'  => ['required', 'integer', 'between:1,5'],
+            'comment' => ['nullable', 'string', 'max:500'],
+        ], [
+            'rating.required' => 'Pilih jumlah bintang dulu.',
+            'rating.integer'  => 'Pilih jumlah bintang dulu.',
+            'rating.between'  => 'Bintang harus antara 1 sampai 5.',
+            'comment.max'     => 'Komentar maksimal 500 karakter.',
+        ]);
+
+        JokiReview::updateOrCreate(
+            ['joki_order_id' => $order->id],
+            [
+                'user_id' => $order->user_id,
+                'rating'  => (int) $data['rating'],
+                'comment' => $data['comment'] ?? null,
+            ]
+        );
+
+        return redirect(route('joki.show', $order) . '#ulasan')
+            ->with('status', 'Terima kasih! Ulasanmu sudah tampil di halaman Joki Rank.');
+    }
+
     public function myOrders(Request $request): View
     {
         $orders = JokiOrder::where('user_id', $request->user()->id)->latest('id')->get();
@@ -122,7 +182,7 @@ class JokiController extends Controller
 
         $order->syncExpiry();
         $this->pullStatusFromMidtrans($order);
-        $order->refresh()->load(['logs', 'payments' => fn ($q) => $q->latest('id')]);
+        $order->refresh()->load(['logs', 'review', 'payments' => fn ($q) => $q->latest('id')]);
 
         return view('joki.show', [
             'order'    => $order,
@@ -201,6 +261,31 @@ class JokiController extends Controller
     }
 
     // ------------------------------------------------------------------
+
+    /** Ringkasan bintang: rata-rata, total, dan sebaran 5..1. */
+    private function reviewSummary(): array
+    {
+        $row  = JokiReview::selectRaw('COUNT(*) AS total, COALESCE(AVG(rating), 0) AS average')->first();
+        $dist = JokiReview::selectRaw('rating, COUNT(*) AS c')->groupBy('rating')->pluck('c', 'rating');
+        $total = (int) $row->total;
+
+        $bars = [];
+        foreach ([5, 4, 3, 2, 1] as $star) {
+            $count = (int) ($dist[$star] ?? 0);
+            $bars[$star] = ['count' => $count, 'percent' => $total ? (int) round($count / $total * 100) : 0];
+        }
+
+        return ['total' => $total, 'average' => round((float) $row->average, 1), 'bars' => $bars];
+    }
+
+    /** 50 ulasan terbaru, yang terbaru paling depan. */
+    private function latestReviews()
+    {
+        return JokiReview::with(['user:id,username', 'order:id,package_name'])
+            ->orderByDesc('id')
+            ->limit(self::REVIEWS_MAX)
+            ->get();
+    }
 
     private function own(Request $request, JokiOrder $order): void
     {

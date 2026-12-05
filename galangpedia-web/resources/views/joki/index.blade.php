@@ -8,7 +8,16 @@
 @endphp
 
 <h1 class="h3 fw-bold mb-1">Joki Rank Mobile Legends</h1>
-<p class="mb-4" style="color:var(--jk-mute)">Pilih paket bintang, isi data akun, lalu bayar lewat Midtrans (mode simulasi).</p>
+<p class="mb-2" style="color:var(--jk-mute)">Pilih paket bintang, isi data akun, lalu bayar lewat Midtrans (mode simulasi).</p>
+<a href="#ulasan" class="jk-ratelink mb-4">
+  @if ($summary['total'])
+    @include('joki.partials.stars', ['value' => $summary['average']])
+    <strong>{{ number_format($summary['average'], 1, ',', '.') }}</strong>
+    <span>· {{ number_format($summary['total'], 0, ',', '.') }} ulasan pembeli</span>
+  @else
+    <span>Belum ada ulasan pembeli</span>
+  @endif
+</a>
 
 @guest
   <div class="jk-alert warn d-flex flex-wrap align-items-center gap-3">
@@ -134,9 +143,97 @@
     @endauth
   </div>
 </form>
+
+{{-- ULASAN: carousel berputar tanpa batas, 50 terbaru; ulasan baru masuk sendiri di depan --}}
+<section class="jk-panel" id="ulasan">
+  <div class="jk-head"><div class="jk-num">★</div><div class="t">Ulasan pembeli</div></div>
+  <div class="jk-body" id="reviewRoot" data-url="{{ route('joki.reviews') }}" data-max="{{ $maxReviews }}"
+       data-latest="{{ $reviews->first()?->id ?? 0 }}">
+    <div id="reviewSummary">@include('joki.partials.review-summary', ['summary' => $summary])</div>
+
+    <p id="reviewEmpty" class="mb-0 text-center py-3" style="color:var(--jk-mute)" @if ($reviews->isNotEmpty()) hidden @endif>
+      Belum ada ulasan. Setelah pesananmu selesai, kamu bisa jadi yang pertama memberi bintang.
+    </p>
+
+    <div class="jk-marq" id="reviewMarq" @if ($reviews->isEmpty()) hidden @endif>
+      <div class="jk-marq-view" id="reviewView" role="region" aria-label="Ulasan pembeli terbaru" tabindex="0">
+        <div class="jk-marq-track" id="reviewTrack">
+          <div class="jk-marq-set" id="reviewSet">@include('joki.partials.review-items', ['reviews' => $reviews])</div>
+        </div>
+      </div>
+      <div class="text-center">
+        <button type="button" class="jk-pill jk-marq-btn" id="reviewPause" aria-pressed="false">Jeda</button>
+      </div>
+    </div>
+  </div>
+</section>
 @endsection
 
 @push('scripts')
+<script>
+// Ulasan: carousel berputar tanpa batas (maks. 50 terbaru). Ulasan baru masuk otomatis di depan.
+(() => {
+  const root = document.getElementById('reviewRoot');
+  if (!root) return;
+  const marq = document.getElementById('reviewMarq'), view = document.getElementById('reviewView');
+  const track = document.getElementById('reviewTrack'), set = document.getElementById('reviewSet');
+  const box = document.getElementById('reviewSummary'), empty = document.getElementById('reviewEmpty');
+  const pause = document.getElementById('reviewPause');
+  const url = root.dataset.url, max = parseInt(root.dataset.max, 10), SPEED = 55;   // px per detik
+  let latest = parseInt(root.dataset.latest, 10) || 0;
+
+  // Gandakan rangkaian kartu secukupnya supaya putarannya mulus. Bila semua kartu muat di layar, tidak berputar.
+  function build() {
+    track.querySelectorAll('.jk-marq-clone').forEach(n => n.remove());
+    marq.classList.remove('is-static');
+    if (!set.children.length || marq.hidden) return;
+    const setW = set.offsetWidth, viewW = view.clientWidth;
+    if (setW <= viewW) { marq.classList.add('is-static'); return; }
+    const copies = Math.max(2, Math.ceil(viewW / setW) + 1);
+    for (let i = 1; i < copies; i++) {
+      const c = set.cloneNode(true);
+      c.removeAttribute('id'); c.classList.add('jk-marq-clone'); c.setAttribute('aria-hidden', 'true');
+      track.appendChild(c);
+    }
+    track.style.setProperty('--copies', copies);
+    track.style.setProperty('--dur', (setW / SPEED).toFixed(1) + 's');
+  }
+
+  pause.addEventListener('click', () => {
+    const on = marq.classList.toggle('is-paused');
+    pause.setAttribute('aria-pressed', on ? 'true' : 'false');
+    pause.textContent = on ? 'Putar' : 'Jeda';
+  });
+
+  let timer = null;
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(build, 150); }).observe(view);
+  }
+  window.addEventListener('load', build);
+  build();
+
+  // ulasan baru: dicek tiap 30 detik (hanya saat tab terlihat)
+  async function poll() {
+    if (document.hidden) return;
+    try {
+      const res = await fetch(url + '?after=' + latest, {headers: {'Accept': 'application/json'}});
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.latest > latest) latest = data.latest;
+      if (!data.html) return;
+      const tmp = document.createElement('div'); tmp.innerHTML = data.html;
+      const fresh = Array.from(tmp.children); fresh.forEach(n => n.classList.add('jk-new'));
+      set.prepend(...fresh);
+      while (set.children.length > max) set.lastElementChild.remove();
+      empty.hidden = true; marq.hidden = false;
+      if (data.summary) box.innerHTML = data.summary;
+      build();
+    } catch (e) { /* coba lagi pada putaran berikutnya */ }
+  }
+  setInterval(poll, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+})();
+</script>
 <script>
 (() => {
   const heroes = @json($heroes);

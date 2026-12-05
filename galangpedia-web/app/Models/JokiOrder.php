@@ -75,6 +75,11 @@ class JokiOrder extends Model
         return $this->hasOne(JokiPayment::class, 'joki_order_id')->latestOfMany();
     }
 
+    public function review(): HasOne
+    {
+        return $this->hasOne(JokiReview::class, 'joki_order_id');
+    }
+
     public static function generateCode(): string
     {
         do {
