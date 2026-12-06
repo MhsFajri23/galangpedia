@@ -1,9 +1,11 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from typing import Literal
 import engine
 import loader
 import encyclopedia
 from loader import default_img
+import chatbot
 
 app = FastAPI(title="MLBB Draft Advisor")
 
@@ -58,3 +60,24 @@ def encyclopedia_hero(hero_id: int):
     if d is None:
         raise HTTPException(status_code=404, detail="Hero tidak ditemukan")
     return d
+class ChatMsg(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=1000)
+
+
+class ChatIn(BaseModel):
+    messages: list[ChatMsg] = Field(min_length=1, max_length=20)
+
+
+@app.post("/chat")
+def chat(body: ChatIn):
+    msgs = [m.model_dump() for m in body.messages]
+    if msgs[-1]["role"] != "user":
+        raise HTTPException(status_code=422, detail="Pesan terakhir harus dari user")
+    try:
+        return {"reply": chatbot.reply(msgs, chatbot.hero_context(msgs[-1]["content"]))}
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))
+    except Exception as e:
+        print("Chat error:", e)
+        raise HTTPException(status_code=502, detail="Chatbot sedang tidak bisa dihubungi")
