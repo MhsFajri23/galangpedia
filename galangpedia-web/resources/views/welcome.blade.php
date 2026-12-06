@@ -144,6 +144,8 @@
     root.querySelector('.next').onclick=function(){go(i+1);restart();};
     dots[0].classList.add('on'); restart();
   })();
+  
 </script>
+@include('partials.chatbot')
 </body>
 </html>

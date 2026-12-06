@@ -12,6 +12,7 @@ use App\Http\Controllers\WinrateController;
 use App\Http\Middleware\AdminOnly;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ChatController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -25,7 +26,7 @@ Route::get('/draft/builds', [DraftController::class, 'builds']);
 Route::get('/draft/encyclopedia', [DraftController::class, 'encyclopedia']);
 Route::get('/draft/encyclopedia/{id}', [DraftController::class, 'encyclopediaHero'])->whereNumber('id');
 Route::post('/draft/analyze', [DraftController::class, 'analyze']);
-
+Route::post('/chat', [ChatController::class, 'send'])->middleware('throttle:20,1')->name('chat.send');
 
 // Alamat lama Hero Encyclopedia diarahkan ke tab barunya
 // Hero Encyclopedia: halaman sendiri (dibuka dari card di beranda)
