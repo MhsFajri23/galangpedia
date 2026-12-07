@@ -1,0 +1,95 @@
+/* Simpan sebagai public/css/auth-neo.css (khusus halaman login & register baru) */
+:root{
+  --cream:#FFF6E5; --ink:#1A1530; --grape:#7C4DFF; --sun:#FFD84A; --bubble:#FF9FCB; --mint:#8EEBC4; --muted:#5d5878;
+  --sh:5px 5px 0 var(--ink); --sh-sm:3px 3px 0 var(--ink);
+  --display:'Lexend Mega','Trebuchet MS',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 'Public Sans',system-ui,sans-serif;
+  background-color:var(--cream);background-image:radial-gradient(rgba(26,21,48,.13) 1.2px,transparent 1.4px);background-size:22px 22px}
+a{color:inherit;text-decoration:none}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+
+.shell{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+
+/* ---------- SISI KIRI (gambar + teks) ---------- */
+.brandside{position:relative;min-height:100vh;overflow:hidden;border-right:3px solid var(--ink);
+  background:radial-gradient(rgba(255,255,255,.2) 1.2px,transparent 1.4px) 0 0/22px 22px,var(--grape)}
+.logo{position:absolute;z-index:3;top:32px;left:36px;display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:var(--sh-sm);
+  font-family:var(--display);font-weight:800;font-size:1.05rem}
+.logo span{background:var(--sun);border:3px solid var(--ink);border-radius:8px;padding:0 7px;transform:rotate(-3deg);font-size:.9rem}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s}
+.slide.on{opacity:1;visibility:visible}
+/* GAMBAR: taruh di public/img/auth/auth.jpg (foto tegak/persegi, memenuhi panel kiri) */
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.03);transform-origin:center bottom}
+.hint{position:absolute;top:34%;left:50%;transform:translateX(-50%);width:min(70%,360px);padding:22px 16px;text-align:center;font-style:normal;font-weight:700;color:#fff;
+  border:3px dashed #fff;border-radius:20px;background:rgba(255,255,255,.12)}
+.hint small{display:block;font-weight:500;opacity:.85}
+.slide.has .hint{display:none}
+.slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(26,21,48,.8) 0%,rgba(26,21,48,0) 58%)}
+.cap{position:absolute;z-index:2;left:36px;right:36px;bottom:76px;max-width:470px;color:#fff}
+.cap h1{margin:0 0 10px;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.12;letter-spacing:-.03em;text-shadow:3px 3px 0 var(--ink)}
+.cap p{margin:0;max-width:400px;font-weight:500;text-shadow:1px 1px 0 var(--ink)}
+
+/* ---------- SISI KANAN ---------- */
+.formside{display:grid;place-items:center;padding:40px 28px}
+.card{width:100%;max-width:470px;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.card .in{padding:30px 30px 26px}
+.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:24px}
+.badge{width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--sun);border:3px solid var(--ink);border-radius:14px;box-shadow:var(--sh-sm)}
+.head h2{margin:0;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.2;letter-spacing:-.025em}
+.head p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+
+.f{display:block;margin-bottom:16px;font-weight:700;font-size:.92rem}
+.box{position:relative;margin-top:7px}
+.box .i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.box input{width:100%;height:50px;padding:0 46px;background:#fff;color:var(--ink);font:500 1rem 'Public Sans',sans-serif;border:3px solid var(--ink);border-radius:12px}
+.box input::placeholder{color:#8a85a3;font-weight:400}
+.box input:focus,.box input:focus-visible{outline:none;background:#FFF6D6;box-shadow:4px 4px 0 var(--ink)}
+.box:focus-within .i{color:var(--ink)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;background:none;border:0;border-radius:8px;color:var(--ink);cursor:pointer}
+.eye:hover{background:var(--cream)}
+.flash{margin:0 0 18px;padding:12px 14px;background:var(--mint);border:3px solid var(--ink);border-radius:12px;font-weight:600;font-size:.92rem}
+.err{margin:6px 0 0;color:#c4163b;font-weight:600;font-size:.85rem}
+
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;margin-top:6px;background:var(--grape);color:#fff;
+  font:700 1rem 'Public Sans',sans-serif;border:3px solid var(--ink);border-radius:14px;box-shadow:var(--sh);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.go:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.back{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:20px;font-weight:700;font-size:.92rem}
+.back:hover{text-decoration:underline}
+.switch{padding:18px 30px;background:var(--cream);border-top:3px solid var(--ink);text-align:center}
+.switch a{font-weight:700;color:var(--grape);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- RESPONSIF ---------- */
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .brandside{min-height:300px;border-right:0;border-bottom:3px solid var(--ink)}
+  .logo{top:16px;left:16px}
+  .cap{left:16px;right:16px;bottom:58px}
+  .cap h1{font-size:1.4rem}
+  .cap p{display:none}
+  .hint{top:24%}
+    .formside{padding:28px 16px 40px}
+}
+@media(max-width:520px){ .card .in{padding:24px 20px 22px} .switch{padding:16px 20px} .head h2{font-size:1.2rem} }
+@media(prefers-reduced-motion:reduce){ *{transition:none!important} }
+
+/* ---------- VARIAN TENGAH (halaman OTP) ---------- */
+.shell.solo{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:40px 16px}
+.shell.solo .logo{position:static;padding:0;background:none;border:0;border-radius:0;box-shadow:none;font-size:1.3rem}
+.shell.solo .logo span{font-size:1rem}
+.shell.solo .formside{width:100%;padding:0}
+
+/* ---------- OTP ---------- */
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:8px}
+.otp input{width:100%;min-width:0;height:62px;padding:0;text-align:center;background:#fff;color:var(--ink);font:800 1.5rem var(--display);border:3px solid var(--ink);border-radius:12px}
+.otp input:focus,.otp input:focus-visible{outline:none;background:#FFF6D6;box-shadow:4px 4px 0 var(--ink)}
+.ghost{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:14px;background:#fff;color:var(--ink);font:700 1rem 'Public Sans',sans-serif;
+  border:3px solid var(--ink);border-radius:14px;box-shadow:var(--sh-sm);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.ghost:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.ghost:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.ghost:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.head p strong{color:var(--ink)}
+@media(max-width:520px){ .otp{gap:6px} .otp input{height:52px;font-size:1.2rem} }
