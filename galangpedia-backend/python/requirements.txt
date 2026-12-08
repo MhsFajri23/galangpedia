@@ -4,3 +4,4 @@ python-dotenv>=1.0
 sqlalchemy>=2.0
 pymysql>=1.1          # untuk MySQL/MariaDB (XAMPP)
 # psycopg2-binary>=2.9  # aktifkan hanya jika memakai PostgreSQL
+google-genai>=1.0

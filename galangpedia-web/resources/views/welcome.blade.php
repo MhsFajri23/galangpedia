@@ -75,7 +75,7 @@
       <a href="{{ url('/draft') }}" class="feat" style="--img:url('{{ asset('img/heroes/brodyneo.jpg') }}')">
         <div class="thumb"><div class="tile"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div></div>
         <h3>Simulasi Draft</h3>
-        <p>Latih pick dan ban sebelum masuk ranked, lalu lihat saran hero yang cocok untuk timmu.</p>
+        <p>Latih pick sebelum masuk ranked, lalu lihat saran hero yang cocok untuk timmu.</p>
         <span class="go">Mulai simulasi</span>
       </a>
       <a href="{{ route('joki.index') }}" class="feat" style="--img:url('{{ asset('img/heroes/immo.jpg') }}')">
@@ -94,7 +94,7 @@
 
     <section class="carousel" id="carousel">
       {{-- Taruh banner di public/img/banner/banner-1.png, banner-2.png, banner-3.png (tampil di sisi kanan slide) --}}
-      <a href="{{ url('/draft') }}" class="slide on" style="--img:url('{{ asset('img/banner/banner-1.png') }}')"><small>Simulasi Draft</small><h3>Latih draft sebelum ranked</h3><p>Coba pick dan ban, lalu lihat saran hero yang cocok untuk timmu.</p></a>
+      <a href="{{ url('/draft') }}" class="slide on" style="--img:url('{{ asset('img/banner/banner-1.png') }}')"><small>Simulasi Draft</small><h3>Latih draft sebelum ranked</h3><p>Coba pick, lalu lihat saran hero yang cocok untuk timmu.</p></a>
       <a href="{{ route('builds.index') }}" class="slide" style="--img:url('{{ asset('img/banner/banner-2.png') }}')"><small>Leaderboard Build</small><h3>Build terbaik dari pemain lain</h3><p>Lihat build yang paling banyak dipilih dan beri suara pada yang menurutmu terbaik.</p></a>
       <a href="{{ route('joki.index') }}" class="slide" style="--img:url('{{ asset('img/banner/banner-3.png') }}')"><small>Order Joki</small><h3>Naik rank lebih cepat</h3><p>Pesan jasa joki dan pantau pesananmu langsung dari akun.</p></a>
       <button class="arrow prev" aria-label="Slide sebelumnya"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>

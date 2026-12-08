@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DraftController;
+use App\Http\Controllers\DaftarHeroController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
@@ -30,7 +31,7 @@ Route::post('/chat', [ChatController::class, 'send'])->middleware('throttle:20,1
 
 // Alamat lama Hero Encyclopedia diarahkan ke tab barunya
 // Hero Encyclopedia: halaman sendiri (dibuka dari card di beranda)
-Route::view('/heroes', 'encyclopedia')->name('heroes.index');
+Route::get('/heroes', [DaftarHeroController::class, 'index'])->name('heroes.index');
 Route::get('/heroes/{id}', fn(int $id) => redirect('/heroes#hero-' . $id))->whereNumber('id')->name('heroes.show');
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');

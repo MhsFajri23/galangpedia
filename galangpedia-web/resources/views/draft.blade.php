@@ -4,98 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>MLBB Draft Advisor</title>
+  <title>Simulasi Draft — MLBBpedia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    /* avatar hero berbentuk oval: gambar diperbesar lalu dipotong di bagian wajah */
-    .ov{display:inline-block;overflow:hidden;border-radius:50%;flex:none;background:#8883;border:2px solid #8885}
-    .ov img{width:170%;max-width:none;margin-left:-35%;display:block}
-    .ov.s1{width:56px;height:68px}
-    .ov.s2{width:40px;height:50px}
-    .ov.s3{width:46px;height:56px}
-    .ov.s4{width:68px;height:82px}
-    .slot-empty{width:56px;height:68px;border:2px dashed #8886;border-radius:50%;flex:none}
-    .hero-btn{padding:6px;display:flex;align-items:center;gap:8px;text-align:left}
-    .hero-btn:disabled .ov{filter:grayscale(1);opacity:.45}
-    .hero-btn .nm{font-size:13px;line-height:1.15;display:block;font-weight:600}
-    .hero-btn .rl{font-size:11px;opacity:.7;display:block}
-
-    /* ===== tab Build Item ===== */
-    .hero-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;width:100%;
-      background:transparent;border:1px solid transparent;border-radius:10px;cursor:pointer;color:inherit}
-    .hero-tile:hover{background:#8881}
-    .hero-tile.on{border-color:#0d6efd;background:#0d6efd18}
-    .hero-tile .nm{font-size:12px;line-height:1.15;text-align:center;font-weight:600}
-    .eq-bar{background:linear-gradient(180deg,#1f4170,#12284a);border-radius:12px;padding:16px;color:#e8f0ff}
-    .eq-slot{width:76px;height:76px;border-radius:50%;border:3px solid #7f9fdc;position:relative;padding:0;
-      background:radial-gradient(circle at 50% 40%,#1b4177,#0c2245);color:#fff;font-size:36px;line-height:1;
-      text-shadow:0 0 8px #aef,0 0 16px #6cf;cursor:pointer;flex:none}
-    .eq-slot:hover{border-color:#cfe0ff}
-    .eq-slot .it{width:100%;height:100%;border:0}
-    .eq-x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#c0392b;
-      color:#fff;font-size:13px;line-height:22px;padding:0;text-shadow:none}
-    .it{display:inline-block;width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #35507f;
-      box-shadow:0 0 0 2px #0a1a38;background:#0a1a38;flex:none}
-    .it img{width:100%;height:100%;object-fit:cover;display:block}
-    .eq-label{font-size:12px;opacity:.8;margin-bottom:6px}
-    .eq-modal{background:linear-gradient(180deg,#27507f,#16325a);color:#e8f0ff;border:2px solid #86a6dd;border-radius:12px}
-    .eq-tabs{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;margin:0 0 14px;
-      border-bottom:1px solid #86a6dd55}
-    .eq-tab{background:transparent;border:0;color:#a9bde0;padding:6px 2px;font-size:15px;border-bottom:3px solid transparent}
-    .eq-tab.on{color:#fff;font-weight:600;border-bottom-color:#6ec1ff;text-shadow:0 0 8px #6cf}
-    .eq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;justify-items:center;max-height:340px;overflow-y:auto;padding:4px}
-    .eq-grid .pick{background:transparent;border:0;padding:2px;border-radius:50%;cursor:pointer;position:relative}
-    .eq-grid .pick.sel .it{border-color:#ffe08a;box-shadow:0 0 0 2px #0a1a38,0 0 14px #ffd35c}
-    .eq-grid .pick .tick{position:absolute;right:-2px;bottom:-2px;background:#2ecc71;color:#fff;border-radius:50%;
-      width:20px;height:20px;font-size:12px;line-height:20px;text-align:center}
-    .coin{display:inline-block;width:22px;height:22px;border-radius:50%;background:#e5b13a;color:#5a3b00;font-weight:700;
-      text-align:center;line-height:22px;font-size:13px;margin-right:6px}
-    .eq-detail h5{font-weight:500}
-    .eq-detail .stat{font-size:15px;color:#cfe0ff}
-    .eq-detail .pas{font-size:14px;color:#e3ecff;margin-top:12px}
-    .eq-msg{color:#ffb3a8;font-size:13px;min-height:18px}
-    .eq-modal .btn-close{filter:invert(1)}
-  </style>
+  <link rel="stylesheet" href="{{ asset('css/draft.css') }}">
 </head>
-<body class="bg-body-tertiary">
-<div class="container py-4" style="max-width:980px">
- <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-  <h1 class="h4 mb-0 me-auto">MLBB Draft Advisor</h1>
-  <a class="btn btn-sm btn-outline-secondary" href="{{ route('home') }}">&larr; Beranda</a>
- </div>
+<body class="dr">
 
-  <div class="tab-content">
-  <!-- ===================== TAB 1: DRAFT PICK ===================== -->
-  <div class="tab-pane fade show active" id="tabDraft">
-    <div class="card mb-3"><div class="card-body d-flex flex-wrap gap-2 align-items-center">
-      <div class="btn-group" role="group">
-        <button class="btn btn-primary" id="first">First pick</button>
-        <button class="btn btn-outline-primary" id="second">Second pick</button>
+<header class="dr-top">
+  <a href="{{ route('home') }}" class="dr-btn"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Beranda</a>
+  <a href="{{ route('home') }}" class="dr-logo">MLBB<span>pedia</span></a>
+  @auth
+    @php $nama = auth()->user()->username ?? auth()->user()->name; @endphp
+    <div class="dr-auth"><a href="{{ route('profile.edit') }}" class="dr-btn"><span class="dr-avatar">{{ strtoupper(mb_substr($nama, 0, 1)) }}</span>{{ $nama }}</a></div>
+  @else
+    <div class="dr-auth">
+      <a href="{{ route('login') }}" class="dr-btn">Masuk</a>
+      <a href="{{ route('register') }}" class="dr-btn fill">Daftar</a>
+    </div>
+  @endauth
+</header>
+
+<main class="dr-main">
+  <section class="dr-card dr-banner">
+    <div class="txt">
+      <span class="dr-tag">Fitur unggulan</span>
+      <h1>Simulasi draft</h1>
+      <p>Latih pick seperti turnamen. Susun komposisi tim, uji strategi, dan lihat peluang menang timmu.</p>
+      <div class="acts">
+        <button class="dr-btn fill" id="newDraft"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Mulai draft baru</button>
+        <button class="dr-btn" id="rules" data-bs-toggle="modal" data-bs-target="#ruleModal">Atur aturan</button>
       </div>
-      <button class="btn btn-outline-secondary ms-auto" id="undo">Undo</button>
-      <button class="btn btn-outline-danger" id="reset">Reset</button>
-    </div></div>
+    </div>
+    <img src="{{ asset('img/draft_pick.jpg') }}" alt="Ilustrasi hero MLBB">
+  </section>
 
-    <div class="card mb-3"><div class="card-body">
-      <div id="status" class="fw-semibold mb-2"></div>
-      <div class="d-flex justify-content-between fw-bold">
-        <span class="text-primary">Tim kamu <span id="pm">50</span>%</span>
-        <span class="text-danger"><span id="pe">50</span>% Musuh</span>
+  <section class="dr-card dr-arena-card" id="arena">
+    <div class="dr-win">
+      <div class="hd"><small>Persentase kemenangan</small><span class="dr-pill" id="pill">Memuat…</span></div>
+      <div class="row2">
+        <div class="side me"><span class="num"><span id="pm">50</span>%</span><span class="nm">Tim Biru</span></div>
+        <div class="dr-bar"><div id="bar" style="width:50%"></div><div id="bar2"></div></div>
+        <div class="side en"><span class="nm">Tim Merah</span><span class="num"><span id="pe">50</span>%</span></div>
       </div>
-      <div class="progress" style="height:22px"><div id="bar" class="progress-bar" style="width:50%"></div>
-        <div id="bar2" class="progress-bar bg-danger" style="width:50%"></div></div>
-    </div></div>
-
-    <div class="row g-3 mb-3">
-      <div class="col-md-6"><div class="card h-100"><div class="card-header text-primary">Tim kamu</div>
-        <ul class="list-group list-group-flush" id="me"></ul></div></div>
-      <div class="col-md-6"><div class="card h-100"><div class="card-header text-danger">Tim musuh</div>
-        <ul class="list-group list-group-flush" id="en"></ul></div></div>
     </div>
 
-    <!-- Build Item: muncul setelah 10 hero terpilih, hanya untuk tim kamu -->
-    <div class="card mb-3" id="teamBuild" style="display:none"><div class="card-body">
-      <div class="fw-semibold">Build Item Tim Kamu</div>
+    <div class="dr-arena">
+      <div class="dr-col"><div class="dr-team me"><i></i>Tim Biru</div><div class="dr-col" id="me"></div></div>
+      <div class="dr-col" style="min-width:0">
+        <div class="dr-chips" id="chips"></div>
+        <input id="q" class="dr-q" placeholder="Cari hero untuk di-pick" aria-label="Cari hero">
+        <div class="dr-grid" id="grid"></div>
+      </div>
+      <div class="dr-col"><div class="dr-team en">Tim Merah<i></i></div><div class="dr-col" id="en"></div></div>
+    </div>
+
+    <div class="dr-act">
+      <button class="dr-btn" id="undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Urungkan</button>
+      <button class="dr-btn" id="reset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.4M3 4v5h5"/></svg>Reset</button>
+      <button class="dr-btn" id="rand"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Acak hero</button>
+      <button class="dr-btn sun" id="save"><svg viewBox="0 0 24 24"><path d="M5 3h12l4 4v14H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Simpan draft</button>
+      <button class="dr-btn fill push" id="lock" disabled><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span id="lockTxt">Kunci pilihan</span></button>
+    </div>
+  </section>
+
+  <section class="dr-card dr-panel" id="sugCard">
+    <h2>Saran untuk pick kamu</h2>
+    <div class="small text-secondary mt-1" id="open"></div>
+    <div id="sug"></div>
+  </section>
+
+  <!-- Build Item: muncul setelah 10 hero terpilih, hanya untuk tim kamu -->
+    <div class="dr-card dr-panel" id="teamBuild" style="display:none"><div>
+      <h2>Build Item Tim Kamu</h2>
       <div class="small text-secondary mb-2">Pilih hero tim kamu untuk mengatur equipment-nya.</div>
       <div class="row row-cols-3 row-cols-sm-5 g-1 mb-3" id="bTeam"></div>
       <div id="builder">
@@ -120,19 +101,21 @@
       </div>
     </div></div>
 
-    <div class="card mb-3" id="sugCard"><div class="card-body">
-      <div class="fw-semibold">Saran untuk pick kamu</div>
-      <div class="small text-secondary mb-2" id="open"></div>
-      <div class="list-group" id="sug"></div>
-    </div></div>
+</main>
 
-    <div class="card"><div class="card-body">
-      <input id="q" class="form-control mb-2" placeholder="Cari hero…">
-      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2" id="grid" style="max-height:420px;overflow-y:auto"></div>
-    </div></div>
-  </div>
-
-  </div>
+<!-- ===================== MODAL ATUR ATURAN ===================== -->
+<div class="modal fade" id="ruleModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border:3px solid #1A1530;border-radius:20px;box-shadow:6px 6px 0 #1A1530">
+    <div class="modal-header border-0"><h5 class="modal-title" style="font-family:'Lexend Mega',sans-serif">Atur aturan</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body pt-0">
+      <p class="text-secondary small">Pilih urutan pick. Mengubahnya akan mengulang draft dari awal.</p>
+      <div class="dr-rule">
+        <button class="dr-btn on" id="first">First pick</button>
+        <button class="dr-btn" id="second">Second pick</button>
+      </div>
+    </div>
+  </div></div>
 </div>
 
 <!-- ===================== MODAL DAFTAR EQUIPMENT ===================== -->
@@ -156,18 +139,29 @@
   </div></div>
 </div>
 
+
+<div class="dr-toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 const BASE = "{{ url('/') }}/";
 const csrf = document.querySelector('meta[name=csrf-token]').content;
 const $ = id => document.getElementById(id);
-let heroes = [], heroMap = {}, picks = [], first = true, state = null;
+const SAVE_KEY = 'mlbbpedia.draft.v1';
+const ROLES = ['Semua', 'Tank', 'Fighter', 'Assassin', 'Mage', 'Marksman', 'Support'];
+let heroes = [], heroMap = {}, picks = [], first = true, state = null, selected = null, roleF = 'Semua';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const ini = n => esc(String(n).charAt(0).toUpperCase());
 
 async function load() {
   heroes = await (await fetch('/draft/heroes')).json();
   heroMap = Object.fromEntries(heroes.map(h => [h.name, h]));
+  $('chips').innerHTML = ROLES.map(r => `<button class="dr-chip ${r === roleF ? 'on' : ''}" data-role="${r}">${r}</button>`).join('');
   loadItems();
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if (s && Array.isArray(s.picks) && s.picks.every(n => heroMap[n])) { first = !!s.first; picks = s.picks; syncRule(); if (picks.length) toast('Draft tersimpan dipulihkan'); }
+  } catch (e) {}
   await refresh();
 }
 
@@ -182,57 +176,75 @@ async function refresh() {
   render();
 }
 
-// gambar hero berbentuk oval; kalau file tidak ada, gambar disembunyikan (nama tetap tampil)
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200);
+}
+function syncRule() {
+  $('first').classList.toggle('on', first); $('second').classList.toggle('on', !first);
+}
+
+// gambar hero oval (dipakai di saran & Build Item); kalau file tidak ada, gambar disembunyikan
 function pic(name, size) {
   const h = heroMap[name];
   if (!h || !h.image) return '';
   return `<span class="ov ${size}"><img src="${BASE}${h.image}" alt="${esc(name)}" loading="lazy" onerror="this.style.visibility='hidden'"></span>`;
 }
+// gambar persegi panjang: huruf awal tampil sebagai cadangan kalau gambar tidak ada
+const img = n => heroMap[n] && heroMap[n].image
+  ? `<img src="${BASE}${heroMap[n].image}" alt="${esc(n)}" loading="lazy" onerror="this.remove()">` : '';
 
-function slots(names, total, isTurn) {
+function slots(side, names, total, isTurn) {
   let h = '';
   for (let i = 0; i < total; i++) {
     const n = names[i], cur = isTurn && i === names.length;
-    h += `<li class="list-group-item d-flex align-items-center gap-2 ${cur ? 'active' : ''}">` + (n
-      ? `${pic(n, 's1')}<div><div class="fw-semibold">${esc(n)}</div>
-         <div class="small ${cur ? '' : 'text-secondary'}">${heroMap[n] ? heroMap[n].role : ''}</div></div>`
-      : `<div class="slot-empty"></div><span>${cur ? 'Giliran pick…' : '—'}</span>`) + `</li>`;
+    h += n
+      ? `<div class="dr-slot ${side}"><span class="dr-th" data-i="${ini(n)}">${img(n)}</span><div><small>Pick ${i + 1}</small><b>${esc(n)}</b><em>${heroMap[n] ? heroMap[n].role : ''}</em></div></div>`
+      : `<div class="dr-slot ${side} emp ${cur ? 'cur' : ''}"><span class="dr-th ph" data-i="?"></span><div><small>Pick ${i + 1}</small><b>${cur ? 'Sedang memilih…' : 'Kosong'}</b></div></div>`;
   }
   return h;
 }
 
+function renderGrid() {
+  const q = $('q').value.toLowerCase(), s = state;
+  const list = heroes.filter(h => (roleF === 'Semua' || h.role === roleF) && h.name.toLowerCase().includes(q));
+  $('grid').innerHTML = list.length ? list.map(h => {
+    const mine = s.me.includes(h.name), foe = s.enemy.includes(h.name);
+    const cls = mine ? 'me' : foe ? 'en' : (selected === h.name ? 'sel' : '');
+    return `<button class="dr-hero ${cls}" data-p="${esc(h.name)}" title="${esc(h.name)} (${h.role})" ${mine || foe || s.done ? 'disabled' : ''}>
+      <span class="dr-im" data-i="${ini(h.name)}">${img(h.name)}</span><span class="lb"><b>${esc(h.name)}</b><em>${h.role}</em></span></button>`;
+  }).join('') : '<div class="dr-empty">Hero tidak ditemukan.</div>';
+}
+
 function render() {
   const s = state;
-  $('me').innerHTML = slots(s.me, 5, s.turn === 'ME');
-  $('en').innerHTML = slots(s.enemy, 5, s.turn === 'EN');
+  if (selected && (picks.includes(selected) || s.done)) selected = null;
+  $('me').innerHTML = slots('me', s.me, 5, s.turn === 'ME');
+  $('en').innerHTML = slots('en', s.enemy, 5, s.turn === 'EN');
   $('pm').textContent = s.win_probability.toFixed(1);
   $('pe').textContent = (100 - s.win_probability).toFixed(1);
   $('bar').style.width = s.win_probability + '%';
-  $('bar2').style.width = (100 - s.win_probability) + '%';
-  $('status').textContent = s.done ? 'Draft selesai. Ini estimasi akhir peluang menang tim kamu.'
-    : (s.turn === 'ME' ? `Giliran kamu: pilih ${s.picks_this_turn} hero` : `Giliran musuh: masukkan ${s.picks_this_turn} hero`)
-      + ` (pick ${s.pick_number} dari 10)`;
+  $('pill').textContent = s.done ? 'Draft selesai · estimasi akhir'
+    : `Giliran Tim ${s.turn === 'ME' ? 'Biru (kamu)' : 'Merah (musuh)'} · pilih ${s.picks_this_turn} hero · Pick ${s.pick_number} dari 10`;
+  $('lock').disabled = !selected || s.done;
+  $('lockTxt').textContent = selected ? `Kunci ${selected}` : 'Kunci pilihan';
 
-  $('sugCard').style.display = s.turn === 'ME' ? 'block' : 'none';
+  $('sugCard').style.display = s.turn === 'ME' && !s.done ? 'block' : 'none';
   $('open').textContent = 'Lane belum terisi: ' + (s.open_lanes.join(', ') || 'semua terisi');
   $('sug').innerHTML = s.suggestions.map(x => `
-    <button class="list-group-item list-group-item-action d-flex gap-2 align-items-center" data-p="${esc(x.hero)}">
+    <button class="dr-sg" data-p="${esc(x.hero)}">
       ${pic(x.hero, 's3')}
-      <div><b>${esc(x.hero)}</b> <span class="text-secondary small">${x.role} · estimasi menang ${x.score}%</span><br>
-      <span class="small text-secondary">
+      <div><b>${esc(x.hero)}</b> <span class="sub">${x.role} · estimasi menang ${x.score}%</span><br>
+      <span class="sub">
         ${x.fills_lanes.length ? 'Mengisi ' + x.fills_lanes.join('/') + '. ' : ''}
         ${x.strong_against.length ? 'Unggul vs ' + x.strong_against.join(', ') + '. ' : ''}
         ${x.weak_against.length ? 'Rawan vs ' + x.weak_against.join(', ') + '.' : ''}
       </span></div></button>`).join('');
-
-  const q = $('q').value.toLowerCase();
-  $('grid').innerHTML = heroes.filter(h => h.name.toLowerCase().includes(q)).map(h => `
-    <div class="col"><button class="btn btn-outline-secondary w-100 hero-btn" data-p="${esc(h.name)}" title="${esc(h.name)} (${h.role})"
-      ${picks.includes(h.name) || s.done ? 'disabled' : ''}>${pic(h.name, 's2')}<span><span class="nm">${esc(h.name)}</span><span class="rl">${h.role}</span></span></button></div>`).join('');
+  renderGrid();
   renderTeamBuild();
 }
 
-/* ===================== TAB BUILD ITEM ===================== */
+/* ===================== BUILD ITEM ===================== */
 const TAB_LIST = ['Attack', 'Magic', 'Defense', 'Movement', 'Jungle', 'Roam'];
 let items = [], itemMap = {}, bHero = null, bState = {}, curSlot = null, curTab = 'Attack', selItem = null;
 const eqModal = new bootstrap.Modal($('eqModal'));
@@ -359,9 +371,25 @@ async function recommend() {
   } catch (e) { $('bMsg').textContent = 'Gagal memuat build rekomendasi.'; }
 }
 
+
+function clearAll() { picks = []; selected = null; bState = {}; bHero = null; }
+function lockPick() {
+  if (!selected || !state || state.done || picks.length >= 10 || picks.includes(selected)) return;
+  picks.push(selected); selected = null; refresh();
+}
+function randomPick() {
+  if (!state || state.done) return;
+  const q = $('q').value.toLowerCase();
+  const pool = heroes.filter(h => !picks.includes(h.name) && (roleF === 'Semua' || h.role === roleF) && h.name.toLowerCase().includes(q));
+  if (!pool.length) return toast('Tidak ada hero yang bisa diacak');
+  selected = pool[Math.floor(Math.random() * pool.length)].name;
+  render();
+  const el = $('grid').querySelector('.sel'); if (el) el.scrollIntoView({block: 'nearest'});
+}
+
 document.addEventListener('click', e => {
   const t = e.target;
-  // --- tab Build Item
+  // --- Build Item
   const bh = t.closest('[data-bh]');
   if (bh) { bHero = bh.dataset.bh; $('bMsg').textContent = ''; renderTeamBuild(); return; }
   const cl = t.closest('[data-clear]');
@@ -375,21 +403,33 @@ document.addEventListener('click', e => {
   if (t.closest('#eqEquip')) { equip(); return; }
   if (t.closest('#bRec')) { recommend(); return; }
   if (t.closest('#bClear')) { if (bHero) { bState[bHero] = null; renderBuilder(); } return; }
-  // --- tab Draft Pick
+  // --- Simulasi draft
+  const chip = t.closest('[data-role]');
+  if (chip) { roleF = chip.dataset.role; document.querySelectorAll('.dr-chip').forEach(c => c.classList.toggle('on', c.dataset.role === roleF)); if (state) renderGrid(); return; }
   const b = t.closest('button'); if (!b) return;
-  if (b.dataset.p && picks.length < 10 && !picks.includes(b.dataset.p)) picks.push(b.dataset.p);
-  else if (b.id === 'undo') picks.pop();
-  else if (b.id === 'reset') { picks = []; bState = {}; bHero = null; }
+  if (b.dataset.p) {
+    if (!state || state.done || picks.includes(b.dataset.p)) return;
+    selected = b.dataset.p; render();
+    if (b.classList.contains('dr-sg')) $('lock').scrollIntoView({block: 'nearest'});
+    return;
+  }
+  if (b.id === 'lock') return lockPick();
+  if (b.id === 'rand') return randomPick();
+  if (b.id === 'save') { localStorage.setItem(SAVE_KEY, JSON.stringify({first, picks})); toast('Draft disimpan di browser ini'); return; }
+  if (b.id === 'undo') { picks.pop(); selected = null; }
+  else if (b.id === 'reset' || b.id === 'newDraft') { clearAll(); localStorage.removeItem(SAVE_KEY); if (b.id === 'newDraft') $('arena').scrollIntoView({behavior: 'smooth'}); }
   else if (b.id === 'first' || b.id === 'second') {
-    first = b.id === 'first'; picks = []; bState = {}; bHero = null;
-    $('first').className = 'btn ' + (first ? 'btn-primary' : 'btn-outline-primary');
-    $('second').className = 'btn ' + (first ? 'btn-outline-primary' : 'btn-primary');
+    first = b.id === 'first'; clearAll(); localStorage.removeItem(SAVE_KEY); syncRule();
+    bootstrap.Modal.getInstance($('ruleModal'))?.hide();
   } else return;
   refresh();
 });
-document.addEventListener('dblclick', e => { if (e.target.closest('[data-item]')) equip(); });
+document.addEventListener('dblclick', e => {
+  if (e.target.closest('[data-item]')) equip();
+  else if (e.target.closest('.dr-hero:not(:disabled)')) lockPick();
+});
 $('eqBasic').addEventListener('change', renderPicker);
-$('q').addEventListener('input', () => state && render());
+$('q').addEventListener('input', () => state && renderGrid());
 load();
 
 // alamat lama ensiklopedia (/draft#ensiklopedia atau #hero-<id>) diarahkan ke halaman barunya
