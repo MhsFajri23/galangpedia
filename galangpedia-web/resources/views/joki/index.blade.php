@@ -7,17 +7,28 @@
   $oldHeroes = old('heroes', []);
 @endphp
 
-<h1 class="h3 fw-bold mb-1">Joki Rank Mobile Legends</h1>
-<p class="mb-2" style="color:var(--jk-mute)">Pilih paket bintang, isi data akun, lalu bayar lewat Midtrans (mode simulasi).</p>
-<a href="#ulasan" class="jk-ratelink mb-4">
-  @if ($summary['total'])
-    @include('joki.partials.stars', ['value' => $summary['average']])
-    <strong>{{ number_format($summary['average'], 1, ',', '.') }}</strong>
-    <span>· {{ number_format($summary['total'], 0, ',', '.') }} ulasan pembeli</span>
-  @else
-    <span>Belum ada ulasan pembeli</span>
-  @endif
-</a>
+{{-- HERO: card dengan foto --}}
+<section class="jk-card jk-hero">
+  <div class="txt">
+    <span class="jk-tag">Layanan unggulan</span>
+    <h1>Joki Rank Mobile Legends</h1>
+    <p>Pilih paket bintang, isi data akun, lalu bayar lewat Midtrans (mode simulasi).</p>
+    <a href="#ulasan" class="jk-ratelink">
+      @if ($summary['total'])
+        @include('joki.partials.stars', ['value' => $summary['average']])
+        <strong>{{ number_format($summary['average'], 1, ',', '.') }}</strong>
+        <span>· {{ number_format($summary['total'], 0, ',', '.') }} ulasan pembeli</span>
+      @else
+        <span>Belum ada ulasan pembeli</span>
+      @endif
+    </a>
+    <div class="acts">
+      <a class="jk-pill jk-pill-main" href="#paket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Pilih paket</a>
+      <a class="jk-pill" href="#ulasan">Lihat ulasan</a>
+    </div>
+  </div>
+  <img src="{{ asset('img/draft_pick.jpg') }}" alt="Ilustrasi hero Mobile Legends" width="740" height="415">
+</section>
 
 @guest
   <div class="jk-alert warn d-flex flex-wrap align-items-center gap-3">
@@ -86,7 +97,7 @@
   </section>
 
   {{-- 2. PAKET --}}
-  <section class="jk-panel">
+  <section class="jk-panel" id="paket">
     <div class="jk-head"><div class="jk-num">2</div><div class="t">Pilih paket</div></div>
     <div class="jk-body">
       <div class="jk-filter" id="rankFilter">
