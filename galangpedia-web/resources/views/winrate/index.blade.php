@@ -1,77 +1,84 @@
-@extends('layouts.app')
+@extends('layouts.winrate')
 @section('title', 'Kalkulator win rate — MLBBpedia')
 
 @section('content')
-<div class="mb-3">
-  <h1 class="h4 mb-0">Kalkulator win rate hero</h1>
-  <div class="text-secondary small">Hitung berapa kemenangan beruntun yang dibutuhkan, lalu simpan sebagai catatan untuk melihat perkembanganmu dari waktu ke waktu.</div>
-</div>
-
-<div class="row g-3">
-  <div class="col-lg-5">
-    <div class="card">
-      <div class="card-body">
-        <label class="form-label small" for="hero">Hero</label>
-        <select id="hero" class="form-select mb-3">
-          @if (count($favIds))
-            <optgroup label="Favoritku">
-              @foreach ($heroes->whereIn('id', $favIds) as $h)
-                <option value="{{ $h->id }}" @selected($selected === (int) $h->id)>{{ $h->name }}</option>
-              @endforeach
-            </optgroup>
-            <optgroup label="Semua hero">
-          @endif
-          @foreach ($heroes as $h)
-            <option value="{{ $h->id }}" @selected($selected === (int) $h->id)>{{ $h->name }}</option>
-          @endforeach
-          @if (count($favIds))</optgroup>@endif
-        </select>
-
-        <div class="row g-2 mb-3">
-          <div class="col-6">
-            <label class="form-label small" for="matches">Total match</label>
-            <input type="number" id="matches" class="form-control" min="1" max="100000" step="1" placeholder="mis. 120">
-          </div>
-          <div class="col-6">
-            <label class="form-label small" for="rate">Win rate saat ini (%)</label>
-            <input type="number" id="rate" class="form-control" min="0" max="100" step="0.01" placeholder="mis. 54.5">
-          </div>
-          <div class="col-12">
-            <label class="form-label small" for="target">Target win rate (%)</label>
-            <input type="number" id="target" class="form-control" min="1" max="99.99" step="0.01" value="60">
-          </div>
-        </div>
-
-        <div id="result" class="border rounded p-3 mb-3 bg-body-tertiary small">
-          Isi total match dan win rate untuk melihat hasilnya.
-        </div>
-
-        <button class="btn btn-primary w-100" id="save" disabled>Simpan sebagai catatan</button>
-        <div class="form-text">Setiap penyimpanan menambah satu titik pada grafik. Catatan lama tidak ditimpa.</div>
-        <div id="msg" class="small mt-2"></div>
-      </div>
-    </div>
+{{-- HERO: judul + foto --}}
+<section class="wr-card wr-hero">
+  <div class="txt">
+    <span class="wr-tag">Alat bantu</span>
+    <h1>Kalkulator win rate hero</h1>
+    <p>Hitung berapa kemenangan beruntun yang dibutuhkan, lalu simpan sebagai catatan untuk melihat perkembanganmu dari waktu ke waktu.</p>
   </div>
+  <img src="{{ asset('img/daftar-hero/banner.jpg') }}" alt="Ilustrasi hero Mobile Legends" width="596" height="335">
+</section>
 
-  <div class="col-lg-7">
-    <div class="card mb-3">
-      <div class="card-header fw-semibold">Perkembangan win rate <span id="chartHero" class="text-secondary fw-normal"></span></div>
-      <div class="card-body">
-        <div class="chart-box"><canvas id="chart" aria-label="Grafik garis win rate"></canvas></div>
-        <div id="chartEmpty" class="text-center text-secondary py-5 d-none">Belum ada catatan untuk hero ini. Simpan catatan pertamamu di sebelah kiri. Grafik muncul setelah ada catatan.</div>
+<div class="wr-grid">
+
+  {{-- KIRI: form kalkulator --}}
+  <section class="wr-card">
+    <div class="wr-body">
+      <label for="hero">Hero</label>
+      <select id="hero" class="wr-sel">
+        @if (count($favIds))
+          <optgroup label="Favoritku">
+            @foreach ($heroes->whereIn('id', $favIds) as $h)
+              <option value="{{ $h->id }}" @selected($selected === (int) $h->id)>{{ $h->name }}</option>
+            @endforeach
+          </optgroup>
+          <optgroup label="Semua hero">
+        @endif
+        @foreach ($heroes as $h)
+          <option value="{{ $h->id }}" @selected($selected === (int) $h->id)>{{ $h->name }}</option>
+        @endforeach
+        @if (count($favIds))</optgroup>@endif
+      </select>
+
+      <div class="wr-fields">
+        <div>
+          <label for="matches">Total match</label>
+          <input type="number" id="matches" class="wr-in" min="1" max="100000" step="1" placeholder="mis. 120">
+        </div>
+        <div>
+          <label for="rate">Win rate saat ini (%)</label>
+          <input type="number" id="rate" class="wr-in" min="0" max="100" step="0.01" placeholder="mis. 54.5">
+        </div>
+        <div class="full">
+          <label for="target">Target win rate (%)</label>
+          <input type="number" id="target" class="wr-in" min="1" max="99.99" step="0.01" value="60">
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-header fw-semibold">Riwayat catatan</div>
-      <div class="table-responsive">
-        <table class="table table-sm align-middle mb-0">
+      <div id="result">
+        Isi total match dan win rate untuk melihat hasilnya.
+      </div>
+
+      <button class="wr-save" id="save" disabled>Simpan sebagai catatan</button>
+      <div class="wr-hint">Setiap penyimpanan menambah satu titik pada grafik. Catatan lama tidak ditimpa.</div>
+      <div id="msg"></div>
+    </div>
+  </section>
+
+  {{-- KANAN: grafik + riwayat --}}
+  <div class="wr-stack">
+    <section class="wr-card">
+      <div class="wr-head">Perkembangan win rate <span id="chartHero" class="sub"></span></div>
+      <div class="wr-body">
+        <div class="chart-box"><canvas id="chart" aria-label="Grafik garis win rate"></canvas></div>
+        <div id="chartEmpty" class="text-center d-none">Belum ada catatan untuk hero ini. Simpan catatan pertamamu di sebelah kiri. Grafik muncul setelah ada catatan.</div>
+      </div>
+    </section>
+
+    <section class="wr-card">
+      <div class="wr-head">Riwayat catatan</div>
+      <div class="wr-tablewrap">
+        <table class="wr-table">
           <thead><tr><th>Waktu</th><th class="text-end">Match</th><th class="text-end">Menang</th><th class="text-end">Win rate</th><th class="text-end">Perubahan</th><th></th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
-    </div>
+    </section>
   </div>
+
 </div>
 @endsection
 
@@ -85,7 +92,9 @@
   let chart = null, rows = [];
 
   Chart.defaults.color = getComputedStyle(document.body).color;
-  Chart.defaults.borderColor = 'rgba(128,128,128,.25)';
+  Chart.defaults.borderColor = 'rgba(26,21,48,.18)';
+  Chart.defaults.font.family = "'Public Sans', system-ui, sans-serif";
+  Chart.defaults.font.weight = '700';
 
   /* ---------- kalkulator ---------- */
   function calc() {
@@ -128,15 +137,17 @@
       type: 'line',
       data: {
         labels: rows.map(r => r.label),
-        datasets: [{ label: 'Win rate (%)', data: vals, borderColor: '#0d6efd', backgroundColor: 'rgba(13,110,253,.15)',
-                     fill: true, tension: .25, pointRadius: 4, pointHoverRadius: 6 }]
+        datasets: [{ label: 'Win rate (%)', data: vals, borderColor: '#1A1530', backgroundColor: 'rgba(255,216,74,.55)',
+                     borderWidth: 3, fill: true, tension: .25, pointRadius: 6, pointHoverRadius: 8,
+                     pointBackgroundColor: '#7C4DFF', pointBorderColor: '#1A1530', pointBorderWidth: 3 }]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         scales: { y: { min: Math.max(0, Math.floor(Math.min(...vals) - 5)), max: Math.min(100, Math.ceil(Math.max(...vals) + 5)),
                        ticks: { callback: v => v + '%' } } },
         plugins: { legend: { display: false },
-                   tooltip: { callbacks: {
+                   tooltip: { backgroundColor: '#1A1530', titleColor: '#FFD84A', bodyColor: '#fff', padding: 12, cornerRadius: 10,
+                     callbacks: {
                      title: items => rows[items[0].dataIndex].at,
                      label: c => 'Win rate: ' + c.parsed.y.toFixed(2) + '%',
                      afterLabel: c => rows[c.dataIndex].wins + ' menang dari ' + rows[c.dataIndex].matches + ' match' } } }
