@@ -93,3 +93,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ghost:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
 .head p strong{color:var(--ink)}
 @media(max-width:520px){ .otp{gap:6px} .otp input{height:52px;font-size:1.2rem} }
+
+/* tautan "Lupa password?" di halaman login */
+.forgot-row{margin:-6px 0 14px;text-align:right}
+.forgot-row a{font-weight:700;font-size:.88rem;color:var(--grape);text-decoration:underline;text-underline-offset:3px}
+.forgot-row a:hover{color:var(--ink)}

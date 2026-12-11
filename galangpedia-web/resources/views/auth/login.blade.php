@@ -44,6 +44,8 @@
           @error('password') <div class="err">{{ $message }}</div> @enderror
         </label>
 
+        <div class="forgot-row"><a href="{{ route('forgot.show') }}">Lupa password?</a></div>
+
         <button type="submit" class="go">Masuk</button>
         <a href="{{ route('home') }}" class="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Kembali ke beranda</a>
       </form>
