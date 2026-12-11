@@ -1,62 +1,79 @@
-@extends('layouts.app')
+@extends('layouts.favorit')
 @section('title', 'Hero favorit — MLBBpedia')
 
 @section('content')
-<div class="d-flex flex-wrap align-items-end gap-2 mb-3">
-  <div>
-    <h1 class="h4 mb-0">Hero favorit</h1>
-    <div class="text-secondary small">Tandai hero yang sering kamu pakai dengan bintang. <span id="favCount" class="fw-semibold">{{ count($favIds) }}</span> hero difavoritkan.</div>
-  </div>
-</div>
+@php
+  // warna label role & nama pendek lane (sama dengan halaman Daftar Hero)
+  $roleColor = ['Tank' => '#8EEBC4', 'Fighter' => '#FF8A5B', 'Assassin' => '#B79CFF', 'Mage' => '#FF9FCB', 'Marksman' => '#FFD84A', 'Support' => '#7FD4FF'];
+  $laneName  = ['Roam' => 'Roam', 'Jungler' => 'Jungle', 'Mid Lane' => 'Mid', 'Gold Lane' => 'Gold', 'EXP Lane' => 'EXP'];
+@endphp
 
-<div class="row g-3">
-  <div class="col-lg-9">
-    <div class="card mb-3"><div class="card-body d-flex flex-wrap gap-2 align-items-center">
-      <input type="search" id="q" class="form-control" style="max-width:220px" placeholder="Cari hero…">
-      <select id="roleFilter" class="form-select" style="max-width:170px">
+{{-- HERO: judul + foto --}}
+<section class="fv-card fv-hero">
+  <div class="txt">
+    <span class="fv-tag">Koleksimu</span>
+    <h1>Hero favorit</h1>
+    <p>Tandai hero yang sering kamu pakai dengan bintang. <span id="favCount">{{ count($favIds) }}</span> hero difavoritkan.</p>
+  </div>
+  <img src="{{ asset('img/daftar-hero/banner.jpg') }}" alt="Ilustrasi hero Mobile Legends" width="596" height="335">
+</section>
+
+<div class="fv-grid">
+  <div class="fv-main">
+
+    {{-- filter --}}
+    <div class="fv-card fv-filter">
+      <input type="search" id="q" class="fv-in" placeholder="Cari hero…">
+      <select id="roleFilter" class="fv-sel">
         <option value="">Semua role</option>
         @foreach ($roles as $r)<option value="{{ $r }}">{{ $r }}</option>@endforeach
       </select>
-      <div class="btn-group ms-auto" role="group" aria-label="Filter favorit">
+      <div class="fv-seg" role="group" aria-label="Filter favorit">
         <button type="button" class="btn btn-sm btn-primary" id="showAll">Semua hero</button>
         <button type="button" class="btn btn-sm btn-outline-primary" id="showFav">Favoritku</button>
       </div>
-    </div></div>
+    </div>
 
-    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-2" id="grid">
+    {{-- daftar hero --}}
+    <div class="fv-heroes" id="grid">
       @foreach ($heroes as $h)
-        @php $on = in_array((int) $h->id, $favIds, true); @endphp
-        <div class="col hero-col" data-name="{{ strtolower($h->name) }}" data-role="{{ $h->role }}" data-fav="{{ $on ? 1 : 0 }}">
+        @php
+          $on = in_array((int) $h->id, $favIds, true);
+          $lanes = collect(explode('/', (string) $h->lane))->map(fn ($x) => trim($x))->filter()->map(fn ($x) => $laneName[$x] ?? $x)->implode(' / ');
+        @endphp
+        <div class="hero-col" data-name="{{ strtolower($h->name) }}" data-role="{{ $h->role }}" data-fav="{{ $on ? 1 : 0 }}">
           <div class="hero-card {{ $on ? 'fav' : '' }}">
+            <span class="rc" style="background:{{ $roleColor[$h->role] ?? '#B79CFF' }}">{{ $h->role }}</span>
             <button type="button" class="star {{ $on ? 'on' : '' }}" data-id="{{ $h->id }}"
                     aria-label="Favorit {{ $h->name }}" aria-pressed="{{ $on ? 'true' : 'false' }}">{{ $on ? '★' : '☆' }}</button>
-            <span class="ov s2"><img src="{{ asset($h->image_url) }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span>
-            <div class="nm">{{ $h->name }}</div>
-            <div class="small text-secondary">{{ $h->role }}</div>
-            <a class="small" href="{{ route('winrate.index', ['hero' => $h->id]) }}">Catat win rate</a>
+            <div class="thumb"><img src="{{ asset($h->image_url) }}" alt="{{ $h->name }}" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+            <div class="nm">
+              <b>{{ $h->name }}</b>
+              <small>{{ $lanes }}</small>
+              <a class="catat" href="{{ route('winrate.index', ['hero' => $h->id]) }}">Catat win rate</a>
+            </div>
           </div>
         </div>
       @endforeach
     </div>
-    <div id="empty" class="text-center text-secondary py-5 d-none">Belum ada hero yang cocok. Ubah pencarian atau tandai hero dengan bintang.</div>
+    <div id="empty" class="d-none">Belum ada hero yang cocok. Ubah pencarian atau tandai hero dengan bintang.</div>
   </div>
 
-  <div class="col-lg-3">
-    <div class="card">
-      <div class="card-header fw-semibold">Paling difavoritkan</div>
-      <ul class="list-group list-group-flush">
-        @forelse ($popular as $p)
-          <li class="list-group-item d-flex align-items-center gap-2">
-            <span class="ov s1"><img src="{{ asset($p->image_url) }}" alt="" onerror="this.style.visibility='hidden'"></span>
-            <span class="flex-grow-1">{{ $p->name }}</span>
-            <span class="badge text-bg-warning">★ {{ $p->total }}</span>
-          </li>
-        @empty
-          <li class="list-group-item text-secondary small">Belum ada data. Jadilah yang pertama menandai hero favorit.</li>
-        @endforelse
-      </ul>
-    </div>
-  </div>
+  {{-- sidebar --}}
+  <aside class="fv-card fv-side">
+    <div class="fv-head">Paling difavoritkan</div>
+    <ul class="fv-list">
+      @forelse ($popular as $p)
+        <li>
+          <span class="ov s1"><img src="{{ asset($p->image_url) }}" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="name">{{ $p->name }}</span>
+          <span class="fv-badge">★ {{ $p->total }}</span>
+        </li>
+      @empty
+        <li class="fv-empty-li">Belum ada data. Jadilah yang pertama menandai hero favorit.</li>
+      @endforelse
+    </ul>
+  </aside>
 </div>
 @endsection
 

@@ -1,0 +1,80 @@
+/* ===== Leaderboard build: komponen tambahan di atas player.css =====
+   Dimuat setelah player.css lewat @push('head') di builds/index.blade.php.
+   Semua class baru berawalan bd-, plus .vote-btn / .eq-panel / .slot-* / .pick-* yang dipakai script. */
+
+/* perbaikan: .pl a{color:inherit} di player.css mengalahkan warna tombol di dalam banner */
+.pl .btn-n{color:var(--ink)}
+.pl .btn-grape{color:#fff}
+/* kartu milik sendiri tidak diberi garis ungu */
+.pl-pod.mine,.pl-row.mine{outline:0}
+
+.bd-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.bd-main .pl-row{grid-template-columns:52px 56px minmax(0,1fr) auto}      /* baris build: rank, hero, judul, vote */
+.bd-main .pl-row .bld{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:2px dashed var(--ink)}
+.bd-title{font-family:var(--display);font-weight:800;font-size:.98rem;letter-spacing:-.03em;overflow-wrap:anywhere}
+.bd-price{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800}
+.bd-price b{background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:0 10px}
+.bd-note{margin:0;padding:8px 12px;font-size:.88rem;font-weight:600;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;white-space:pre-line;overflow-wrap:anywhere}
+.bd-del{align-self:flex-start;padding:0;background:none;border:0;font-weight:800;font-size:.85rem;color:var(--bad);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;position:relative;z-index:2}
+.bd-del-form{margin:0;position:relative;z-index:2}
+.pl-pod .bd-podfoot{display:flex;align-items:center;gap:10px;padding:8px 16px 4px;position:relative;z-index:2}
+.pl-pod .bd-podfoot .bd-price{margin-right:auto}
+
+/* tombol vote (class lama: btn btn-sm btn-outline-primary vote-btn, + .on bila sudah vote) */
+.vote-btn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;font-weight:800;font-size:.95rem;
+  background:#fff;color:var(--ink);border:var(--b);border-radius:12px;box-shadow:var(--sh-sm);transition:transform .12s,box-shadow .12s;white-space:nowrap;cursor:pointer}
+.vote-btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.vote-btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.vote-btn.on{background:var(--bubble)}
+.vote-btn:disabled{cursor:not-allowed;background:var(--cream);box-shadow:none;opacity:.8}
+.vote-btn[disabled].is-wait{cursor:wait;opacity:.6}
+
+/* form bagikan build */
+.bd-form select,.bd-form input[type=text],.bd-form textarea{width:100%}
+.bd-form textarea{min-height:92px;padding:10px 14px;resize:vertical}
+.eq-panel{padding:14px;background:var(--cream);border:var(--b);border-radius:14px}
+.eq-panel .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.slot-wrap{position:relative}
+.bslot{width:100%;aspect-ratio:1/1;display:grid;place-items:center;font-size:1.7rem;font-weight:800;color:var(--muted);background:#fff;border:3px dashed var(--ink);border-radius:14px;overflow:hidden;padding:0;transition:transform .12s,box-shadow .12s}
+.bslot:hover{transform:translate(-2px,-2px);box-shadow:var(--sh-sm);background:var(--sun);color:var(--ink)}
+.bslot:has(img){border-style:solid;box-shadow:var(--sh-sm);background:#fff}
+.bslot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot-x{position:absolute;top:-9px;right:-9px;width:26px;height:26px;display:grid;place-items:center;padding:0;font-weight:800;font-size:15px;line-height:1;background:var(--bubble);border:2px solid var(--ink);border-radius:50%;z-index:2}
+.slot-x:hover{background:var(--bad);color:#fff}
+.eq-total{margin-top:12px;font-size:.92rem;font-weight:700}
+.eq-total b{font-family:var(--display);letter-spacing:-.03em}
+.bd-hint{min-height:1.2em;margin-top:6px;font-size:.85rem;font-weight:800;color:var(--grape)}
+.bd-save{width:100%}
+.bd-guest{display:flex;flex-direction:column;gap:14px}
+.bd-guest .acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* modal pilih item (<dialog>) */
+dialog.bd-modal{width:min(720px,94vw);max-height:86vh;padding:0;overflow:hidden;color:var(--ink);background:#fff;border:var(--b);border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
+dialog.bd-modal::backdrop{background:rgba(26,21,48,.55)}
+dialog.bd-modal[open]{display:flex;flex-direction:column}
+.bd-mhd{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:var(--b);background:var(--sun);font-family:var(--display);font-weight:800;font-size:.98rem;letter-spacing:-.02em}
+.bd-mhd h2{margin:0;font:inherit}
+.bd-close{margin-left:auto;width:36px;height:36px;display:grid;place-items:center;padding:0;font-weight:800;font-size:18px;line-height:1;background:#fff;border:var(--b);border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
+.bd-close:hover{background:var(--bubble)}
+.bd-mbody{padding:18px 20px;overflow:auto}
+.bd-mtools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.bd-mtools .pl-in{max-width:240px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.pick-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;background:#fff;border:var(--b);border-radius:14px;box-shadow:var(--sh-sm);text-align:center;transition:transform .12s,box-shadow .12s}
+.pick-item:hover{transform:translate(-2px,-2px);box-shadow:var(--sh);background:var(--cream2)}
+.pick-item .it{width:52px;height:52px;display:block;overflow:hidden;background:var(--cream);border:2px solid var(--ink);border-radius:12px}
+.pick-item .it img{width:100%;height:100%;object-fit:cover;display:block}
+.pick-item .nm{font-size:.76rem;font-weight:800;line-height:1.2}
+.pick-item.used{opacity:.35;cursor:not-allowed;box-shadow:none}
+.pick-item.used:hover{transform:none;background:#fff}
+
+
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .bd-main{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .bd-main .pl-row{grid-template-columns:48px 52px minmax(0,1fr)}
+  .bd-main .pl-row .vote-col{grid-column:1/-1}
+}
