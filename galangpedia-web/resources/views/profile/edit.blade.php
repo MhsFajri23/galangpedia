@@ -1,80 +1,91 @@
-@extends('layouts.app')
+@extends('layouts.player')
 @section('title', 'Edit kartu profil — MLBBpedia')
 
-@push('head')
-  <link rel="stylesheet" href="{{ asset('css/profile-card.css') }}">
-@endpush
-
 @section('content')
-<div class="mb-3">
-  <h1 class="h4 mb-0">Kartu profil</h1>
-  <div class="text-secondary small">Pilih hero favoritmu yang ingin tampil di leaderboard pemain. Orang lain bisa membuka kartumu dan melihat build serta win rate hero itu.</div>
-</div>
-<a href="{{ route('password.edit') }}" class="btn btn-outline-secondary btn-sm mb-3">Ganti password</a>
-<form method="POST" action="{{ route('profile.update') }}" class="card mb-4" style="max-width:760px">
-  @csrf @method('PUT')
-  <div class="card-body">
-    <h2 class="h6">Hero yang ditampilkan</h2>
+<header class="pl-head">
+  <span class="tag">Kartu profil</span>
+  <h1>Atur kartumu</h1>
+  <p>Pilih hero favoritmu yang ingin tampil di leaderboard pemain. Orang lain bisa membuka kartumu dan melihat build serta win rate hero itu.</p>
+</header>
 
-    @if ($favorites->isEmpty())
-      <div class="alert alert-info py-2 mb-3">
-        Kamu belum punya hero favorit. <a href="{{ route('favorites.index') }}">Tandai hero favorit</a> dulu, lalu kembali ke sini.
-      </div>
-    @else
-      <div class="row row-cols-1 row-cols-md-2 g-2 mb-2">
-        <div class="col">
-          <input type="radio" class="btn-check" name="featured_hero_id" id="fh0" value="" {{ empty($profile->featured_hero_id) ? 'checked' : '' }}>
-          <label class="btn btn-outline-secondary w-100 text-start h-100" for="fh0">
-            <span class="fw-semibold d-block">Tidak menampilkan hero</span>
-            <span class="small d-block">Kartu tidak muncul di leaderboard</span>
-          </label>
+<div class="pl-edit">
+  <form method="POST" action="{{ route('profile.update') }}" class="pl-card">
+    @csrf @method('PUT')
+    <div class="hd" style="--c:var(--sun)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg>
+      Hero yang ditampilkan
+    </div>
+    <div class="bd">
+      @if ($favorites->isEmpty())
+        <div class="pl-alert warn" style="margin:0">
+          <span>Kamu belum punya hero favorit. <a href="{{ route('favorites.index') }}">Tandai hero favorit</a> dulu, lalu kembali ke sini.</span>
         </div>
-        @foreach ($favorites as $f)
-          @php
-            $sel      = (int) ($profile->featured_hero_id ?? 0) === (int) $f->id;
-            $hasBuild = in_array((int) $f->id, $buildHeroIds, true);
-            $lg       = $latestByHero->get($f->id);
-          @endphp
-          <div class="col">
-            <input type="radio" class="btn-check" name="featured_hero_id" id="fh{{ $f->id }}" value="{{ $f->id }}" {{ $sel ? 'checked' : '' }}>
-            <label class="btn btn-outline-primary w-100 text-start d-flex align-items-center gap-2 h-100" for="fh{{ $f->id }}">
-              <span class="ov s1"><img src="{{ asset($f->image_url) }}" alt="" onerror="this.style.visibility='hidden'"></span>
-              <span class="flex-grow-1">
-                <span class="fw-semibold d-block">{{ $f->name }}</span>
-                <span class="small d-block">
-                  {{ $hasBuild ? 'Build tersedia' : 'Belum ada build' }}
-                  ·
-                  {{ $lg ? rtrim(rtrim(number_format($lg->win_rate, 2), '0'), '.') . '% (' . $lg->matches . ' match)' : 'Belum ada win rate' }}
-                </span>
+      @else
+        <div>
+          <div class="pl-picks" role="radiogroup" aria-label="Hero yang ditampilkan">
+            <label class="pl-pick" for="fh0">
+              <input type="radio" class="sr" name="featured_hero_id" id="fh0" value="" {{ empty($profile->featured_hero_id) ? 'checked' : '' }}>
+              <span class="box">
+                <span class="thumb none"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span>
+                <span class="t"><b>Tidak menampilkan hero</b><small>Kartu tidak muncul di leaderboard</small></span>
+                <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
               </span>
             </label>
+            @foreach ($favorites as $f)
+              @php
+                $sel      = (int) ($profile->featured_hero_id ?? 0) === (int) $f->id;
+                $hasBuild = in_array((int) $f->id, $buildHeroIds, true);
+                $lg       = $latestByHero->get($f->id);
+              @endphp
+              <label class="pl-pick" for="fh{{ $f->id }}">
+                <input type="radio" class="sr" name="featured_hero_id" id="fh{{ $f->id }}" value="{{ $f->id }}" {{ $sel ? 'checked' : '' }}>
+                <span class="box">
+                  <span class="thumb"><img src="{{ asset($f->image_url) }}" alt="" onerror="this.style.visibility='hidden'"></span>
+                  <span class="t">
+                    <b>{{ $f->name }}</b>
+                    <small>{{ $hasBuild ? 'Build tersedia' : 'Belum ada build' }} · {{ $lg ? rtrim(rtrim(number_format($lg->win_rate, 2), '0'), '.') . '% (' . $lg->matches . ' match)' : 'Belum ada win rate' }}</small>
+                  </span>
+                  <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                </span>
+              </label>
+            @endforeach
           </div>
-        @endforeach
+          <p class="pl-help">
+            Hanya hero favorit yang bisa dipilih. Isi kartunya dari
+            <a href="{{ route('builds.index') }}">build</a> dan <a href="{{ route('winrate.index') }}">catatan win rate</a> untuk hero itu.
+          </p>
+        </div>
+      @endif
+
+      <div>
+        <label class="pl-label" for="tagline">Tagline <small>(opsional, maks. 60 karakter)</small></label>
+        <input type="text" name="tagline" id="tagline" class="pl-in @error('tagline') err @enderror" maxlength="60"
+               value="{{ old('tagline', $profile->tagline ?? '') }}" placeholder="Contoh: Main Mage sejak season 5">
+        @error('tagline')<div class="pl-err">{{ $message }}</div>@enderror
       </div>
-      <div class="form-text mb-3">
-        Hanya hero favorit yang bisa dipilih. Isi kartunya dari
-        <a href="{{ route('builds.index') }}">build</a> dan <a href="{{ route('winrate.index') }}">catatan win rate</a> untuk hero itu.
+
+      <input type="hidden" name="is_public" value="0">
+      <label class="pl-switch" for="pub">
+        <input class="sr" type="checkbox" role="switch" name="is_public" value="1" id="pub" {{ ($profile->is_public ?? true) ? 'checked' : '' }}>
+        <span class="trk" aria-hidden="true"></span>
+        Tampilkan kartuku di leaderboard pemain
+      </label>
+
+      <div class="pl-actions">
+        <button class="btn-n btn-grape">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Simpan kartu profil
+        </button>
+        <a href="{{ route('players.show', $owner->id) }}" class="btn-n">Lihat kartuku</a>
+        <a href="{{ route('password.edit') }}" class="btn-n btn-sun">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Ganti password
+        </a>
       </div>
-    @endif
-
-    <div class="mb-3">
-      <label class="form-label small" for="tagline">Tagline <span class="text-secondary">(opsional, maks. 60 karakter)</span></label>
-      <input type="text" name="tagline" id="tagline" class="form-control" maxlength="60"
-             value="{{ old('tagline', $profile->tagline ?? '') }}" placeholder="Contoh: Main Mage sejak season 5">
     </div>
+  </form>
 
-    <input type="hidden" name="is_public" value="0">
-    <div class="form-check form-switch mb-3">
-      <input class="form-check-input" type="checkbox" role="switch" name="is_public" value="1" id="pub"
-             {{ ($profile->is_public ?? true) ? 'checked' : '' }}>
-      <label class="form-check-label" for="pub">Tampilkan kartuku di leaderboard pemain</label>
-    </div>
-
-    <button class="btn btn-primary">Simpan kartu profil</button>
-    <a href="{{ route('players.show', $owner->id) }}" class="btn btn-outline-secondary">Lihat kartuku</a>
-  </div>
-</form>
-
-<h2 class="h6 text-center">Kartu kamu saat ini</h2>
-@include('profile._card')
+  <section class="pl-sticky" aria-label="Pratinjau kartu">
+    <div class="chip" style="--c:var(--mint);margin-bottom:14px">Kartu kamu saat ini</div>
+    @include('profile._card')
+  </section>
+</div>
 @endsection
