@@ -39,7 +39,7 @@
           <button type="submit" class="ghost" id="resendBtn" {{ $wait > 0 ? 'disabled' : '' }}>Kirim ulang kode<span id="cd"></span></button>
         </form>
 
-        <a href="{{ route($purpose === 'register' ? 'register' : 'login') }}" class="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Kembali</a>
+        <a href="{{ route(['register' => 'register', 'reset' => 'forgot.show'][$purpose] ?? 'login') }}" class="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Kembali</a>
       </div>
     </section>
   </main>

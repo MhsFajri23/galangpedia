@@ -25,7 +25,7 @@
         @csrf
         <div class="head">
           <div class="badge"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></div>
-          <div><h2>Masuk ke akunmu</h2><p>Masukkan email dan password. Kode OTP akan dikirim ke email kamu.</p></div>
+          <div><h2>Masuk ke akunmu</h2><p>Masukkan email dan password.</p></div>
         </div>
 
         @if (session('status'))
@@ -44,7 +44,7 @@
           @error('password') <div class="err">{{ $message }}</div> @enderror
         </label>
 
-        <button type="submit" class="go">Kirim kode OTP</button>
+        <button type="submit" class="go">Masuk</button>
         <a href="{{ route('home') }}" class="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Kembali ke beranda</a>
       </form>
       <div class="switch">Belum punya akun? <a href="{{ route('register') }}">Daftar gratis</a></div>

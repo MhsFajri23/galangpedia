@@ -69,12 +69,12 @@ class AuthController extends Controller
             throw ValidationException::withMessages(['email' => 'Email atau password salah.']);
         }
 
-        // Password benar -> belum login, kirim OTP dulu.
-        $this->issueOtp($user->email, 'login');
+        // Password benar -> langsung masukkk
+    
+        Auth::login($user);
+        $request->session()->regenerate();
 
-        $request->session()->put('otp', ['email' => $user->email, 'purpose' => 'login']);
-
-        return redirect()->route('otp.show');
+        return redirect()->route('home');
     }
 
     /* ================= OTP ================= */
@@ -128,6 +128,14 @@ class AuthController extends Controller
         $payload = $otp->payload ?? [];
         $otp->delete();
 
+        if ($ctx['purpose'] === 'reset') {
+            $request->session()->forget('otp');
+            $request->session()->put('reset_email', $ctx['email']);
+            $request->session()->put('reset_expires', now()->addMinutes(10)->timestamp);
+
+            return redirect()->route('reset.show');
+}
+
         if ($ctx['purpose'] === 'register') {
             if (User::where('email', $ctx['email'])->exists()) {
                 $request->session()->forget('otp');
@@ -165,6 +173,9 @@ class AuthController extends Controller
         }
 
         $last = $this->latestOtp($ctx);
+        if ($ctx['purpose'] === 'reset' && ! User::where('email', $ctx['email'])->exists()) {
+            return back()->with('status', 'Kode baru sudah dikirim ke email kamu.');
+}
 
         if ($last && $last->created_at->timestamp + self::RESEND_SECONDS > now()->timestamp) {
             throw ValidationException::withMessages(['code' => 'Tunggu sebentar sebelum meminta kode baru.']);
@@ -185,6 +196,62 @@ class AuthController extends Controller
 
         return redirect('/');
     }
+
+    /* ================= LUPA PASSWORD ================= */
+
+public function showForgot()
+{
+    return view('auth.forgot');
+}
+
+public function sendReset(Request $request)
+{
+    $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
+    $request->validate(['email' => ['required', 'email']]);
+    $email = $request->input('email');
+
+    // OTP hanya dikirim kalau akunnya ada, tapi respons selalu sama
+    // supaya orang tidak bisa menebak email mana yang terdaftar.
+    if (User::where('email', $email)->exists()) {
+        $this->issueOtp($email, 'reset');
+    }
+
+    $request->session()->put('otp', ['email' => $email, 'purpose' => 'reset']);
+
+    return redirect()->route('otp.show');
+}
+
+public function showReset(Request $request)
+{
+    if (! $this->resetEmail($request)) {
+        return redirect()->route('forgot.show');
+    }
+
+    return view('auth.reset');
+}
+
+public function resetPassword(Request $request)
+{
+    $email = $this->resetEmail($request);
+    if (! $email) {
+        return redirect()->route('forgot.show');
+    }
+
+    $data = $request->validate([
+        'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+    ]);
+
+    $user = User::where('email', $email)->first();
+    if (! $user) {
+        $request->session()->forget(['reset_email', 'reset_expires']);
+        return redirect()->route('login');
+    }
+
+    $user->forceFill(['password_hash' => Hash::make($data['password'])])->save();
+    $request->session()->forget(['reset_email', 'reset_expires']);
+
+    return redirect()->route('login')->with('status', 'Password berhasil diubah. Silakan masuk.');
+}
 
     /* ================= helper ================= */
 
@@ -241,4 +308,41 @@ class AuthController extends Controller
 
         return substr($local, 0, 2) . str_repeat('*', max(strlen($local) - 2, 1)) . '@' . $domain;
     }
+    private function resetEmail(Request $request): ?string
+{
+    $email = $request->session()->get('reset_email');
+    $exp   = (int) $request->session()->get('reset_expires', 0);
+
+    if (! $email || $exp < now()->timestamp) {
+        $request->session()->forget(['reset_email', 'reset_expires']);
+        return null;
+    }
+
+    return $email;
+}
+
+/* ================= GANTI PASSWORD ================= */
+
+public function showChangePassword()
+{
+    return view('profile.password');
+}
+
+public function changePassword(Request $request)
+{
+    $data = $request->validate([
+        'current_password' => ['required', 'string'],
+        'password'         => ['required', 'confirmed', 'different:current_password', Password::min(8)->letters()->numbers()],
+    ]);
+
+    $user = $request->user();
+
+    if (! $this->passwordMatches($data['current_password'], $user->password_hash)) {
+        throw ValidationException::withMessages(['current_password' => 'Password saat ini salah.']);
+    }
+
+    $user->forceFill(['password_hash' => Hash::make($data['password'])])->save();
+
+    return back()->with('status', 'Password berhasil diubah.');
+}
 }
