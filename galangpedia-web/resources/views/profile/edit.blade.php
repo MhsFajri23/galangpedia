@@ -10,7 +10,7 @@
   <h1 class="h4 mb-0">Kartu profil</h1>
   <div class="text-secondary small">Pilih hero favoritmu yang ingin tampil di leaderboard pemain. Orang lain bisa membuka kartumu dan melihat build serta win rate hero itu.</div>
 </div>
-
+<a href="{{ route('password.edit') }}" class="btn btn-outline-secondary btn-sm mb-3">Ganti password</a>
 <form method="POST" action="{{ route('profile.update') }}" class="card mb-4" style="max-width:760px">
   @csrf @method('PUT')
   <div class="card-body">

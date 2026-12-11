@@ -43,6 +43,10 @@ Route::middleware('guest')->group(function () {
     Route::get('/otp', [AuthController::class, 'showOtp'])->name('otp.show');
     Route::post('/otp', [AuthController::class, 'verifyOtp'])->middleware('throttle:10,1')->name('otp.verify');
     Route::post('/otp/resend', [AuthController::class, 'resendOtp'])->middleware('throttle:3,1')->name('otp.resend');
+    Route::get('/forgot-password', [AuthController::class, 'showForgot'])->name('forgot.show');
+    Route::post('/forgot-password', [AuthController::class, 'sendReset'])->middleware('throttle:5,1')->name('forgot.send');
+    Route::get('/reset-password', [AuthController::class, 'showReset'])->name('reset.show');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1')->name('reset.update');
 });
 
 // ===== Joki Rank =====
@@ -98,4 +102,6 @@ Route::get('/players/{user}', [ProfileController::class, 'show'])->whereNumber('
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/profile/password', [AuthController::class, 'showChangePassword'])->name('password.edit');
+    Route::put('/profile/password', [AuthController::class, 'changePassword'])->middleware('throttle:5,1')->name('password.update');
 });
