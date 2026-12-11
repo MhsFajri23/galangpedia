@@ -14,7 +14,7 @@ galangpedia/
 
 ## Menjalankan
 
-1. Nyalakan **MySQL** di XAMPP. Database: `galangpedia` (tabel heroes, skills, items, hero_traits, recommended_builds, dst.).
+1. Nyalakan **MySQL** di XAMPP. Database: `Molepedia` (tabel heroes, skills, items, hero_traits, recommended_builds, dst.).
 2. Terminal 1, service Python:
    ```
    cd galangpedia-backend\python
@@ -38,7 +38,7 @@ galangpedia/
 
 ## Catatan
 - `.venv` dibuat ulang setiap folder dipindah, karena menyimpan path lengkap.
-- `.env` di `galangpedia-web` memakai MySQL (`DB_DATABASE=galangpedia`) dan `DRAFT_API_URL=http://127.0.0.1:8001`.
+- `.env` di `galangpedia-web` memakai MySQL (`DB_DATABASE=Molepedia`) dan `DRAFT_API_URL=http://127.0.0.1:8001`.
 - Gambar hero ada di `galangpedia-web/public/img/heroes`, gambar skill di `.../img/skills`, gambar item di `.../img/items`.
 - Data Hero Encyclopedia dibaca oleh service Python (bukan oleh PHP), jadi tab ini tidak butuh ekstensi `pdo_mysql` di PHP.
   Kalau `.env` Laravel memakai `SESSION_DRIVER=database` atau `CACHE_STORE=database` dengan MySQL, aktifkan `extension=pdo_mysql`
