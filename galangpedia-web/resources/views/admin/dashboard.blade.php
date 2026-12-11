@@ -27,13 +27,16 @@
   <div>
     <span class="badge-live"><i></i>Panel admin aktif</span>
     <h1>Halo, {{ auth()->user()->username }}!</h1>
-    <p>Ringkasan aktivitas pengguna, plus tempat mengelola akun, build, dan pesanan joki.</p>
+    <p>Ringkasan aktivitas pengguna, plus tempat mengelola hero, item, akun, build, dan pesanan joki.</p>
   </div>
   <div class="acts">
-    <a class="btn-n btn-grape" href="#pengguna">
-      <svg viewBox="0 0 24 24" aria-hidden="true">{!! $icons['users'] !!}</svg>Kelola pengguna
+    <a class="btn-n btn-grape" href="{{ route('admin.heroes.index') }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">{!! $icons['sword'] !!}</svg>Kelola hero
     </a>
-    <a class="btn-n btn-sun" href="{{ route('admin.joki.index') }}">
+    <a class="btn-n btn-sun" href="{{ route('admin.items.index') }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Kelola item
+    </a>
+    <a class="btn-n" href="{{ route('admin.joki.index') }}">
       <svg viewBox="0 0 24 24" aria-hidden="true">{!! $icons['trophy'] !!}</svg>Pesanan joki
     </a>
   </div>
@@ -65,7 +68,7 @@
         @foreach ($topHeroes as $i => $h)
           <li>
             <span class="a-pos">{{ $i + 1 }}</span>
-            <span class="a-thumb"><img src="{{ asset($h->image_url) }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span>
+            <span class="a-portrait sm" data-i="{{ mb_strtoupper(mb_substr($h->name, 0, 1)) }}"><img src="{{ asset($h->image_url) }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span>
             <div class="grow">
               <div class="name">{{ $h->name }}</div>
               <div class="a-bar" aria-hidden="true"><i style="width:{{ round($h->total / $maxFav * 100) }}%"></i></div>

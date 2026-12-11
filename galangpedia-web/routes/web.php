@@ -7,6 +7,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BuildController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\HeroAdminController;
+use App\Http\Controllers\ItemAdminController;
 use App\Http\Controllers\JokiAdminController;
 use App\Http\Controllers\JokiController;
 use App\Http\Controllers\WinrateController;
@@ -90,6 +92,22 @@ Route::middleware(['auth', AdminOnly::class])->prefix('admin')->name('admin.')->
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::patch('/users/{user}/role', [AdminController::class, 'updateRole'])->whereNumber('user')->name('users.role');
     Route::delete('/users/{user}', [AdminController::class, 'destroyUser'])->whereNumber('user')->name('users.destroy');
+
+    // Kelola hero & item (data untuk simulasi draft, daftar hero, hero favorit, build item)
+    Route::get('/heroes', [HeroAdminController::class, 'index'])->name('heroes.index');
+    Route::get('/heroes/create', [HeroAdminController::class, 'create'])->name('heroes.create');
+    Route::post('/heroes', [HeroAdminController::class, 'store'])->name('heroes.store');
+    Route::get('/heroes/{hero}/edit', [HeroAdminController::class, 'edit'])->whereNumber('hero')->name('heroes.edit');
+    Route::put('/heroes/{hero}', [HeroAdminController::class, 'update'])->whereNumber('hero')->name('heroes.update');
+    Route::delete('/heroes/{hero}', [HeroAdminController::class, 'destroy'])->whereNumber('hero')->name('heroes.destroy');
+    Route::post('/draft-sync', [HeroAdminController::class, 'sync'])->name('draft.sync');
+
+    Route::get('/items', [ItemAdminController::class, 'index'])->name('items.index');
+    Route::get('/items/create', [ItemAdminController::class, 'create'])->name('items.create');
+    Route::post('/items', [ItemAdminController::class, 'store'])->name('items.store');
+    Route::get('/items/{item}/edit', [ItemAdminController::class, 'edit'])->whereNumber('item')->name('items.edit');
+    Route::put('/items/{item}', [ItemAdminController::class, 'update'])->whereNumber('item')->name('items.update');
+    Route::delete('/items/{item}', [ItemAdminController::class, 'destroy'])->whereNumber('item')->name('items.destroy');
 
     Route::get('/joki', [JokiAdminController::class, 'index'])->name('joki.index');
     Route::patch('/joki/{order}', [JokiAdminController::class, 'update'])->name('joki.update');

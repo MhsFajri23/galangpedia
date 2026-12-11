@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Hero extends Model
 {
@@ -13,6 +14,11 @@ class Hero extends Model
     public function skills(): HasMany
     {
         return $this->hasMany(Skill::class, 'hero_id');
+    }
+
+    public function traits(): HasOne
+    {
+        return $this->hasOne(HeroTrait::class, 'hero_id');
     }
 
     /** Lane dipecah: "Jungler/EXP Lane" => ["Jungler", "EXP Lane"] */

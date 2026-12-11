@@ -16,6 +16,8 @@
   $me = auth()->user();
   $isDash = request()->routeIs('admin.dashboard');
   $isJoki = request()->routeIs('admin.joki.*');
+  $isHero = request()->routeIs('admin.heroes.*');
+  $isItem = request()->routeIs('admin.items.*');
 @endphp
 
 <header class="a-top">
@@ -43,6 +45,14 @@
   <a href="{{ route('admin.dashboard') }}#build">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3 3 3M4 20l4.5-1 10.3-10.3a2.1 2.1 0 0 0-3-3L5.5 16 4 20z"/></svg>
     <span>Moderasi build</span>
+  </a>
+  <a href="{{ route('admin.heroes.index') }}" class="{{ $isHero ? 'on' : '' }}" @if($isHero) aria-current="page" @endif>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>
+    <span>Kelola hero</span>
+  </a>
+  <a href="{{ route('admin.items.index') }}" class="{{ $isItem ? 'on' : '' }}" @if($isItem) aria-current="page" @endif>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+    <span>Kelola item</span>
   </a>
   <a href="{{ route('admin.joki.index') }}" class="{{ $isJoki ? 'on' : '' }}" @if($isJoki) aria-current="page" @endif>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
@@ -75,9 +85,20 @@
 
 <main class="a-main">
   <div class="a-wrap">
+    <div class="a-notice" id="a-notice" hidden>
+      <p>Mode admin aktif. Perubahan hero &amp; item langsung dipakai simulasi draft dan ensiklopedia.</p>
+      <button type="button" aria-label="Tutup pengumuman" onclick="closeNotice()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
     @if (session('status'))
       <div class="a-alert ok" role="status">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>{{ session('status') }}
+      </div>
+    @endif
+    @if (session('warning'))
+      <div class="a-alert warn" role="alert">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>{{ session('warning') }}
       </div>
     @endif
     @if (session('error'))
@@ -101,6 +122,12 @@
     const open = document.body.classList.toggle('side-open', force);
     document.querySelector('.a-burger').setAttribute('aria-expanded', open);
   }
+  function closeNotice() {
+    document.getElementById('a-notice').hidden = true;
+    try { localStorage.setItem('adminNoticeClosed', '1'); } catch (e) {}
+  }
+  try { if (!localStorage.getItem('adminNoticeClosed')) document.getElementById('a-notice').hidden = false; }
+  catch (e) { document.getElementById('a-notice').hidden = false; }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleSide(false); });
 </script>
 @stack('scripts')
