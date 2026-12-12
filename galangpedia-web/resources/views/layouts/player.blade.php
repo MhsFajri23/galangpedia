@@ -19,13 +19,10 @@
       <a class="pl-link" href="{{ route('home') }}">Beranda</a>
       <a class="pl-link {{ request()->routeIs('leaderboard.*') ? 'on' : '' }}" href="{{ route('leaderboard.index') }}" @if (request()->routeIs('leaderboard.*')) aria-current="page" @endif>Leaderboard</a>
       <a class="pl-link {{ request()->routeIs('builds.*') ? 'on' : '' }}" href="{{ route('builds.index') }}" @if (request()->routeIs('builds.*')) aria-current="page" @endif>Build</a>
-      @hasSection('nav_minimal')
-      @else
-        @auth
-          <a class="pl-link" href="{{ route('winrate.index') }}">Win rate</a>
-          <a class="pl-link" href="{{ route('favorites.index') }}">Favorit</a>
-        @endauth
-      @endif
+      @auth
+        <a class="pl-link" href="{{ route('winrate.index') }}">Win rate</a>
+        <a class="pl-link" href="{{ route('favorites.index') }}">Favorit</a>
+      @endauth
     </div>
     <div class="pl-right">
       @auth
