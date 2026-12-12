@@ -8,9 +8,8 @@
 /* kartu milik sendiri tidak diberi garis ungu */
 .pl-pod.mine,.pl-row.mine{outline:0}
 
-.bd-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
-.bd-main .pl-row{grid-template-columns:52px 56px minmax(0,1fr) auto}      /* baris build: rank, hero, judul, vote */
-.bd-main .pl-row .bld{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:2px dashed var(--ink)}
+.pl .pl-row{grid-template-columns:52px 56px minmax(0,1fr) auto}      /* baris build: rank, hero, judul, vote */
+.pl .pl-row .bld{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:2px dashed var(--ink)}
 .bd-title{font-family:var(--display);font-weight:800;font-size:.98rem;letter-spacing:-.03em;overflow-wrap:anywhere}
 .bd-price{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800}
 .bd-price b{background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:0 10px}
@@ -48,6 +47,20 @@
 .bd-guest{display:flex;flex-direction:column;gap:14px}
 .bd-guest .acts{display:flex;flex-wrap:wrap;gap:10px}
 
+
+/* panel lipat "Bagikan build" */
+.bd-share{margin-bottom:26px}
+.bd-share>summary{list-style:none;cursor:pointer;user-select:none}
+.bd-share>summary::-webkit-details-marker{display:none}
+.bd-share>summary .sub{font-family:'Public Sans',sans-serif;font-weight:700;font-size:.86rem;letter-spacing:0;color:var(--ink);opacity:.75}
+.bd-share>summary .chev{margin-left:auto;width:22px;height:22px;stroke-width:3;transition:transform .15s}
+.bd-share[open]>summary .chev{transform:rotate(180deg)}
+.bd-share:not([open])>summary{border-bottom:0}
+.bd-share>summary:hover{filter:brightness(.97)}
+.bd-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px}
+.bd-col{display:flex;flex-direction:column;gap:18px}
+.bd-form .bd-save{align-self:flex-start;min-width:220px}
+
 /* modal pilih item (<dialog>) */
 dialog.bd-modal{width:min(720px,94vw);max-height:86vh;padding:0;overflow:hidden;color:var(--ink);background:#fff;border:var(--b);border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
 dialog.bd-modal::backdrop{background:rgba(26,21,48,.55)}
@@ -72,9 +85,9 @@ dialog.bd-modal[open]{display:flex;flex-direction:column}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1000px){
-  .bd-main{grid-template-columns:1fr}
-}
+  }
 @media (max-width:760px){
-  .bd-main .pl-row{grid-template-columns:48px 52px minmax(0,1fr)}
-  .bd-main .pl-row .vote-col{grid-column:1/-1}
+  .bd-form{grid-template-columns:1fr}.bd-form .bd-save{align-self:stretch}.bd-share>summary .sub{display:none}
+  .pl .pl-row{grid-template-columns:48px 52px minmax(0,1fr)}
+  .pl .pl-row .vote-col{grid-column:1/-1}
 }

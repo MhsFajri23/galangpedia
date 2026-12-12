@@ -13,10 +13,14 @@
 <header class="top">
   <button class="burger" id="burger" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a href="{{ route('home') }}" class="logo">MLBB<span>pedia</span></a>
-  <label class="search">
-    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="text" placeholder="Cari hero atau fitur" aria-label="Cari hero atau fitur">
-  </label>
+  <div class="searchwrap" id="searchwrap">
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="q" placeholder="Cari hero atau fitur" aria-label="Cari hero atau fitur" autocomplete="off"
+             role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">
+    </label>
+    <div class="sres" id="sres" role="listbox" aria-label="Hasil pencarian" hidden></div>
+  </div>
   @auth
     @php $nama = auth()->user()->username ?? auth()->user()->name; @endphp
     <a href="{{ route('profile.edit') }}" class="profile"><span class="avatar">{{ strtoupper(mb_substr($nama, 0, 1)) }}</span><span>{{ $nama }}</span></a>
@@ -145,6 +149,83 @@
     dots[0].classList.add('on'); restart();
   })();
   
+</script>
+<script>
+  /* Pencarian di topbar: mencari fitur (dari menu samping) dan hero (dari GET /draft/encyclopedia, endpoint yang sama dengan Daftar Hero). */
+  (function(){
+    var wrap=document.getElementById('searchwrap'), q=document.getElementById('q'), box=document.getElementById('sres');
+    var HERO_URL=@json(url('/draft/encyclopedia')), BASE=@json(url('/') . '/'), HEROES_PAGE=@json(route('heroes.index'));
+    var ROLE_C={Tank:'#8EEBC4',Fighter:'#FF8A5B',Assassin:'#B79CFF',Mage:'#FF9FCB',Marksman:'#FFD84A',Support:'#7FD4FF'};
+    var KW=[['draft','simulasi draft pick analisis saran'],['heroes','daftar hero ensiklopedia'],['favorites','hero favorit bintang'],['winrate','kalkulator winrate win rate'],
+            ['builds','leaderboard build item vote'],['leaderboard','leaderboard pemain peringkat'],['joki','order joki rank jasa'],['admin','admin kelola']];
+    var heroes=null, state='idle', shown=[], active=-1;
+
+    function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function norm(s){ return String(s||'').toLowerCase(); }
+
+    // fitur = tautan aktif di menu samping (yang bertanda "Segera" dilewati)
+    var features=[].slice.call(document.querySelectorAll('#side a')).filter(function(a){
+      return !a.classList.contains('soon') && a.getAttribute('href') && a.getAttribute('href') !== '#';
+    }).map(function(a){
+      var label=a.querySelector('span').textContent.trim(), href=a.getAttribute('href'), kw='';
+      KW.forEach(function(k){ if (href.indexOf('/'+k[0])>-1) kw+=' '+k[1]; });
+      return { label:label, href:href, icon:a.querySelector('svg').outerHTML, hay:norm(label+' '+kw) };
+    });
+
+    function loadHeroes(){
+      if (state!=='idle') return;
+      state='loading';
+      fetch(HERO_URL,{headers:{Accept:'application/json'}})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(d){ heroes=d.map(function(h){ return { id:h.id, name:h.name, role:h.role, img:h.img, n:norm(h.name) }; }); state='ready'; render(); })
+        .catch(function(){ state='failed'; render(); });
+    }
+
+    function open(){ box.hidden=false; q.setAttribute('aria-expanded','true'); }
+    function close(){ box.hidden=true; q.setAttribute('aria-expanded','false'); active=-1; }
+
+    function render(){
+      var term=norm(q.value).trim();
+      if (!term){ close(); return; }
+      var f=features.filter(function(x){ return x.hay.indexOf(term)>-1; }).slice(0,4);
+      var h=[];
+      if (heroes) h=heroes.filter(function(x){ return x.n.indexOf(term)>-1; })
+                          .sort(function(a,b){ return (b.n.indexOf(term)===0)-(a.n.indexOf(term)===0) || a.name.localeCompare(b.name); }).slice(0,6);
+      shown=[]; var html='';
+      if (f.length){
+        html+='<div class="sgrp">Fitur</div>';
+        f.forEach(function(x){ shown.push(x.href);
+          html+='<a class="sit" role="option" id="so'+(shown.length-1)+'" href="'+esc(x.href)+'"><span class="sic">'+x.icon+'</span><span class="stx">'+esc(x.label)+'</span></a>'; });
+      }
+      if (h.length){
+        html+='<div class="sgrp">Hero</div>';
+        h.forEach(function(x){ var href=HEROES_PAGE+'#hero-'+x.id; shown.push(href);
+          html+='<a class="sit" role="option" id="so'+(shown.length-1)+'" href="'+esc(href)+'"><img src="'+esc(BASE+x.img)+'" alt="" onerror="this.style.visibility=\'hidden\'">'
+              +'<span class="stx">'+esc(x.name)+'</span><span class="srole" style="background:'+(ROLE_C[x.role]||'#B79CFF')+'">'+esc(x.role)+'</span></a>'; });
+      }
+      if (state==='loading') html+='<div class="snone">Memuat daftar hero…</div>';
+      else if (state==='failed' && !f.length) html+='<div class="snone">Daftar hero tidak bisa dimuat. Coba lagi nanti.</div>';
+      else if (!f.length && !h.length) html+='<div class="snone">Tidak ada hasil untuk “'+esc(q.value.trim())+'”.</div>';
+      box.innerHTML=html; active=-1; open();
+    }
+
+    function mark(i){
+      var els=box.querySelectorAll('.sit');
+      els.forEach(function(e){ e.classList.remove('on'); });
+      active=(i+els.length)%els.length;
+      if (els[active]){ els[active].classList.add('on'); q.setAttribute('aria-activedescendant',els[active].id); els[active].scrollIntoView({block:'nearest'}); }
+    }
+
+    q.addEventListener('focus', function(){ loadHeroes(); render(); });
+    q.addEventListener('input', function(){ loadHeroes(); render(); });
+    q.addEventListener('keydown', function(e){
+      if (e.key==='ArrowDown'){ e.preventDefault(); if (!box.hidden && shown.length) mark(active+1); }
+      else if (e.key==='ArrowUp'){ e.preventDefault(); if (!box.hidden && shown.length) mark(active<0?-1:active-1); }
+      else if (e.key==='Enter'){ if (shown.length){ e.preventDefault(); location.href=shown[active>=0?active:0]; } }
+      else if (e.key==='Escape'){ close(); q.blur(); }
+    });
+    document.addEventListener('click', function(e){ if (!wrap.contains(e.target)) close(); });
+  })();
 </script>
 @include('partials.chatbot')
 </body>

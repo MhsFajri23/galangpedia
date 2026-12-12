@@ -1,6 +1,5 @@
 @extends('layouts.player')
 @section('title', 'Leaderboard build — MLBBpedia')
-@section('nav_minimal', '1')
 @push('head')<link rel="stylesheet" href="{{ asset('css/builds.css') }}">@endpush
 
 @section('content')
@@ -48,6 +47,65 @@
     </div>
   </aside>
 </div>
+
+{{-- ============ Bagikan build: panel lipat di bawah banner ============ --}}
+<details class="pl-card bd-share" id="bagikan" @if ($errors->any() || old('title') || old('hero_id')) open @endif>
+  <summary class="hd" style="--c:var(--sun)">
+    <span>Bagikan build favoritmu</span>
+    <span class="sub">Satu build per hero, maks. 6 item</span>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </summary>
+  <div class="bd">
+    @guest
+      <div class="bd-guest">
+        <p style="margin:0;font-weight:700">Masuk dulu untuk membagikan build dan memberi vote.</p>
+        <div class="acts">
+          <a href="{{ route('login') }}" class="btn-n btn-grape">Masuk</a>
+          <a href="{{ route('register') }}" class="btn-n">Daftar</a>
+        </div>
+      </div>
+    @else
+      <form method="POST" action="{{ route('builds.store') }}" id="buildForm" class="bd-form">
+        @csrf
+        <div class="bd-col">
+          <div>
+            <label class="pl-label" for="hero_id">Hero</label>
+            <select name="hero_id" id="hero_id" class="pl-sel" style="width:100%" required>
+              <option value="">Pilih hero…</option>
+              @foreach ($heroes as $h)
+                <option value="{{ $h->id }}" @selected((int) old('hero_id', $heroId) === (int) $h->id)>{{ $h->name }}@if ($myBuilds->has((int) $h->id)) (sudah ada buildmu)@endif</option>
+              @endforeach
+            </select>
+            <div class="bd-hint" id="hint"></div>
+          </div>
+          <div>
+            <label class="pl-label" for="title">Nama build</label>
+            <input type="text" name="title" id="title" class="pl-in" maxlength="80" required
+                   placeholder="Contoh: Burst mage untuk late game" value="{{ old('title') }}">
+          </div>
+          <div>
+            <label class="pl-label" for="note">Catatan <small>(opsional)</small></label>
+            <textarea name="note" id="note" class="pl-in" rows="3" maxlength="500"
+                      placeholder="Kapan build ini dipakai, urutan beli, dll.">{{ old('note') }}</textarea>
+          </div>
+        </div>
+
+        <div class="bd-col">
+          <div>
+            <div class="pl-label">Item <small>(maks. 6)</small></div>
+            <div class="eq-panel">
+              <div class="slots" id="slots"></div>
+              <div class="eq-total">Total harga: <b id="total">0</b></div>
+            </div>
+          </div>
+          <div id="hiddenItems"></div>
+          <button class="btn-n btn-grape bd-save">Simpan build</button>
+          <div class="pl-help" style="margin-top:-6px">Satu pemain hanya punya satu build per hero. Mengirim lagi akan memperbarui build sebelumnya.</div>
+        </div>
+      </form>
+    @endguest
+  </div>
+</details>
 
 {{-- ============ Filter hero ============ --}}
 <form method="GET" class="pl-filter">
@@ -110,113 +168,56 @@
   </div>
 @endif
 
-<div class="bd-main">
-  {{-- ============ Peringkat berikutnya ============ --}}
-  <div>
-    @forelse ($rest as $i => $b)
-      @php
-        $rank  = $restStart + $i;
-        $mine  = auth()->check() && (int) auth()->id() === (int) $b->user_id;
-        $voted = in_array($b->id, $votedIds);
-      @endphp
-      <article class="pl-row {{ $mine ? 'mine' : '' }}">
-        <span class="pl-rank">{{ $rank }}</span>
-        <span class="pl-thumb"><img src="{{ asset($b->hero->image_url ?? '') }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span>
-        <div class="who">
-          <div class="bd-title">{{ $b->title }} @if ($mine)<span class="chip" style="--c:var(--mint);font-family:'Public Sans',sans-serif;letter-spacing:0">kamu</span>@endif</div>
-          <div class="pl-sub">{{ $b->hero->name ?? 'Hero dihapus' }} · oleh {{ $b->user->username ?? 'pengguna dihapus' }}</div>
+{{-- ============ Peringkat berikutnya ============ --}}
+  @forelse ($rest as $i => $b)
+    @php
+      $rank  = $restStart + $i;
+      $mine  = auth()->check() && (int) auth()->id() === (int) $b->user_id;
+      $voted = in_array($b->id, $votedIds);
+    @endphp
+    <article class="pl-row {{ $mine ? 'mine' : '' }}">
+      <span class="pl-rank">{{ $rank }}</span>
+      <span class="pl-thumb"><img src="{{ asset($b->hero->image_url ?? '') }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span>
+      <div class="who">
+        <div class="bd-title">{{ $b->title }} @if ($mine)<span class="chip" style="--c:var(--mint);font-family:'Public Sans',sans-serif;letter-spacing:0">kamu</span>@endif</div>
+        <div class="pl-sub">{{ $b->hero->name ?? 'Hero dihapus' }} · oleh {{ $b->user->username ?? 'pengguna dihapus' }}</div>
+      </div>
+      <div class="vote-col">
+        @if ($mine)
+          <button class="vote-btn" disabled title="Build milikmu">♥ <span class="vc">{{ $b->votes_count }}</span></button>
+        @elseif (auth()->check())
+          <button class="vote-btn {{ $voted ? 'on' : '' }}" data-id="{{ $b->id }}">♥ <span class="vc">{{ $b->votes_count }}</span></button>
+        @else
+          <a class="vote-btn" href="{{ route('login') }}" title="Masuk untuk vote">♥ {{ $b->votes_count }}</a>
+        @endif
+      </div>
+      <div class="bld">
+        <div class="pl-items">
+          @foreach (($b->items ?? []) as $iid)
+            @php $it = $itemMap->get($iid); @endphp
+            <span class="pl-it" title="{{ $it->name ?? 'Item dihapus' }}">@if ($it)<img src="{{ asset($it->image_url) }}" alt="{{ $it->name }}" loading="lazy" onerror="this.style.visibility='hidden'">@endif</span>
+          @endforeach
         </div>
-        <div class="vote-col">
-          @if ($mine)
-            <button class="vote-btn" disabled title="Build milikmu">♥ <span class="vc">{{ $b->votes_count }}</span></button>
-          @elseif (auth()->check())
-            <button class="vote-btn {{ $voted ? 'on' : '' }}" data-id="{{ $b->id }}">♥ <span class="vc">{{ $b->votes_count }}</span></button>
-          @else
-            <a class="vote-btn" href="{{ route('login') }}" title="Masuk untuk vote">♥ {{ $b->votes_count }}</a>
-          @endif
-        </div>
-        <div class="bld">
-          <div class="pl-items">
-            @foreach (($b->items ?? []) as $iid)
-              @php $it = $itemMap->get($iid); @endphp
-              <span class="pl-it" title="{{ $it->name ?? 'Item dihapus' }}">@if ($it)<img src="{{ asset($it->image_url) }}" alt="{{ $it->name }}" loading="lazy" onerror="this.style.visibility='hidden'">@endif</span>
-            @endforeach
-          </div>
-          <div class="bd-price">Total harga <b>{{ number_format($priceOf($b)) }}</b></div>
-          @if ($b->note)<p class="bd-note">{{ $b->note }}</p>@endif
-          @if ($mine || (auth()->check() && auth()->user()->isAdmin()))
-            <form method="POST" action="{{ route('builds.destroy', $b) }}" class="bd-del-form" onsubmit="return confirm('Hapus build ini?')">
-              @csrf @method('DELETE')
-              <button class="bd-del">Hapus build</button>
-            </form>
-          @endif
-        </div>
-      </article>
-    @empty
-      @if ($podium->isEmpty())
-        <div class="pl-empty">
-          Belum ada build{{ $heroId ? ' untuk hero ini' : '' }}. Susun build favoritmu di formulir {{ auth()->check() ? 'sebelah' : 'setelah masuk' }}.
-        </div>
-      @endif
-    @endforelse
+        <div class="bd-price">Total harga <b>{{ number_format($priceOf($b)) }}</b></div>
+        @if ($b->note)<p class="bd-note">{{ $b->note }}</p>@endif
+        @if ($mine || (auth()->check() && auth()->user()->isAdmin()))
+          <form method="POST" action="{{ route('builds.destroy', $b) }}" class="bd-del-form" onsubmit="return confirm('Hapus build ini?')">
+            @csrf @method('DELETE')
+            <button class="bd-del">Hapus build</button>
+          </form>
+        @endif
+      </div>
+    </article>
+  @empty
+    @if ($podium->isEmpty())
+      <div class="pl-empty">
+        Belum ada build{{ $heroId ? ' untuk hero ini' : '' }}. Susun build favoritmu lewat panel “Bagikan build” di atas{{ auth()->check() ? '' : ' setelah masuk' }}.
+      </div>
+    @endif
+  @endforelse
 
-    @include('partials.pager', ['p' => $builds])
-  </div>
+  @include('partials.pager', ['p' => $builds])
 
-  {{-- ============ Form kirim build ============ --}}
-  <aside class="pl-card pl-sticky" id="bagikan">
-    <div class="hd" style="--c:var(--sun)">Bagikan build favoritmu</div>
-    <div class="bd">
-      @guest
-        <div class="bd-guest">
-          <p style="margin:0;font-weight:700">Masuk dulu untuk membagikan build dan memberi vote.</p>
-          <div class="acts">
-            <a href="{{ route('login') }}" class="btn-n btn-grape">Masuk</a>
-            <a href="{{ route('register') }}" class="btn-n">Daftar</a>
-          </div>
-        </div>
-      @else
-        <form method="POST" action="{{ route('builds.store') }}" id="buildForm" class="bd-form" style="display:flex;flex-direction:column;gap:18px">
-          @csrf
-          <div>
-            <label class="pl-label" for="hero_id">Hero</label>
-            <select name="hero_id" id="hero_id" class="pl-sel" style="width:100%" required>
-              <option value="">Pilih hero…</option>
-              @foreach ($heroes as $h)
-                <option value="{{ $h->id }}" @selected((int) old('hero_id', $heroId) === (int) $h->id)>{{ $h->name }}@if ($myBuilds->has((int) $h->id)) (sudah ada buildmu)@endif</option>
-              @endforeach
-            </select>
-            <div class="bd-hint" id="hint"></div>
-          </div>
-
-          <div>
-            <label class="pl-label" for="title">Nama build</label>
-            <input type="text" name="title" id="title" class="pl-in" maxlength="80" required
-                   placeholder="Contoh: Burst mage untuk late game" value="{{ old('title') }}">
-          </div>
-
-          <div>
-            <div class="pl-label">Item <small>(maks. 6)</small></div>
-            <div class="eq-panel">
-              <div class="slots" id="slots"></div>
-              <div class="eq-total">Total harga: <b id="total">0</b></div>
-            </div>
-          </div>
-
-          <div>
-            <label class="pl-label" for="note">Catatan <small>(opsional)</small></label>
-            <textarea name="note" id="note" class="pl-in" rows="3" maxlength="500"
-                      placeholder="Kapan build ini dipakai, urutan beli, dll.">{{ old('note') }}</textarea>
-          </div>
-
-          <div id="hiddenItems"></div>
-          <button class="btn-n btn-grape bd-save">Simpan build</button>
-          <div class="pl-help" style="margin-top:-8px">Satu pemain hanya punya satu build per hero. Mengirim lagi akan memperbarui build sebelumnya.</div>
-        </form>
-      @endguest
-    </div>
-  </aside>
-</div>
 
 {{-- ============ Modal pilih item ============ --}}
 @auth
