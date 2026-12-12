@@ -16,6 +16,7 @@ class DraftSync
     public function refresh(): ?string
     {
         Cache::forget('draft.heroes.v2');
+        Cache::forget(\App\Http\Controllers\DraftController::HERO_CACHE_KEY);
 
         try {
             $res = Http::baseUrl(config('services.draft.url'))->timeout(5)->acceptJson()->post('/reload');

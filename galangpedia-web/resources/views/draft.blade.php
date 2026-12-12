@@ -155,9 +155,24 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const ini = n => esc(String(n).charAt(0).toUpperCase());
 
 async function load() {
-  heroes = await (await fetch('/draft/heroes')).json();
-  heroMap = Object.fromEntries(heroes.map(h => [h.name, h]));
   $('chips').innerHTML = ROLES.map(r => `<button class="dr-chip ${r === roleF ? 'on' : ''}" data-role="${r}">${r}</button>`).join('');
+  try {
+    const res = await fetch(BASE + 'draft/heroes', {headers: {'Accept': 'application/json'}});
+    const data = await res.json();
+    if (!res.ok || !Array.isArray(data)) {
+      const msg = (data && data.detail) || 'Gagal memuat daftar hero dari service Python.';
+      $('pill').textContent = msg;
+      $('grid').innerHTML = `<div class="dr-empty">${esc(msg)}</div>`;
+      return;
+    }
+    heroes = data;
+  } catch (e) {
+    const msg = 'Gagal menghubungi server saat memuat daftar hero.';
+    $('pill').textContent = msg;
+    $('grid').innerHTML = `<div class="dr-empty">${esc(msg)}</div>`;
+    return;
+  }
+  heroMap = Object.fromEntries(heroes.map(h => [h.name, h]));
   loadItems();
   try {
     const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
@@ -167,14 +182,28 @@ async function load() {
 }
 
 async function refresh() {
-  const res = await fetch('/draft/analyze', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json'},
-    body: JSON.stringify({first_pick: first, picks})
-  });
-  if (!res.ok) { alert('Gagal menghubungi service Python'); picks.pop(); return; }
-  state = await res.json();
-  render();
+  try {
+    const res = await fetch(BASE + 'draft/analyze', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json'},
+      body: JSON.stringify({first_pick: first, picks})
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      const msg = (data && data.detail) || 'Gagal menghubungi service Python';
+      if (!state) $('pill').textContent = msg;
+      toast(msg);
+      if (picks.length) picks.pop();
+      return;
+    }
+    state = data;
+    if (state.source && state.source !== 'database') toast('Memakai data bawaan: ' + state.source);
+    render();
+  } catch (e) {
+    if (!state) $('pill').textContent = 'Gagal menghubungi service Python';
+    toast('Gagal menghubungi service Python');
+    if (picks.length) picks.pop();
+  }
 }
 
 function toast(msg) {
@@ -252,7 +281,7 @@ const eqModal = new bootstrap.Modal($('eqModal'));
 
 async function loadItems() {
   try {
-    items = await (await fetch('/draft/items')).json();
+    items = await (await fetch(BASE + 'draft/items')).json();
     if (!Array.isArray(items)) items = [];
   } catch (e) { items = []; }
   itemMap = Object.fromEntries(items.map(i => [i.id, i]));
@@ -362,7 +391,7 @@ async function recommend() {
   if (!bHero) return;
   $('bMsg').textContent = 'Memuat build rekomendasi…';
   try {
-    const res = await fetch('/draft/builds?hero=' + encodeURIComponent(bHero));
+    const res = await fetch(BASE + 'draft/builds?hero=' + encodeURIComponent(bHero));
     const list = await res.json();
     if (!Array.isArray(list) || !list.length) { $('bMsg').textContent = 'Belum ada build rekomendasi untuk hero ini di database.'; return; }
     const st = stateOf(bHero), ids = list[0].items.filter(id => itemMap[id]).slice(0, 6);

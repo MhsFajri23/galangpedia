@@ -1,4 +1,6 @@
 import math
+import os
+import time
 import loader
 
 LANE_NAME = {"R": "Roam", "J": "Jungle", "M": "Mid", "G": "Gold", "E": "EXP"}
@@ -12,6 +14,7 @@ BAD = {"anti": "rawan damage penembus tank", "burst": "rawan burst", "cc": "rawa
        "dive": "rawan diserbu", "sus": "kalah sustain"}
 
 HEROES, BY_NAME, SOURCE, GENERAL, ITEMS = [], {}, "", {}, []
+_LAST_RETRY = 0.0
 
 
 def reload():
@@ -21,6 +24,18 @@ def reload():
     BY_NAME = {h["n"]: h for h in HEROES}
     GENERAL = {h["n"]: sum(matchup(h, y) for y in HEROES if y is not h) / max(1, len(HEROES) - 1)
                for h in HEROES}
+
+
+def ensure_loaded(cooldown=5.0):
+    """Coba muat ulang dari database bila sebelumnya gagal, agar tidak terkunci di data bawaan."""
+    global _LAST_RETRY
+    if SOURCE == "database" or not os.getenv("DATABASE_URL"):
+        return
+    now = time.monotonic()
+    if now - _LAST_RETRY < cooldown:
+        return
+    _LAST_RETRY = now
+    reload()
 
 
 def feats(x, y):
