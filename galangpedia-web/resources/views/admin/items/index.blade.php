@@ -33,20 +33,18 @@
 
 <section class="a-panel">
   <div class="a-table-wrap">
-    <table class="a-table" style="min-width:760px">
+    <table class="a-table stack" style="min-width:760px">
       <thead><tr><th style="width:72px"><span class="sr">Gambar</span></th><th>Item</th><th>Kategori</th><th class="end">Harga</th><th>Statistik</th><th class="end"><span class="sr">Aksi</span></th></tr></thead>
       <tbody>
         @forelse ($items as $it)
           <tr>
-            <td><span class="a-thumb lg sq"><img src="{{ asset($it->image_url ?: 'img/items/' . \Illuminate\Support\Str::slug($it->name) . '.png') }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span></td>
-            <td>
-              <div class="a-cell-title">{{ $it->name }}</div>
-              @if ($it->passive_name && $it->passive_name !== '-')<div class="a-cell-sub">Pasif: {{ $it->passive_name }}</div>@endif
-            </td>
-            <td><span class="a-chip" style="--c:var(--sky)">{{ $it->category }}</span></td>
-            <td class="end"><span class="a-chip" style="--c:var(--sun)">{{ number_format($it->price) }}</span></td>
-            <td class="muted">{{ \Illuminate\Support\Str::limit($it->stats_description, 60) }}</td>
-            <td class="end nowrap">
+            <td class="lead" data-label=""><span class="a-thumb lg sq"><img src="{{ asset($it->image_url ?: 'img/items/' . \Illuminate\Support\Str::slug($it->name) . '.png') }}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span>
+              <span style="margin-left:14px;text-align:left"><span class="a-cell-title" style="display:block">{{ $it->name }}</span>
+              @if ($it->passive_name && $it->passive_name !== '-')<span class="a-cell-sub" style="display:block">Pasif: {{ $it->passive_name }}</span>@endif</span></td>
+            <td data-label="Kategori"><span class="a-chip" style="--c:var(--sky)">{{ $it->category }}</span></td>
+            <td class="end" data-label="Harga"><span class="a-chip" style="--c:var(--sun)">{{ number_format($it->price) }}</span></td>
+            <td class="muted" data-label="Statistik">{{ \Illuminate\Support\Str::limit($it->stats_description, 60) }}</td>
+            <td class="end nowrap act">
               <a class="btn-n btn-sm" href="{{ route('admin.items.edit', $it) }}" aria-label="Edit {{ $it->name }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit
               </a>

@@ -112,21 +112,21 @@
     <span class="count">{{ number_format($users->total()) }} akun</span>
   </div>
   <div class="a-table-wrap">
-    <table class="a-table">
+    <table class="a-table stack">
       <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Daftar</th><th class="end"><span class="sr">Aksi</span></th></tr></thead>
       <tbody>
       @foreach ($users as $u)
         @php $self = (int) $u->id === (int) auth()->id(); @endphp
         <tr>
-          <td>
+          <td class="lead" data-label="">
             <div class="a-uname">
               <span class="a-ini role-{{ $u->role }}" aria-hidden="true">{{ strtoupper(mb_substr($u->username, 0, 1)) }}</span>
               {{ $u->username }}
               @if ($self)<span class="a-chip" style="--c:var(--sun)">kamu</span>@endif
             </div>
           </td>
-          <td class="brk">{{ $u->email }}</td>
-          <td>
+          <td class="brk" data-label="Email">{{ $u->email }}</td>
+          <td data-label="Role">
             @if ($self)
               <span class="a-chip role-{{ $u->role }}">{{ $u->role }}</span>
             @else
@@ -139,8 +139,8 @@
               </form>
             @endif
           </td>
-          <td class="muted">{{ optional($u->created_at)->format('d M Y') }}</td>
-          <td class="end">
+          <td class="muted" data-label="Daftar">{{ optional($u->created_at)->format('d M Y') }}</td>
+          <td class="end act">
             @unless ($self)
               <form method="POST" action="{{ route('admin.users.destroy', $u->id) }}" class="a-inline" style="justify-content:flex-end"
                     onsubmit="return confirm('Hapus akun ini beserta build, favorit, dan catatannya?')">
@@ -167,16 +167,16 @@
     <span class="count">{{ number_format($builds->total()) }} build</span>
   </div>
   <div class="a-table-wrap">
-    <table class="a-table">
+    <table class="a-table stack">
       <thead><tr><th>Nama build</th><th>Hero</th><th>Pengirim</th><th class="end">Vote</th><th class="end"><span class="sr">Aksi</span></th></tr></thead>
       <tbody>
       @forelse ($builds as $b)
         <tr>
-          <td class="brk" style="font-weight:800">{{ $b->title }}</td>
-          <td>{{ $b->hero->name ?? '—' }}</td>
-          <td class="muted">{{ $b->user->username ?? '—' }}</td>
-          <td class="end"><span class="a-chip" style="--c:var(--rose)">♥ {{ $b->votes_count }}</span></td>
-          <td class="end">
+          <td class="brk lead" data-label="" style="font-weight:800">{{ $b->title }}</td>
+          <td data-label="Hero">{{ $b->hero->name ?? '—' }}</td>
+          <td class="muted" data-label="Pengirim">{{ $b->user->username ?? '—' }}</td>
+          <td class="end" data-label="Vote"><span class="a-chip" style="--c:var(--rose)">♥ {{ $b->votes_count }}</span></td>
+          <td class="end act">
             <form method="POST" action="{{ route('builds.destroy', $b) }}" class="a-inline" style="justify-content:flex-end" onsubmit="return confirm('Hapus build ini?')">
               @csrf @method('DELETE')
               <button class="btn-n btn-sm btn-danger" aria-label="Hapus build {{ $b->title }}">

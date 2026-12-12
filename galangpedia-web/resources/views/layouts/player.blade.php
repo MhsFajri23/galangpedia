@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>@yield('title', 'MLBBpedia')</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/player.css') }}">
   @stack('head')
+  <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
 <body class="pl">
 <nav class="pl-nav" aria-label="Navigasi utama">
@@ -28,7 +29,7 @@
       @auth
         @php $isProfile = request()->routeIs('players.*', 'profile.*', 'password.*'); @endphp
         <a class="btn-n btn-sm {{ $isProfile ? 'btn-grape' : 'btn-mint' }}" href="{{ route('players.show', auth()->id()) }}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>{{ auth()->user()->username }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="uname">{{ auth()->user()->username }}</span>
           @if (auth()->user()->role !== 'user')<span class="chip" style="--c:var(--sun);color:var(--ink)">{{ auth()->user()->role }}</span>@endif
         </a>
         <form method="POST" action="{{ route('logout') }}" style="margin:0">

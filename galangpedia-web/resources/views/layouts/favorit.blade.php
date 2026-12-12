@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>@yield('title', 'MLBBpedia')</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,12 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/favorit.css') }}">
   @stack('head')
+  <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
 <body class="fv-page">
 <nav class="fv-nav">
   <div class="in">
     <a class="fv-logo" href="{{ route('home') }}">MLBB<span>pedia</span></a>
-    <a class="fv-pill" href="{{ route('home') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Beranda</a>
+    <a class="fv-pill pill-back" href="{{ route('home') }}" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Beranda</span></a>
     <div class="right">
       @auth
         <span class="fv-who">{{ auth()->user()->username }}

@@ -2,17 +2,18 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>Daftar Hero — MLBBpedia</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/daftar-hero.css') }}">
+<link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
-<body>
+<body class="dh">
 
 <!-- ============ TOPBAR ============ -->
 <header class="top">
-  <a href="{{ route('home') }}" class="btn">← Beranda</a>
+  <a href="{{ route('home') }}" class="btn" aria-label="Beranda">←<span class="lbl"> Beranda</span></a>
   <a href="{{ route('home') }}" class="logo">MLBB<span>pedia</span></a>
   <span class="grow"></span>
   @auth

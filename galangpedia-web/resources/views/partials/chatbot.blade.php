@@ -2,7 +2,7 @@
 .gpc-btn,.gpc-box{--cream:#FFF6E5;--ink:#1A1530;--grape:#7C4DFF;--sun:#FFD84A;--bubble:#FF9FCB;--display:'Lexend Mega','Trebuchet MS',sans-serif}
 .gpc-btn svg,.gpc-box svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-.gpc-btn{position:fixed;right:24px;bottom:24px;z-index:9999;width:62px;height:62px;display:grid;place-items:center;padding:0;
+.gpc-btn{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:9999;width:62px;height:62px;display:grid;place-items:center;padding:0;
   background:var(--grape);color:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
 .gpc-btn svg{width:28px;height:28px}
 .gpc-btn .x{display:none}
@@ -11,7 +11,7 @@
 .gpc-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .gpc-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 
-.gpc-box{position:fixed;right:24px;bottom:102px;z-index:9999;width:380px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 124px);
+.gpc-box{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(max(24px,env(safe-area-inset-bottom)) + 78px);z-index:9999;width:380px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100dvh - 124px);
   display:none;flex-direction:column;overflow:hidden;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);
   font:15px/1.5 'Public Sans',system-ui,sans-serif}
 .gpc-box.open{display:flex;animation:gpcpop .18s ease-out}
@@ -51,8 +51,13 @@
 .gpc-btn:focus-visible,.gpc-close:focus-visible,.gpc-form button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 @media(max-width:520px){
-  .gpc-btn{right:16px;bottom:16px}
-  .gpc-box{right:16px;bottom:92px;height:calc(100vh - 112px)}
+  .gpc-btn{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:56px;height:56px}
+  /* HP: kotak obrolan hampir selebar layar, tinggi mengikuti layar (ikut menyusut saat keyboard muncul) */
+  .gpc-box{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));width:auto;max-width:none;
+    bottom:calc(max(14px,env(safe-area-inset-bottom)) + 66px);height:calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:none;border-radius:18px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .gpc-box{height:calc(100dvh - 90px);max-height:none}
 }
 @media(prefers-reduced-motion:reduce){ .gpc-box.open,.gpc-typing i{animation:none} .gpc-btn,.gpc-form button{transition:none} }
 </style>

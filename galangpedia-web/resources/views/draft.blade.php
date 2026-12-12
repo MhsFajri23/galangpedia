@@ -2,21 +2,22 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Simulasi Draft — MLBBpedia</title>
   <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/draft.css') }}">
+<link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
 <body class="dr">
 
 <header class="dr-top">
-  <a href="{{ route('home') }}" class="dr-btn"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Beranda</a>
+  <a href="{{ route('home') }}" class="dr-btn" aria-label="Beranda"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Beranda</span></a>
   <a href="{{ route('home') }}" class="dr-logo">MLBB<span>pedia</span></a>
   @auth
     @php $nama = auth()->user()->username ?? auth()->user()->name; @endphp
-    <div class="dr-auth"><a href="{{ route('profile.edit') }}" class="dr-btn"><span class="dr-avatar">{{ strtoupper(mb_substr($nama, 0, 1)) }}</span>{{ $nama }}</a></div>
+    <div class="dr-auth"><a href="{{ route('profile.edit') }}" class="dr-btn"><span class="dr-avatar">{{ strtoupper(mb_substr($nama, 0, 1)) }}</span><span class="uname">{{ $nama }}</span></a></div>
   @else
     <div class="dr-auth">
       <a href="{{ route('login') }}" class="dr-btn">Masuk</a>

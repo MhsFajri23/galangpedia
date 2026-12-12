@@ -38,17 +38,17 @@
 
 <section class="a-panel">
   <div class="a-table-wrap">
-    <table class="a-table" style="min-width:820px">
+    <table class="a-table stack" style="min-width:820px">
       <thead><tr><th style="width:104px"><span class="sr">Gambar</span></th><th>Hero</th><th>Role</th><th>Lane</th><th class="end">HP</th><th>Draft</th><th class="end">Skill</th><th class="end"><span class="sr">Aksi</span></th></tr></thead>
       <tbody>
         @forelse ($heroes as $h)
           <tr>
-            <td><span class="a-portrait" data-i="{{ mb_strtoupper(mb_substr($h->name, 0, 1)) }}"><img src="{{ asset($h->image_url ?: 'img/heroes/' . \Illuminate\Support\Str::slug($h->name) . '.png') }}" alt="{{ $h->name }}" loading="lazy" onerror="this.style.visibility='hidden'"></span></td>
-            <td><div class="a-cell-title">{{ $h->name }}</div><div class="a-cell-sub">{{ $h->specialty }}</div></td>
-            <td><span class="a-chip" style="--c:var(--bubble)">{{ $h->role }}</span></td>
-            <td class="muted">{{ $h->lane }}</td>
-            <td class="end" style="font-weight:800">{{ number_format($h->hp_base) }}</td>
-            <td>
+            <td class="lead" data-label=""><span class="a-portrait" data-i="{{ mb_strtoupper(mb_substr($h->name, 0, 1)) }}"><img src="{{ asset($h->image_url ?: 'img/heroes/' . \Illuminate\Support\Str::slug($h->name) . '.png') }}" alt="{{ $h->name }}" loading="lazy" onerror="this.style.visibility='hidden'"></span>
+              <span style="margin-left:14px;text-align:left"><span class="a-cell-title" style="display:block">{{ $h->name }}</span><span class="a-cell-sub" style="display:block">{{ $h->specialty }}</span></span></td>
+            <td data-label="Role"><span class="a-chip" style="--c:var(--bubble)">{{ $h->role }}</span></td>
+            <td class="muted" data-label="Lane">{{ $h->lane }}</td>
+            <td class="end" data-label="HP" style="font-weight:800">{{ number_format($h->hp_base) }}</td>
+            <td data-label="Draft">
               @if ($h->traits)
                 <span class="a-chip dmg-{{ $h->traits->damage_type === 'M' ? 'M' : 'P' }}">{{ $h->traits->damage_type === 'M' ? 'Magic' : 'Physical' }}</span>
                 <div class="a-trait"><i>AT{{ $h->traits->anti_tank }}</i><i>CC{{ $h->traits->cc }}</i><i>B{{ $h->traits->burst }}</i><i>S{{ $h->traits->sustain }}</i><i>M{{ $h->traits->mobility }}</i></div>
@@ -56,8 +56,8 @@
                 <span class="a-chip dmg-none">atribut belum diisi</span>
               @endif
             </td>
-            <td class="end" style="font-weight:800">{{ $h->skills_count }}</td>
-            <td class="end nowrap">
+            <td class="end" data-label="Skill" style="font-weight:800">{{ $h->skills_count }}</td>
+            <td class="end nowrap act">
               <a class="btn-n btn-sm" href="{{ route('admin.heroes.edit', $h) }}" aria-label="Edit {{ $h->name }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit
               </a>
