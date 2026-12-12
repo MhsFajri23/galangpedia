@@ -1,11 +1,14 @@
 """Memuat data hero: dari database (jika DATABASE_URL diisi) atau data bawaan."""
 import os
 import re
+from pathlib import Path
 from heroes import BUILTIN, ROLE_DUR
+
+ENV_PATH = Path(__file__).resolve().with_name(".env")
 
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(ENV_PATH)
 except ImportError:
     pass
 
@@ -30,12 +33,12 @@ def _pick(*vals):
 
 
 def load():
-    url = os.getenv("DATABASE_URL")
-    if not url:
+    eng = get_engine()
+    if eng is None:
         return BUILTIN, "builtin"
     try:
-        from sqlalchemy import create_engine, text
-        with create_engine(url).connect() as c:
+        from sqlalchemy import text
+        with eng.connect() as c:
             rows = c.execute(text(SQL)).mappings().all()
     except Exception as e:  # database mati / tabel belum ada
         print("Gagal membaca database, pakai data bawaan:", e)

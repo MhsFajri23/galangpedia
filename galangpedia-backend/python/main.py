@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, Field
 from typing import Literal
 import engine
@@ -17,6 +17,7 @@ class DraftIn(BaseModel):
 
 @app.get("/health")
 def health():
+    engine.ensure_loaded()
     return {"source": engine.SOURCE, "database": loader.db_name(), "heroes": len(engine.HEROES), "items": len(engine.ITEMS)}
 
 
@@ -27,12 +28,15 @@ def reload_heroes():
 
 
 @app.get("/heroes")
-def heroes():
+def heroes(response: Response):
+    engine.ensure_loaded()
+    response.headers["X-Draft-Source"] = engine.SOURCE
     return [{"name": h["n"], "role": h["r"], "image": h.get("img") or default_img(h["n"])} for h in engine.HEROES]
 
 
 @app.post("/analyze")
 def analyze_draft(body: DraftIn):
+    engine.ensure_loaded()
     try:
         return engine.analyze(body.first_pick, body.picks)
     except ValueError as e:
@@ -41,6 +45,7 @@ def analyze_draft(body: DraftIn):
 
 @app.get("/items")
 def items():
+    engine.ensure_loaded()
     return engine.ITEMS
 
 
