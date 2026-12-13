@@ -85,6 +85,7 @@ body.dr{margin:0;color:var(--ink);font-family:'Public Sans',system-ui,sans-serif
 .dr-panel{padding:24px}
 .dr-panel h2{margin:0;font-family:var(--display);font-weight:800;font-size:1.1rem}
 .dr-sg{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;margin-top:10px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:var(--sh-sm)}
+.dr-sg > div{flex:1;min-width:0}
 .dr-sg:hover{background:#FFF9EA}
 .dr-sg .sub{font-size:13px;color:var(--muted)}
 .dr-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-weight:700;padding:10px 18px;border-radius:12px;border:3px solid var(--sun);transition:.25s;z-index:2000}
@@ -111,12 +112,13 @@ body.dr{margin:0;color:var(--ink);font-family:'Public Sans',system-ui,sans-serif
 
 
     /* ===== tab Build Item ===== */
-    .hero-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;width:100%;
+    #teamBuild,#teamBuild .tb-in,#builder,.eq-bar,.eq-groups,.eq-grp{min-width:0;max-width:100%}
+    .hero-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;width:100%;min-width:0;
       background:transparent;border:1px solid transparent;border-radius:10px;cursor:pointer;color:inherit}
     .hero-tile:hover{background:#8881}
     .hero-tile.on{border-color:#0d6efd;background:#0d6efd18}
-    .hero-tile .nm{font-size:12px;line-height:1.15;text-align:center;font-weight:600}
-    .eq-bar{background:linear-gradient(180deg,#1f4170,#12284a);border-radius:12px;padding:16px;color:#e8f0ff}
+    .hero-tile .nm{font-size:12px;line-height:1.15;text-align:center;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .eq-bar{background:linear-gradient(180deg,#1f4170,#12284a);border-radius:12px;padding:16px;color:#e8f0ff;overflow:hidden}
     .eq-slot{width:76px;height:76px;border-radius:50%;border:3px solid #7f9fdc;position:relative;padding:0;
       background:radial-gradient(circle at 50% 40%,#1b4177,#0c2245);color:#fff;font-size:36px;line-height:1;
       text-shadow:0 0 8px #aef,0 0 16px #6cf;cursor:pointer;flex:none}
