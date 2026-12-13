@@ -2,7 +2,7 @@
 @section('title', 'Hero Encyclopedia — MolePedia')
 
 @push('head')
-  <link rel="stylesheet" href="{{ asset('css/encyclopedia-tab.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/encyclopedia-tab.css') }}?v={{ filemtime(public_path('css/encyclopedia-tab.css')) }}">
 @endpush
 
 @section('content')
