@@ -10,7 +10,7 @@
 <body>
     <header class="nav">
         <div class="nav-in">
-            <a class="brand" href="{{ url('/') }}">MLBB<span>pedia</span></a>
+            <a class="brand" href="{{ url('/') }}">Mole<span>Pedia</span></a>
             <a class="lnk" href="{{ url('/') }}">Beranda</a>
             <a class="lnk" href="{{ url('/draft') }}">Analisis Draft</a>
             <a class="lnk {{ request()->routeIs('heroes.*') ? 'on' : '' }}" href="{{ route('heroes.index') }}">Hero</a>

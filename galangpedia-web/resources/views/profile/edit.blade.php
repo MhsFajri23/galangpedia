@@ -1,5 +1,5 @@
 @extends('layouts.player')
-@section('title', 'Edit kartu profil — MLBBpedia')
+@section('title', 'Edit kartu profil — MolePedia')
 
 @section('content')
 <header class="pl-head">

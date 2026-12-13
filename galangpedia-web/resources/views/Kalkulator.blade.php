@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kalkulator Win Rate — MLBBpedia</title>
+  <title>Kalkulator Win Rate — MolePedia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 {{-- ===================== NAVBAR (sama dengan beranda) ===================== --}}
 <header class="nav">
   <div class="wrap">
-    <a href="/" class="logo">MLBB<span>pedia</span></a>
+    <a href="/" class="logo">Mole<span>Pedia</span></a>
 
     <nav class="nav-links">
       <a href="/">Beranda</a>
@@ -74,7 +74,7 @@
   </section>
 </main>
 
-<footer>&copy; {{ date('Y') }} MLBBpedia</footer>
+<footer>&copy; {{ date('Y') }} MolePedia</footer>
 
 <script>
   (function(){

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>@yield('title', 'MLBBpedia')</title>
+  <title>@yield('title', 'MolePedia')</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <body class="fv-page">
 <nav class="fv-nav">
   <div class="in">
-    <a class="fv-logo" href="{{ route('home') }}">MLBB<span>pedia</span></a>
+    <a class="fv-logo" href="{{ route('home') }}">Mole<span>Pedia</span></a>
     <a class="fv-pill pill-back" href="{{ route('home') }}" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Beranda</span></a>
     <div class="right">
       @auth

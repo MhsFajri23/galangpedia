@@ -25,7 +25,7 @@
   <button type="button" class="a-burger" aria-label="Buka menu" aria-expanded="false" aria-controls="a-side" onclick="toggleSide()">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
   </button>
-  <a class="a-logo" href="{{ route('admin.dashboard') }}">MLBB<span>pedia</span><em>admin</em></a>
+  <a class="a-logo" href="{{ route('admin.dashboard') }}">Mole<span>Pedia</span><em>admin</em></a>
   <div class="a-crumb">Panel admin / <b>@yield('crumb', 'Dashboard')</b></div>
   <div class="a-user">
     <div class="a-who"><strong>{{ $me->username }}</strong><small>{{ ucfirst($me->role) }}</small></div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MLBBpedia — Kenali hero, kuasai arena</title>
+<title>MolePedia — Kenali hero, kuasai arena</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/welcome.css') }}">
 <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
@@ -13,7 +13,7 @@
 <!-- ============ TOPBAR ============ -->
 <header class="top">
   <button class="burger" id="burger" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a href="{{ route('home') }}" class="logo">MLBB<span>pedia</span></a>
+  <a href="{{ route('home') }}" class="logo">Mole<span>Pedia</span></a>
   <div class="searchwrap" id="searchwrap">
     <label class="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -69,8 +69,8 @@
     </section>
 
     <div class="ticker"><div class="track">
-      <div class="grp"><span>Selamat datang di MLBBpedia</span><i></i><span>Kenali hero, kuasai arena</span><i></i><span>Racik build terbaikmu</span><i></i><span>Susun komposisi tim</span><i></i></div>
-      <div class="grp" aria-hidden="true"><span>Selamat datang di MLBBpedia</span><i></i><span>Kenali hero, kuasai arena</span><i></i><span>Racik build terbaikmu</span><i></i><span>Susun komposisi tim</span><i></i></div>
+      <div class="grp"><span>Selamat datang di MolePedia</span><i></i><span>Kenali hero, kuasai arena</span><i></i><span>Racik build terbaikmu</span><i></i><span>Susun komposisi tim</span><i></i></div>
+      <div class="grp" aria-hidden="true"><span>Selamat datang di MolePedia</span><i></i><span>Kenali hero, kuasai arena</span><i></i><span>Racik build terbaikmu</span><i></i><span>Susun komposisi tim</span><i></i></div>
     </div></div>
 
     <div class="sec">
@@ -115,7 +115,7 @@
 <footer class="foot">
   <div class="in">
     <div>
-      <div class="brand">MLBB<span>pedia</span></div>
+      <div class="brand">Mole<span>Pedia</span></div>
       <p>Ensiklopedia hero, saran draft, dan alat bantu strategi untuk pemain Mobile Legends.</p>
     </div>
     <div><h4>Fitur</h4><ul>
@@ -132,7 +132,7 @@
         <li><a href="{{ route('login') }}">Masuk</a></li><li><a href="{{ route('register') }}">Daftar</a></li>
       @endauth
     </ul></div>
-    <div class="copy">&copy; {{ date('Y') }} MLBBpedia. Mobile Legends: Bang Bang dan seluruh aset game adalah milik Moonton.</div>
+    <div class="copy">&copy; {{ date('Y') }} MolePedia. Mobile Legends: Bang Bang dan seluruh aset game adalah milik Moonton.</div>
   </div>
 </footer>
 

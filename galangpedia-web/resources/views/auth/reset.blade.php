@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Password Baru — MLBBpedia</title>
+<title>Password Baru — MolePedia</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/auth-neo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
 </head>
 <body>
 <div class="shell solo">
-  <a href="{{ route('home') }}" class="logo">MLBB<span>pedia</span></a>
+  <a href="{{ route('home') }}" class="logo">Mole<span>Pedia</span></a>
   <main class="formside">
     <section class="card">
       <form class="in" method="POST" action="{{ route('reset.update') }}">

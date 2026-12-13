@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>@yield('title', 'MLBBpedia')</title>
+  <title>@yield('title', 'MolePedia')</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <body class="pl">
 <nav class="pl-nav" aria-label="Navigasi utama">
   <div class="in">
-    <a class="pl-logo" href="{{ route('home') }}">MLBB<span>pedia</span></a>
+    <a class="pl-logo" href="{{ route('home') }}">Mole<span>Pedia</span></a>
     <div class="pl-links">
       <a class="pl-link" href="{{ route('home') }}">Beranda</a>
       <a class="pl-link {{ request()->routeIs('leaderboard.*') ? 'on' : '' }}" href="{{ route('leaderboard.index') }}" @if (request()->routeIs('leaderboard.*')) aria-current="page" @endif>Leaderboard</a>
