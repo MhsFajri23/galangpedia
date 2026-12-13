@@ -1,5 +1,5 @@
 @extends('layouts.favorit')
-@section('title', 'Hero favorit — MLBBpedia')
+@section('title', 'Hero favorit — MolePedia')
 
 @section('content')
 @php

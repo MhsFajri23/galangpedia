@@ -31,7 +31,7 @@
     </span>
     <div class="pc-id">
       <div class="pc-name">{{ $owner->username }}</div>
-      <span class="pc-tag">{{ $profile && $profile->tagline ? $profile->tagline : 'Pemain MLBBpedia' }}</span>
+      <span class="pc-tag">{{ $profile && $profile->tagline ? $profile->tagline : 'Pemain MolePedia' }}</span>
     </div>
   </header>
 

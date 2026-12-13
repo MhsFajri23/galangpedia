@@ -1,5 +1,5 @@
 @extends('layouts.player')
-@section('title', 'Ganti password — MLBBpedia')
+@section('title', 'Ganti password — MolePedia')
 
 @section('content')
 <div class="pl-narrow" style="max-width:520px">

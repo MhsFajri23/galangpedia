@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daftar — MLBBpedia</title>
+<title>Daftar — MolePedia</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/auth-neo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
@@ -12,7 +12,7 @@
 <div class="shell">
 
   <aside class="brandside">
-    <a href="{{ route('home') }}" class="logo">MLBB<span>pedia</span></a>
+    <a href="{{ route('home') }}" class="logo">Mole<span>Pedia</span></a>
     <div class="slide on">
       <img src="{{ asset('img/heroes/natancollec.jpg') }}" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()">
       <em class="hint">Taruh gambar di sini<small>public/img/auth/auth.jpg</small></em>

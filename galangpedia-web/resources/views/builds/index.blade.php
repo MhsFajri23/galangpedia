@@ -1,5 +1,5 @@
 @extends('layouts.player')
-@section('title', 'Leaderboard build — MLBBpedia')
+@section('title', 'Leaderboard build — MolePedia')
 @push('head')<link rel="stylesheet" href="{{ asset('css/builds.css') }}">@endpush
 
 @section('content')

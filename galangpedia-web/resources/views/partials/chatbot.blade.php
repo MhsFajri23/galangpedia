@@ -67,10 +67,10 @@
   <svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
 </button>
 
-<div class="gpc-box" id="gpcBox" role="dialog" aria-label="Asisten MLBBpedia">
+<div class="gpc-box" id="gpcBox" role="dialog" aria-label="Asisten MolePedia">
   <div class="gpc-head">
     <div class="gpc-ava"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1"/><circle cx="12" cy="3.5" r="1"/></svg></div>
-    <div><b>Asisten MLBBpedia</b><small>Tanya hero, skill, item, atau build</small></div>
+    <div><b>Asisten MolePedia</b><small>Tanya hero, skill, item, atau build</small></div>
     <button class="gpc-close" id="gpcClose" type="button" aria-label="Tutup chatbot"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 

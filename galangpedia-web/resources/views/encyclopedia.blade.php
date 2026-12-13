@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Hero Encyclopedia — MLBBpedia')
+@section('title', 'Hero Encyclopedia — MolePedia')
 
 @push('head')
   <link rel="stylesheet" href="{{ asset('css/encyclopedia-tab.css') }}">

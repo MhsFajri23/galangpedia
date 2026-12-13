@@ -1,5 +1,5 @@
 @extends('layouts.player')
-@section('title', 'Leaderboard pemain — MLBBpedia')
+@section('title', 'Leaderboard pemain — MolePedia')
 
 @section('content')
 @php
@@ -15,7 +15,7 @@
 <div class="pl-top">
   <section class="pl-banner">
     <span class="tag">Peringkat pemain</span>
-    <h1>Siapa raja hero di MLBBpedia?</h1>
+    <h1>Siapa raja hero di MolePedia?</h1>
     <p>Hero utama, win rate, dan build dari pemain lain. Klik sebuah kartu untuk membuka profilnya.</p>
     <div class="acts">
       @auth

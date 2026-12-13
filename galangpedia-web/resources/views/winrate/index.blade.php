@@ -1,5 +1,5 @@
 @extends('layouts.winrate')
-@section('title', 'Kalkulator win rate — MLBBpedia')
+@section('title', 'Kalkulator win rate — MolePedia')
 
 @section('content')
 {{-- HERO: judul + foto --}}

@@ -20,7 +20,7 @@ class OtpMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: 'Kode OTP MLBBpedia');
+        return new Envelope(subject: 'Kode OTP MolePedia');
     }
 
     public function content(): Content
