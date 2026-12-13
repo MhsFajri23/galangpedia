@@ -64,7 +64,7 @@ th,td{position:relative}             /* elemen .sr di dalam tabel tidak "bocor" 
   /* favorit & win rate */
   .fv-nav,.wr-nav{position:static}
   .fv-nav .in,.wr-nav .in{padding:10px 16px;gap:8px 10px}
-  .fv-nav .right,.wr-nav .right{gap:8px}
+  .fv-nav .right,.wr-nav .right{gap:8px;flex-wrap:nowrap}
   .fv-who,.wr-who{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .fv-role,.wr-badge{display:none}
   .pill-back .lbl{display:none}
@@ -77,18 +77,29 @@ th,td{position:relative}             /* elemen .sr di dalam tabel tidak "bocor" 
   /* daftar hero */
   body.dh .top{position:static;height:auto;min-height:var(--top-h);flex-wrap:wrap;padding:8px 14px;gap:8px 10px}
   body.dh .top .grow{display:none}
-  body.dh .top .auth,body.dh .top .profile{margin-left:auto}
+  body.dh .top .auth,body.dh .top .profile{margin-left:auto;gap:6px}
   body.dh .btn .lbl{display:none}
   body.dh .profile span:last-child{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.dh .flt .sr{box-sizing:border-box;min-width:0;max-width:none;flex:1 1 100%}
+  body.dh .flt select{flex:1 1 auto}
   /* simulasi draft */
   .dr-top{gap:8px 10px;padding:10px 14px}
   .dr-top .lbl{display:none}
-  .dr-auth{margin-left:auto}
+  .dr-auth{margin-left:auto;gap:6px}
   .dr-auth .uname{display:inline-block;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bh-head .bh-acts{margin-left:0!important;width:100%}
+  .bh-head .bh-acts .btn{flex:1 1 auto;min-height:40px}
+  #mainSlots.eq-slots{display:grid!important;grid-template-columns:repeat(3,auto);justify-content:start;gap:10px!important}
+  #backSlots.eq-slots{display:grid!important;grid-template-columns:repeat(2,auto);justify-content:start;gap:10px!important}
 }
 @media (max-width:420px){
-  .fv-pill,.wr-pill,.jk-pill,.pl-nav .btn-n,.dr-btn{padding-left:12px;padding-right:12px;font-size:14px}
-  .pl-right{flex-wrap:wrap;justify-content:flex-end}
+  .fv-pill,.wr-pill,.jk-pill,.pl-nav .btn-n,.dr-btn,body.dh .top .btn{padding-left:10px;padding-right:10px;font-size:13.5px}
+  .pl-logo,.fv-logo,.wr-logo,.jk-brand,.dr-logo,body.dh .logo{font-size:1rem;gap:6px}
+  .pl-logo span,.fv-logo span,.wr-logo span,.jk-brand span,.dr-logo span,body.dh .logo span{font-size:.84rem;padding:0 6px}
+  .pl-right{gap:6px;flex-wrap:nowrap}
+  .eq-slot{width:56px;height:56px;font-size:26px}
+  .eq-grid{gap:10px 6px}
+  .eq-grid .it{width:52px;height:52px}
 }
 /* HP landscape: bar atas tidak menempel supaya layar yang pendek tidak tersita */
 @media (max-height:520px) and (orientation:landscape){
@@ -107,9 +118,11 @@ th,td{position:relative}             /* elemen .sr di dalam tabel tidak "bocor" 
 }
 
 /* ---------- 5. DAFTAR HERO ---------- */
+@media (min-width:481px) and (max-width:720px){
+  body.dh .g,body.dh .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
 @media (max-width:480px){
-  .g,.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .flt .sr{box-sizing:border-box;min-width:0;max-width:none;flex-basis:100%}
+  body.dh .g,body.dh .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }
 
 /* ---------- 5b. ENSIKLOPEDIA HERO (layout mlbb & tab ensiklopedia) ---------- */

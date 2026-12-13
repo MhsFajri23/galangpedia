@@ -76,23 +76,23 @@
   </section>
 
   <!-- Build Item: muncul setelah 10 hero terpilih, hanya untuk tim kamu -->
-    <div class="dr-card dr-panel" id="teamBuild" style="display:none"><div>
+    <div class="dr-card dr-panel" id="teamBuild" style="display:none"><div class="tb-in">
       <h2>Build Item Tim Kamu</h2>
       <div class="small text-secondary mb-2">Pilih hero tim kamu untuk mengatur equipment-nya.</div>
       <div class="row row-cols-3 row-cols-sm-5 g-1 mb-3" id="bTeam"></div>
       <div id="builder">
-        <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3 bh-head">
           <span id="bhPic"></span>
-          <div><div class="h5 mb-0" id="bhName"></div><div class="small text-secondary" id="bhInfo"></div></div>
-          <div class="ms-auto d-flex gap-2">
+          <div style="min-width:0"><div class="h5 mb-0" id="bhName"></div><div class="small text-secondary" id="bhInfo"></div></div>
+          <div class="ms-auto d-flex flex-wrap gap-2 bh-acts">
             <button class="btn btn-sm btn-outline-primary" id="bRec">Build rekomendasi</button>
             <button class="btn btn-sm btn-outline-danger" id="bClear">Kosongkan</button>
           </div>
         </div>
         <div class="eq-bar">
-          <div class="d-flex flex-wrap gap-4 align-items-end">
-            <div><div class="eq-label">Equipment</div><div class="d-flex gap-3" id="mainSlots"></div></div>
-            <div><div class="eq-label">Equipment Cadangan</div><div class="d-flex gap-3" id="backSlots"></div></div>
+          <div class="d-flex flex-wrap gap-3 gap-md-4 align-items-end eq-groups">
+            <div class="eq-grp"><div class="eq-label">Equipment</div><div class="d-flex flex-wrap gap-2 gap-sm-3 eq-slots" id="mainSlots"></div></div>
+            <div class="eq-grp"><div class="eq-label">Equipment Cadangan</div><div class="d-flex flex-wrap gap-2 gap-sm-3 eq-slots" id="backSlots"></div></div>
           </div>
           <div class="mt-3 d-flex align-items-center"><span class="coin">S</span><b id="bTotal">0</b>
             <span class="ms-2 small" style="opacity:.75">total harga 6 equipment utama</span></div>

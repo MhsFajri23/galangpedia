@@ -54,6 +54,7 @@
   @endauth
 </aside>
 <button class="collapse" id="collapse" aria-label="Ciutkan sidebar"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
 
 <!-- ============ KONTEN ============ -->
 <main class="main">
@@ -137,8 +138,16 @@
 
 <script>
   var body = document.body;
+  var burger = document.getElementById('burger');
+  var scrim = document.getElementById('scrim');
+  function setMenu(open) {
+    body.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
   document.getElementById('collapse').addEventListener('click', function(){ body.classList.toggle('mini'); });
-  document.getElementById('burger').addEventListener('click', function(){ body.classList.toggle('open'); });
+  burger.addEventListener('click', function(){ setMenu(!body.classList.contains('open')); });
+  scrim.addEventListener('click', function(){ setMenu(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && body.classList.contains('open')) setMenu(false); });
   (function(){
     var root=document.getElementById('carousel'), slides=root.querySelectorAll('.slide'), box=root.querySelector('.dots'), i=0, t;
     slides.forEach(function(_,n){ var d=document.createElement('button'); d.setAttribute('aria-label','Slide '+(n+1)); d.onclick=function(){go(n);restart();}; box.appendChild(d); });

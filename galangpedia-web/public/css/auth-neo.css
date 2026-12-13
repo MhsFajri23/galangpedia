@@ -22,7 +22,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s}
 .slide.on{opacity:1;visibility:visible}
 /* GAMBAR: taruh di public/img/auth/auth.jpg (foto tegak/persegi, memenuhi panel kiri) */
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.03);transform-origin:center bottom}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .hint{position:absolute;top:34%;left:50%;transform:translateX(-50%);width:min(70%,360px);padding:22px 16px;text-align:center;font-style:normal;font-weight:700;color:#fff;
   border:3px dashed #fff;border-radius:20px;background:rgba(255,255,255,.12)}
 .hint small{display:block;font-weight:500;opacity:.85}
@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .f{display:block;margin-bottom:16px;font-weight:700;font-size:.92rem}
 .box{position:relative;margin-top:7px}
 .box .i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.box input{width:100%;height:50px;padding:0 46px;background:#fff;color:var(--ink);font:500 1rem 'Public Sans',sans-serif;border:3px solid var(--ink);border-radius:12px}
+.box input{width:100%;height:50px;padding:0 52px 0 46px;background:#fff;color:var(--ink);font:500 1rem 'Public Sans',sans-serif;border:3px solid var(--ink);border-radius:12px}
 .box input::placeholder{color:#8a85a3;font-weight:400}
 .box input:focus,.box input:focus-visible{outline:none;background:#FFF6D6;box-shadow:4px 4px 0 var(--ink)}
 .box:focus-within .i{color:var(--ink)}
@@ -64,16 +64,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 /* ---------- RESPONSIF ---------- */
 @media(max-width:900px){
-  .shell{grid-template-columns:1fr}
-  .brandside{min-height:300px;border-right:0;border-bottom:3px solid var(--ink)}
-  .logo{top:16px;left:16px}
-  .cap{left:16px;right:16px;bottom:58px}
-  .cap h1{font-size:1.4rem}
+  .shell{grid-template-columns:1fr;min-height:100dvh;align-content:start}
+  .brandside{min-height:180px;border-right:0;border-bottom:3px solid var(--ink)}
+  .logo{top:14px;left:16px;padding:6px 12px;font-size:.98rem}
+  .logo span{font-size:.84rem;padding:0 6px}
+  .cap{left:16px;right:16px;bottom:18px}
+  .cap h1{margin:0;font-size:1.3rem}
   .cap p{display:none}
   .hint{top:24%}
-    .formside{padding:28px 16px 40px}
+  .formside{padding:22px 16px 36px}
 }
-@media(max-width:520px){ .card .in{padding:24px 20px 22px} .switch{padding:16px 20px} .head h2{font-size:1.2rem} }
+@media(max-width:520px){
+  .brandside{min-height:148px}
+  .cap h1{font-size:1.12rem}
+  .formside{padding:18px 14px 28px}
+  .card .in{padding:22px 18px 20px}
+  .switch{padding:16px 18px}
+  .head{gap:12px;margin-bottom:18px}
+  .badge{width:44px;height:44px}
+  .head h2{font-size:1.15rem}
+  .head p{font-size:.9rem}
+}
 @media(prefers-reduced-motion:reduce){ *{transition:none!important} }
 
 /* ---------- VARIAN TENGAH (halaman OTP) ---------- */
