@@ -1,6 +1,6 @@
 @extends('layouts.player')
 @section('title', 'Leaderboard build — MolePedia')
-@push('head')<link rel="stylesheet" href="{{ asset('css/builds.css') }}">@endpush
+@push('head')<link rel="stylesheet" href="{{ asset('css/builds.css') }}?v={{ filemtime(public_path('css/builds.css')) }}">@endpush
 
 @section('content')
 @php

@@ -93,6 +93,7 @@ th,td{position:relative}             /* elemen .sr di dalam tabel tidak "bocor" 
   #backSlots.eq-slots{display:grid!important;grid-template-columns:repeat(2,auto);justify-content:start;gap:10px!important}
 }
 @media (max-width:420px){
+  .fv-nav .in,.wr-nav .in,.pl-nav .in,.dr-top,body.dh .top{padding-left:12px;padding-right:12px}
   .fv-pill,.wr-pill,.jk-pill,.pl-nav .btn-n,.dr-btn,body.dh .top .btn{padding-left:10px;padding-right:10px;font-size:13.5px}
   .pl-logo,.fv-logo,.wr-logo,.jk-brand,.dr-logo,body.dh .logo{font-size:1rem;gap:6px}
   .pl-logo span,.fv-logo span,.wr-logo span,.jk-brand span,.dr-logo span,body.dh .logo span{font-size:.84rem;padding:0 6px}
@@ -100,6 +101,11 @@ th,td{position:relative}             /* elemen .sr di dalam tabel tidak "bocor" 
   .eq-slot{width:56px;height:56px;font-size:26px}
   .eq-grid{gap:10px 6px}
   .eq-grid .it{width:52px;height:52px}
+}
+@media (max-width:380px){
+  .fv-pill,.wr-pill,.jk-pill,.pl-nav .btn-n,.dr-btn,body.dh .top .btn{padding-left:8px;padding-right:8px;font-size:13px}
+  .pl-logo,.fv-logo,.wr-logo,.jk-brand,.dr-logo,body.dh .logo{font-size:.92rem;gap:5px}
+  .pl-logo span,.fv-logo span,.wr-logo span,.jk-brand span,.dr-logo span,body.dh .logo span{font-size:.78rem;padding:0 5px}
 }
 /* HP landscape: bar atas tidak menempel supaya layar yang pendek tidak tersita */
 @media (max-height:520px) and (orientation:landscape){
@@ -149,7 +155,9 @@ th,td{position:relative}             /* elemen .sr di dalam tabel tidak "bocor" 
 }
 @media (max-width:560px){
   .dr-arena{gap:10px}
+  .dr-col{min-width:0}
   .dr-slot{height:auto;min-height:64px;padding:6px;gap:8px}
+  .dr-slot > div{min-width:0;flex:1}
   .dr-th{width:38px;height:50px}
   .dr-slot b{font-size:13px;overflow-wrap:anywhere}
   .dr-slot small,.dr-slot em{font-size:11px}
@@ -161,6 +169,14 @@ th,td{position:relative}             /* elemen .sr di dalam tabel tidak "bocor" 
   .dr-act .push{flex-basis:100%}
   .dr-toast{bottom:calc(16px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
   .eq-slot{width:60px;height:60px;font-size:28px}
+  body.dh .nv{grid-template-columns:1fr 1fr}
+  body.dh .nv .mid{grid-column:1/-1;order:3;text-align:center}
+  body.dh .nv .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:420px){
+  .dr-slot{gap:6px;padding:5px 6px}
+  .dr-th{width:32px;height:42px;font-size:15px}
+  .dr-slot b{font-size:12px}
 }
 
 /* ---------- 7. MODAL PILIH ITEM (build) → bottom sheet di HP ---------- */

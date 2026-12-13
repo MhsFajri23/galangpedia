@@ -6,8 +6,8 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>Daftar Hero — MolePedia</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@600;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/daftar-hero.css') }}">
-<link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+<link rel="stylesheet" href="{{ asset('css/daftar-hero.css') }}?v={{ filemtime(public_path('css/daftar-hero.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/responsive.css') }}?v={{ filemtime(public_path('css/responsive.css')) }}">
 </head>
 <body class="dh">
 
@@ -88,7 +88,7 @@
     csrf:  @json(csrf_token()),
   };
 </script>
-<script src="{{ asset('js/daftar-hero.js') }}"></script>
+<script src="{{ asset('js/daftar-hero.js') }}?v={{ filemtime(public_path('js/daftar-hero.js')) }}"></script>
 @include('partials.chatbot')
 </body>
 </html>
