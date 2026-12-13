@@ -142,13 +142,16 @@ class MidtransService
 
     /** signature_key = sha512(order_id + status_code + gross_amount + server_key) */
     public function validSignature(array $n): bool
-    {
-        $expected = hash('sha512',
-            ($n['order_id'] ?? '') . ($n['status_code'] ?? '') . ($n['gross_amount'] ?? '') . config('services.midtrans.server_key')
-        );
+{
+    // Signature Secret Key (Midtrans, sejak 28 Okt 2026); jika kosong, pakai Server Key
+    $secret = config('services.midtrans.signature_key') ?: config('services.midtrans.server_key');
 
-        return isset($n['signature_key']) && hash_equals($expected, (string) $n['signature_key']);
-    }
+    $expected = hash('sha512',
+        ($n['order_id'] ?? '') . ($n['status_code'] ?? '') . ($n['gross_amount'] ?? '') . $secret
+    );
+
+    return isset($n['signature_key']) && hash_equals($expected, (string) $n['signature_key']);
+}
 
     /**
      * Terapkan data status Midtrans (webhook ATAU hasil fetchStatus) ke database.
