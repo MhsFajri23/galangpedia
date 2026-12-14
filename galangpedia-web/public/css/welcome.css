@@ -17,7 +17,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .top{position:fixed;inset:0 0 auto 0;height:var(--top-h);z-index:40;display:flex;align-items:center;gap:20px;padding:0 24px 0 20px;
   background:var(--cream);border-bottom:3px solid var(--ink)}
 .burger{display:none;width:44px;height:44px;flex:none;place-items:center;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:var(--sh-sm);cursor:pointer;color:var(--ink)}
-.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:1.2rem;width:calc(var(--side-w) - 40px);white-space:nowrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:1.2rem;min-width:calc(var(--side-w) - 40px);white-space:nowrap;flex:none}
 .logo span{background:var(--sun);border:3px solid var(--ink);border-radius:10px;padding:0 8px;transform:rotate(-3deg);font-size:1rem}
 .search{flex:1;max-width:520px;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;background:#fff;border:3px solid var(--ink);border-radius:12px}
 .search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-weight:500}
@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .sit{display:flex;align-items:center;gap:10px;padding:7px 10px;border:2px solid transparent;border-radius:10px;font-weight:700}
 .sit:hover,.sit.on{background:var(--cream);border-color:var(--ink)}
 .sit .sic{width:34px;height:34px;flex:none;display:grid;place-items:center;background:var(--sun);border:2px solid var(--ink);border-radius:10px}
-.sit img{width:34px;height:40px;flex:none;object-fit:cover;object-position:top;background:#CDB8FF;border:2px solid var(--ink);border-radius:10px}
+.sit img{width:34px;height:40px;flex:none;object-fit:cover;object-position:50% 18%;background:#CDB8FF;border:2px solid var(--ink);border-radius:10px}
 .sit .stx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sit .srole{flex:none;font-size:.72rem;font-weight:800;padding:0 9px;border:2px solid var(--ink);border-radius:99px}
 .snone{padding:14px 12px;color:var(--muted);font-weight:600;font-size:.92rem}
@@ -51,12 +51,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .side a small{margin-left:auto;font-size:.72rem;font-weight:700;padding:0 8px;background:var(--bubble);border:2px solid var(--ink);border-radius:8px}
 .collapse{position:fixed;bottom:14px;left:14px;width:calc(var(--side-w) - 28px);height:44px;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:var(--sh-sm);display:grid;place-items:center;cursor:pointer;z-index:31;color:var(--ink)}
 body.mini{--side-w:78px}
-body.mini .side a span,body.mini .side h6,body.mini .side a small,body.mini .logo{font-size:0;height:0;overflow:hidden;margin:0;padding:0;border:0}
-body.mini .side a{justify-content:center}
+body.mini .side a span,body.mini .side h6,body.mini .side a small{display:none}
+body.mini .side a{justify-content:center;gap:0;padding:10px 0}
 body.mini .collapse svg{transform:rotate(180deg)}
 
 /* ---------- KONTEN ---------- */
-.main{margin-left:var(--side-w);padding:calc(var(--top-h) + 28px) 30px 56px;transition:margin .25s}
+.main{margin-left:var(--side-w);padding:calc(var(--top-h) + 28px) 30px 76px;transition:margin .25s}
 .wrap{max-width:1160px;margin:0 auto}
 
 .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:400px;overflow:hidden;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:var(--sh)}
@@ -94,7 +94,7 @@ body.mini .collapse svg{transform:rotate(180deg)}
 
 /* ---------- CAROUSEL ---------- */
 .carousel{position:relative;height:290px;margin-top:46px;overflow:hidden;border:3px solid var(--ink);border-radius:24px;box-shadow:var(--sh)}
-.slide{--c:var(--grape);--fc:#fff;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 44px;color:var(--fc);
+.slide{--c:var(--grape);--fc:#fff;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 74px;color:var(--fc);
   opacity:0;visibility:hidden;transition:opacity .4s;background:var(--img) right center/auto 100% no-repeat,var(--c)}
 .slide.on{opacity:1;visibility:visible}
 .slide:nth-child(2){--c:var(--sun);--fc:var(--ink)}
@@ -132,12 +132,18 @@ body.mini .collapse svg{transform:rotate(180deg)}
 .side a.soon{cursor:not-allowed;opacity:.75}
 
 /* ---------- RESPONSIF ---------- */
-@media(max-width:1000px){ .slide h3,.slide p{max-width:68%} }
-@media(max-width:900px){ .feats{grid-template-columns:1fr} .foot .in{grid-template-columns:1fr 1fr} }
+@media(max-width:1100px){
+  .hero{min-height:340px}
+  .hero .txt{padding:30px 28px}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats .feat:last-child:nth-child(odd){grid-column:1/-1}
+  .foot .in{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1000px){ .slide h3,.slide p{max-width:72%} }
 @media(max-width:820px){
   .top{position:sticky;top:0;height:auto;min-height:var(--top-h);flex-wrap:wrap;gap:10px 10px;padding:10px 14px}
   .burger{display:grid}
-  .logo{width:auto;font-size:1.08rem}
+  .logo{min-width:0;width:auto;font-size:1.08rem}
   .logo span{font-size:.9rem;padding:0 6px}
   .searchwrap{order:3;flex:1 0 100%;width:100%;max-width:none}
   .search{height:44px}
@@ -148,7 +154,7 @@ body.mini .collapse svg{transform:rotate(180deg)}
   body.open .side{transform:none;box-shadow:8px 0 0 var(--ink)}
   body.open .scrim{display:block;position:fixed;inset:0;background:rgba(26,21,48,.42);z-index:45}
   .main,.foot{margin-left:0}
-  .main{padding:20px 16px 44px}
+  .main{padding:20px 16px 76px}
   .collapse{display:none}
   .profile span:last-child{display:none}
   .profile{padding:0 6px;height:44px}
@@ -157,6 +163,8 @@ body.mini .collapse svg{transform:rotate(180deg)}
   .hero .txt{padding:26px 22px}
 }
 @media(max-width:560px){
+  .feats{grid-template-columns:1fr}
+  .feats .feat:last-child:nth-child(odd){grid-column:auto}
   .foot .in{grid-template-columns:1fr}
   .carousel{height:310px}
   .arrow{display:none}
