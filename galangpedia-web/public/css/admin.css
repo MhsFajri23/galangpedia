@@ -284,9 +284,9 @@ textarea.a-input{min-height:84px;padding:10px 12px;resize:vertical;line-height:1
   background:var(--sky);border:var(--b);border-radius:14px;box-shadow:3px 3px 0 var(--ink);
   font-family:var(--display);font-weight:800;font-size:1.5rem}
 .a-portrait::before{content:attr(data-i)}
-.a-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.a-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
 .a-portrait.sm{width:46px;border-radius:12px;box-shadow:2px 2px 0 var(--ink);font-size:1rem}
 .a-portrait.xl{width:150px;border-radius:20px;box-shadow:var(--sh);font-size:3rem}
 .a-table td .a-portrait{margin:4px 0}
 .a-prev.portrait{width:150px;height:auto;aspect-ratio:3/3.9;position:relative;border-radius:20px}
-.a-prev.portrait img{position:absolute;inset:0;object-position:top}
+.a-prev.portrait img{position:absolute;inset:0;object-position:50% 18%}

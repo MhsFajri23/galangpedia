@@ -77,16 +77,18 @@
 
   <!-- Build Item: muncul setelah 10 hero terpilih, hanya untuk tim kamu -->
     <div class="dr-card dr-panel" id="teamBuild" style="display:none"><div class="tb-in">
-      <h2>Build Item Tim Kamu</h2>
-      <div class="small text-secondary mb-2">Pilih hero tim kamu untuk mengatur equipment-nya.</div>
-      <div class="row row-cols-3 row-cols-sm-5 g-1 mb-3" id="bTeam"></div>
+      <div class="tb-head">
+        <h2>Build Item Tim Kamu</h2>
+        <p class="tb-sub">Pilih hero tim kamu untuk mengatur equipment-nya.</p>
+      </div>
+      <div class="bteam-grid mb-3" id="bTeam"></div>
       <div id="builder">
         <div class="d-flex flex-wrap align-items-center gap-3 mb-3 bh-head">
           <span id="bhPic"></span>
-          <div style="min-width:0"><div class="h5 mb-0" id="bhName"></div><div class="small text-secondary" id="bhInfo"></div></div>
+          <div style="min-width:0"><div class="bh-name" id="bhName"></div><span class="bh-role" id="bhInfo"></span></div>
           <div class="ms-auto d-flex flex-wrap gap-2 bh-acts">
-            <button class="btn btn-sm btn-outline-primary" id="bRec">Build rekomendasi</button>
-            <button class="btn btn-sm btn-outline-danger" id="bClear">Kosongkan</button>
+            <button class="dr-btn dr-btn-sm sun" id="bRec">Build rekomendasi</button>
+            <button class="dr-btn dr-btn-sm dr-btn-danger" id="bClear">Kosongkan</button>
           </div>
         </div>
         <div class="eq-bar">
@@ -94,11 +96,13 @@
             <div class="eq-grp"><div class="eq-label">Equipment</div><div class="d-flex flex-wrap gap-2 gap-sm-3 eq-slots" id="mainSlots"></div></div>
             <div class="eq-grp"><div class="eq-label">Equipment Cadangan</div><div class="d-flex flex-wrap gap-2 gap-sm-3 eq-slots" id="backSlots"></div></div>
           </div>
-          <div class="mt-3 d-flex align-items-center"><span class="coin">S</span><b id="bTotal">0</b>
-            <span class="ms-2 small" style="opacity:.75">total harga 6 equipment utama</span></div>
-          <div class="small mt-1" id="bMsg" style="opacity:.85"></div>
+          <div class="eq-foot">
+            <div class="eq-cost"><span class="coin">S</span><b id="bTotal">0</b>
+              <span class="eq-cost-note">total harga 6 equipment utama</span></div>
+            <div class="eq-bmsg" id="bMsg"></div>
+          </div>
         </div>
-        <div class="mt-3"><div class="fw-semibold mb-1">Total atribut</div><div class="small" id="bStats"></div></div>
+        <div class="mt-3"><div class="eq-stitle">Total atribut</div><div class="eq-stats" id="bStats"></div></div>
       </div>
     </div></div>
 
@@ -121,20 +125,20 @@
 
 <!-- ===================== MODAL DAFTAR EQUIPMENT ===================== -->
 <div class="modal fade" id="eqModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content eq-modal">
-    <div class="modal-header border-0 justify-content-center position-relative">
+  <div class="modal-dialog modal-dialog-centered eq-dialog"><div class="modal-content eq-modal">
+    <div class="modal-header eq-mhead">
       <h5 class="modal-title">Daftar Equipment</h5>
-      <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      <button type="button" class="eq-close" data-bs-dismiss="modal" aria-label="Tutup">×</button>
     </div>
-    <div class="modal-body pt-0">
+    <div class="modal-body eq-mbody">
       <ul class="eq-tabs" id="eqTabs"></ul>
-      <div class="row g-4">
-        <div class="col-md-6">
+      <div class="eq-layout">
+        <div class="eq-left">
           <div class="eq-grid" id="eqGrid"></div>
-          <div class="form-check mt-3 small"><input class="form-check-input" type="checkbox" id="eqBasic">
-            <label class="form-check-label" for="eqBasic">Tampilkan juga item dasar / komponen</label></div>
+          <label class="eq-check mt-3"><input class="form-check-input" type="checkbox" id="eqBasic">
+            <span>Tampilkan juga item dasar / komponen</span></label>
         </div>
-        <div class="col-md-6 eq-detail" id="eqDetail"></div>
+        <div class="eq-detail" id="eqDetail"></div>
       </div>
     </div>
   </div></div>
@@ -301,15 +305,15 @@ function renderTeamBuild() {
   box.style.display = 'block';
   if (!state.me.includes(bHero)) bHero = state.me[0];
   $('bTeam').innerHTML = state.me.map(n => `
-    <div class="col"><button class="hero-tile ${bHero === n ? 'on' : ''}" data-bh="${esc(n)}" title="${esc(heroMap[n] ? heroMap[n].role : '')}">
-      ${pic(n, 's4')}<span class="nm">${esc(n)}</span></button></div>`).join('');
+    <button class="hero-tile ${bHero === n ? 'on' : ''}" data-bh="${esc(n)}" title="${esc(heroMap[n] ? heroMap[n].role : '')}">
+      ${pic(n, 's4')}<span class="nm">${esc(n)}</span></button>`).join('');
   renderBuilder();
 }
 
 function slotHTML(grp, idx, id) {
   const it = id ? itemMap[id] : null;
-  return `<div style="position:relative"><button class="eq-slot" data-slot="${grp}:${idx}" title="${it ? esc(it.name) : 'Pilih equipment'}">
-    ${it ? ipic(it) : '+'}</button>${it ? `<button class="eq-x" data-clear="${grp}:${idx}" title="Hapus">×</button>` : ''}</div>`;
+  return `<div class="eq-slot-wrap"><button class="eq-slot ${it ? 'filled' : ''}" data-slot="${grp}:${idx}" title="${it ? esc(it.name) : 'Pilih equipment'}">
+    ${it ? ipic(it) : '+'}</button>${it ? `<button class="eq-x" data-clear="${grp}:${idx}" title="Hapus" aria-label="Hapus item">×</button>` : ''}</div>`;
 }
 
 function renderBuilder() {
@@ -333,8 +337,8 @@ function renderBuilder() {
   }));
   const keys = Object.keys(sum);
   $('bStats').innerHTML = keys.length
-    ? keys.map(k => { const [n, u] = k.split('|'); return `<span class="badge text-bg-secondary me-1 mb-1">+${+sum[k].toFixed(1)}${u} ${esc(n)}</span>`; }).join('')
-    : '<span class="text-secondary">Belum ada item dipilih.</span>';
+    ? keys.map(k => { const [n, u] = k.split('|'); return `<span class="stat-pill">+${+sum[k].toFixed(1)}${u} ${esc(n)}</span>`; }).join('')
+    : '<span class="eq-empty-stat">Belum ada item dipilih.</span>';
 }
 
 function openPicker(slot) {
@@ -359,15 +363,15 @@ function renderPicker() {
 
 function renderDetail(msg) {
   const i = selItem;
-  if (!i) { $('eqDetail').innerHTML = '<div style="opacity:.7">Ketuk salah satu item untuk melihat detailnya.</div>'; return; }
+  if (!i) { $('eqDetail').innerHTML = '<div class="eq-dempty">Ketuk salah satu item untuk melihat detailnya.</div>'; return; }
   $('eqDetail').innerHTML = `
     <h5>${esc(i.name)}</h5>
-    <div class="mb-2"><span class="coin">S</span>${i.price.toLocaleString('id-ID')}</div>
-    <div>${i.stats.map(s => `<div class="stat">${esc(s)}</div>`).join('')}</div>
+    <div class="eq-dprice"><span class="coin">S</span><b>${i.price.toLocaleString('id-ID')}</b></div>
+    <div class="eq-dstats">${i.stats.map(s => `<div class="stat">${esc(s)}</div>`).join('')}</div>
     ${i.passive ? `<div class="pas"><b>${esc(i.passive_name || 'Pasif')}:</b> ${esc(i.passive)}</div>`
       : (i.passive_name ? `<div class="pas"><b>${esc(i.passive_name)}</b></div>` : '')}
     <div class="eq-msg mt-3" id="eqMsg">${esc(msg)}</div>
-    <button class="btn btn-primary mt-1" id="eqEquip">Pasang di slot ini</button>`;
+    <button class="dr-btn fill mt-2 w-100" id="eqEquip">Pasang di slot ini</button>`;
 }
 
 const kindOf = i => i.tabs.includes('Movement') ? 'boots' : (i.tabs.includes('Jungle') || i.tabs.includes('Roam') ? 'jr' : '');

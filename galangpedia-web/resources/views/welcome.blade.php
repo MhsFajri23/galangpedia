@@ -41,7 +41,6 @@
   <a href="{{ route('heroes.index') }}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>Daftar Hero</span></a>
   <a href="{{ route('favorites.index') }}"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.5 6.5 20 8 13.4 3 9l6.4-.7z"/></svg><span>Hero Favorit</span></a>
   <a href="{{ route('winrate.index') }}"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Kalkulator Winrate</span></a>
-  <a href="#" class="soon" aria-disabled="true" onclick="return false"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><span>Daftar Item</span><small>Segera</small></a>
 
   <h6>Komunitas</h6>
   <a href="{{ route('builds.index') }}"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Leaderboard Build</span></a>
